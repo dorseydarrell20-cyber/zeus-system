@@ -8,26 +8,56 @@
 
 ### Completed ✅
 
-- [x] **Daily Brief + Task Triage Automation** - YOUR FIRST AUTOMATION!
-  - Reads BRAIN_DUMP.md (your brain dump)
-  - Extracts goals, decisions, next actions
-  - Generates DAILY_BRIEF.md with TOP 3 OUTCOMES + deep work blocks
-  - Creates NOTION_TASKS.md ready for Notion import
-  - ✅ **STATUS: WORKING** - Just generated today's brief!
+#### Automations Built
+
+- [x] **Daily Brief + Task Triage** - Morning routine ✅
+  - Reads BRAIN_DUMP.md
+  - Generates DAILY_BRIEF.md with TOP 3 OUTCOMES
+  - Creates NOTION_TASKS.md for Notion import
   - Usage: `node scripts/daily-brief.js`
-  - **Time saved: 30+ min/day on manual planning**
+  - **Time saved: 30+ min/day**
+
+- [x] **Evening Wrap-up** - Evening routine ✅
+  - Logs wins + unfinished items
+  - Prepares tomorrow's first action
+  - Usage: `node scripts/evening-wrapup.js`
+
+- [x] **Weekly Review** - Sunday routine ✅
+  - What shipped, what stalled
+  - Top 3 priorities next week
+  - 1 constraint recommendation
+  - Usage: `node scripts/weekly-review.js`
+
+- [x] **Notion API Integration** - HIGHEST ROI ✅
+  - Auto-creates tasks in Notion from daily brief
+  - Dry-run mode for safety
+  - Setup: docs/NOTION_SETUP.md
+
+- [x] **Memory System**
+  - MEMORY.md - Full owner profile
+  - USER.md - Communication preferences
+
+#### Work Log
+
+- 3 PRs committed (17 + 8 + 9 files)
+- All daily routines running
+- Revenue engine docs started
 
 ### In Progress 🔄
 
-- [ ] Connect to Notion API (blocked - need API key from Darrell)
-- [ ] Build Ship Log automation
+- [ ] Revenue Engine automation (lead research, outreach drafts)
+- [ ] Opportunity Sniper (keyword monitoring)
+- [ ] Ship Log automation
 
 ### Pending 📋
 
+- [ ] Get Notion API credentials from Boss
 - [ ] Build Claude Code wrapper script
 - [ ] Create n8n workflow templates
-- [ ] Research revenue stream automations
-- [ ] Set up automated daily brief at 7am
+- [ ] Personal CFO (spending tracker)
+- [ ] Shadow You (avoidance loop detector)
+- [ ] Content workflow automation
+- [ ] Music output tracker
 
 ---
 
