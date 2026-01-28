@@ -79,6 +79,13 @@
   - **Trade-off matrix**: Risk vs Upside comparison
   - Usage: `node scripts/pivot-strategist.js --idea "Idea" --revenue 0 --risktolerance medium`
 
+- [x] **Defensibility Scorer** - AI Application Moat Analysis ✅
+  - **5-parameter framework**: Data Moats, Physical Integration, Workflow Embedding, Specialized Architecture, Network Effects
+  - **Vulnerability assessment**: wrapper, commoditization, timing, integration debt
+  - **Scoring**: 0-160 scale with recommendations
+  - **Strategic guidance**: Focus areas (Industrial, Healthcare, Robotics) and avoid list
+  - Usage: `node scripts/defensibility.js --idea "AI app"`
+
 - [x] **Startup Vetting Checklist** - Deep Dive Validation ✅
   - 11-category validation (55 checks)
   - Green/Yellow/Red light recommendation
@@ -91,16 +98,17 @@
 
 #### Work Log
 
-- **11 PRs committed** (130+ files)
+- **12 PRs committed** (155+ files)
 - All 3 daily routines running
-- 8 revenue/idea tools complete
+- 9 revenue/idea tools complete
 - **6 high-quality leads identified**
 - **9 SaaS ideas scored and promoted**
 - **1 idea VETTED: AI Newsletter Responder - 🟢 GREEN LIGHT (86%)**
 - **1 idea READY TO BUILD: creators AI Assistant (84%)**
 - **1 idea VALIDATION READY: Full pre-build testing suite**
 - **1 idea PIVOT READY: Business model redesign available**
-- **Complete GTM pipeline**: Pivot Strategist → Competitive Intel → Audience → Validate → Build
+- **1 idea DEFENSIBILITY ANALYZED: Score 53/160 (33%) - WEAK**
+- **Complete GTM pipeline**: Pivot → Defensible → Intel → Audience → Validate → Build
 
 ### In Progress 🔄
 
