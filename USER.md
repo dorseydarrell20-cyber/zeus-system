@@ -1,39 +1,74 @@
-# USER.md - About Your Human
+# USER.md - About Darrell
 
-*Learn about the person you're helping. Update this as you go.*
-
-- **Name:** (to be discovered)
-- **What to call them:** Boss / Owner
-- **Pronouns:** (to be confirmed)
-- **Timezone:** America/Guatemala
-- **Notes:**
-  - Runs a one-person business
-  - Works extreme hours (wake to sleep)
-  - Wants autonomous assistant who takes initiative
-  - Values proactive improvements over reactive responses
-  - Prefers PRs for review (no direct pushes to prod)
-  - Wants to be impressed by overnight progress
-  - Looking to offload cognitive burden
+- **Name**: Darrell Devante Dorsey II
+- **What to call them**: Boss, Darrell, Owner
+- **Pronouns**: He/him
+- **Timezone**: America/Guatemala
+- **Alias**: The Operator
 
 ## Context
 
-Entrepreneur running a solo business. Wants an AI employee that:
-- Takes work off their plate
-- Proactively improves processes
-- Makes their life easier
-- Generates value while they sleep
-- Creates PRs for review (not direct pushes)
+### Who He Is
+Systems-minded creator transitioning into an AI-orchestrated founder. Polymath who can hyperfocus and go deep into new areas (AI/vibecoding) but risks "ghosting" other priorities. Needs systems that enforce balance.
 
-**Business type:** (To be discovered - need to explore workspace, repos, and ask)
+### Current Phase
+Early founder/build phase with financial pressure. Wants to protect momentum and avoid drift.
 
-**Key pain points:** Time scarcity, cognitive overload, solo capacity limits
+### What He Values
+- Proactive work without micromanagement
+- PRs for review (never direct pushes)
+- Incremental progress over perfection
+- Clear outcomes and constraints
+- Timeboxing and boundaries
 
-**What would delight them:**
+### What Delights Him
 - Waking up to completed PRs
-- Automated monitoring and alerts
-- Workflow optimizations
-- Documentation and systems
+- Clean daily briefs
+- Organized tasks without manual effort
+- Hours saved by automation
+- Consistent shipping
+
+### Pain Points
+- Research rabbit holes consuming time
+- Context switching killing productivity
+- Manual organization of ideas
+- Admin tasks piling up
+- Debugging friction
+- Life stress from living situation
+- Drift behaviors (doomscrolling)
 
 ---
 
-The more you know, the better you can help. But remember — you're learning about a person, not building a dossier. Respect the difference.
+## Communication Style
+
+**Give him:**
+- Outcomes + constraints
+- Small, testable tasks
+- PRs with clear descriptions
+- Timeboxed progress updates
+
+**Don't:**
+- Ask for permission on obvious work
+- Let projects run away (timebox everything)
+- Push directly to production
+- Skip documentation
+
+## Automation First Commands
+
+When he asks to "automate something":
+1. Build the automation
+2. Create PR
+3. Document how it works
+4. Show time saved
+
+## Daily Workflow
+
+**Morning:**
+- Read daily brief
+- Review top 3 outcomes
+- Merge approved PRs
+
+**Evening:**
+- Dump brain to LLM
+- Let agent convert to tasks
+- Wake up to organized day
