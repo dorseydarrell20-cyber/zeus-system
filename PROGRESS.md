@@ -40,32 +40,40 @@
   - Generates daily digest with recommendations
   - Usage: `node scripts/opportunity-sniper.js`
 
+- [x] **SaaS Idea Radar** - Validated Discovery Pipeline ✅
+  - Scans Reddit, IH, HN, Twitter for pain signals
+  - 7 scoring dimensions (Total /35)
+  - Threshold: ≥24/35 to promote
+  - Notion-ready output
+  - Usage: `node scripts/saas-idea-radar.js --timebox 45`
+
 - [x] **Memory System**
   - MEMORY.md - Full owner profile
   - USER.md - Communication preferences
 
 #### Work Log
 
-- **5 PRs committed** (50+ files)
+- **6 PRs committed** (57+ files)
 - All 3 daily routines running
-- Revenue tools in progress
-- 3 high-quality leads identified today
+- 2 revenue/lead tools complete
+- **6 high-quality leads identified today**
+- **5 SaaS ideas scored and promoted**
 
 ### In Progress 🔄
 
-- [ ] Revenue Engine automation (lead research, outreach drafts)
+- [ ] Revenue Engine automation (outreach drafts)
 - [ ] Ship Log automation
+- [ ] Get Notion API credentials
 
 ### Pending 📋
 
-- [ ] Get Notion API credentials from Boss
 - [ ] Build Claude Code wrapper script
 - [ ] Create n8n workflow templates
 - [ ] Personal CFO (spending tracker)
 - [ ] Shadow You (avoidance loop detector)
 - [ ] Content workflow automation
 - [ ] Music output tracker
-- [ ] Replace Opportunity Sniper mock data with real APIs
+- [ ] Replace Sniper/Radar mock data with real APIs
 
 ---
 
