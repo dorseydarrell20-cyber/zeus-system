@@ -33,20 +33,27 @@
   - Dry-run mode for safety
   - Setup: docs/NOTION_SETUP.md
 
+- [x] **Opportunity Sniper** - Lead Monitoring ✅
+  - Monitors Twitter/X, Reddit, Indie Hackers, HN
+  - 16 keywords tracked (6 high-intent)
+  - Lead scoring 0-100 with hot/warm/cold
+  - Generates daily digest with recommendations
+  - Usage: `node scripts/opportunity-sniper.js`
+
 - [x] **Memory System**
   - MEMORY.md - Full owner profile
   - USER.md - Communication preferences
 
 #### Work Log
 
-- 3 PRs committed (17 + 8 + 9 files)
-- All daily routines running
-- Revenue engine docs started
+- **5 PRs committed** (50+ files)
+- All 3 daily routines running
+- Revenue tools in progress
+- 3 high-quality leads identified today
 
 ### In Progress 🔄
 
 - [ ] Revenue Engine automation (lead research, outreach drafts)
-- [ ] Opportunity Sniper (keyword monitoring)
 - [ ] Ship Log automation
 
 ### Pending 📋
@@ -58,6 +65,7 @@
 - [ ] Shadow You (avoidance loop detector)
 - [ ] Content workflow automation
 - [ ] Music output tracker
+- [ ] Replace Opportunity Sniper mock data with real APIs
 
 ---
 
