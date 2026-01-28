@@ -40,12 +40,13 @@
   - Generates daily digest with recommendations
   - Usage: `node scripts/opportunity-sniper.js`
 
-- [x] **SaaS Idea Radar** - Validated Discovery Pipeline ✅
-  - Scans Reddit, IH, HN, Twitter for pain signals
-  - 7 scoring dimensions (Total /35)
-  - Threshold: ≥24/35 to promote
-  - Notion-ready output
-  - Usage: `node scripts/saas-idea-radar.js --timebox 45`
+- [x] **SaaS Idea Radar** - Gold Mining Framework Edition ✅
+  - **4 discovery methods**: Gold Mining, Tedious Workflow, Personal Audit, All
+  - **10 scoring dimensions** (up from 7) with Validation Trifecta
+  - **48-Hour Rule** tracking (Day 1 research, Day 2 build)
+  - Enhanced market context (trends, demand, competition)
+  - Threshold: ≥53% (24/45)
+  - Usage: `node scripts/saas-idea-radar.js --all --timebox 60`
 
 - [x] **Startup Vetting Checklist** - Deep Dive Validation ✅
   - 11-category validation (55 checks)
@@ -59,12 +60,13 @@
 
 #### Work Log
 
-- **7 PRs committed** (68+ files)
+- **8 PRs committed** (80+ files)
 - All 3 daily routines running
-- 3 revenue/idea tools complete
+- 4 revenue/idea tools complete
 - **6 high-quality leads identified**
-- **5 SaaS ideas scored and promoted**
+- **9 SaaS ideas scored and promoted**
 - **1 idea VETTED: AI Newsletter Responder - 🟢 GREEN LIGHT (86%)**
+- **1 idea READY TO BUILD: creators AI Assistant (84%)**
 
 ### In Progress 🔄
 

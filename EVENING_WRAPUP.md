@@ -1,6 +1,6 @@
 # 🌙 EVENING WRAP-UP - 2026-01-28
 
-**Generated:** 1/28/2026, 12:10:31 AM
+**Generated:** 1/28/2026, 12:28:56 AM
 
 ---
 
@@ -11,7 +11,8 @@
 - **Weekly Review** - Sunday routine ✅
 - **Notion API Integration** - HIGHEST ROI ✅
 - **Opportunity Sniper** - Lead Monitoring ✅
-- **SaaS Idea Radar** - Validated Discovery Pipeline ✅
+- **SaaS Idea Radar** - Gold Mining Framework Edition ✅
+- **Startup Vetting Checklist** - Deep Dive Validation ✅
 - **Memory System**
 
 ---
@@ -51,7 +52,7 @@ This should be your first task tomorrow morning after the daily brief.
 
 | Metric | Value |
 |--------|-------|
-| Tasks Completed | 7 |
+| Tasks Completed | 8 |
 | Tasks Remaining | 10 |
 | First Action Set | ✅ |
 
