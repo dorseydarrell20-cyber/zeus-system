@@ -14,7 +14,7 @@
  * Usage: node scripts/daily-brief.js [--brain-dump <file>] [--output <file>]
  */
 
-import { readFileSync, writeFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'fs';
 import { join, parse } from 'path';
 
 const WORKSPACE = process.env.WORKSPACE || 'C:\\Users\\Zeus2\\clawd';
@@ -44,6 +44,12 @@ const TIMEBOXES = {
 };
 
 function parseBrainDump(content) {
+  // Stop at DAILY BRIEF section if it got appended
+  const briefMarker = content.indexOf('# 📋 DAILY BRIEF');
+  if (briefMarker > 0) {
+    content = content.substring(0, briefMarker);
+  }
+  
   const lines = content.split('\n').filter(l => l.trim());
   
   const extracted = {
@@ -59,33 +65,39 @@ function parseBrainDump(content) {
   for (const line of lines) {
     const lower = line.toLowerCase().trim();
     
-    // Detect sections
-    if (lower.startsWith('#') || lower.includes('goal') || lower.includes('want')) {
+    // Skip the title line
+    if (lower.startsWith('# brain dump')) continue;
+    
+    // Detect sections by markdown headers or keywords
+    if (lower.startsWith('## goals') || lower.startsWith('## goal')) {
       currentSection = 'goals';
-      if (!lower.startsWith('#')) continue;
-    } else if (lower.includes('decide') || lower.includes('choice') || lower.includes('will')) {
+      continue;
+    } else if (lower.startsWith('## decisions') || lower.startsWith('## decision')) {
       currentSection = 'decisions';
-    } else if (lower.includes('do') || lower.includes('action') || lower.includes('next') || lower.includes('todo')) {
+      continue;
+    } else if (lower.startsWith('## next actions') || lower.startsWith('## todo') || lower.startsWith('## tasks')) {
       currentSection = 'nextActions';
-    } else if (lower.includes('idea') || lower.includes('think') || lower.includes('maybe')) {
+      continue;
+    } else if (lower.startsWith('## ideas') || lower.startsWith('## someday')) {
       currentSection = 'ideas';
+      continue;
+    } else if (lower.startsWith('## revenue') || lower.startsWith('## blockers')) {
+      currentSection = 'ideas'; // Treat as backlog
+      continue;
     }
     
     // Extract based on context
     const cleaned = line.replace(/^[-*#]\s*/, '').trim();
     
-    if (cleaned.length < 10) continue; // Skip noise
+    if (cleaned.length < 5) continue; // Skip noise
     
+    // Extract based on current section
     switch (currentSection) {
       case 'goals':
-        if (lower.includes('goal') || lower.includes('want') || lower.includes('revenue') || lower.includes('ship')) {
-          extracted.goals.push(cleaned);
-        }
+        extracted.goals.push(cleaned);
         break;
       case 'decisions':
-        if (lower.includes('will') || lower.includes('decided') || lower.includes('choice')) {
-          extracted.decisions.push(cleaned);
-        }
+        extracted.decisions.push(cleaned);
         break;
       case 'nextActions':
         extracted.nextActions.push(cleaned);
@@ -93,12 +105,13 @@ function parseBrainDump(content) {
       case 'ideas':
         extracted.ideas.push(cleaned);
         break;
-    }
-    
-    // Also extract standalone action items (lines starting with verbs)
-    const verbMatch = cleaned.match(/^(write|build|create|ship|fix|research|schedule|call|send|review|plan|learn|setup|automate|optimize|test|deploy)/i);
-    if (verbMatch && currentSection !== 'goals') {
-      extracted.nextActions.push(cleaned);
+      default:
+        // Fallback: extract action items by verb pattern
+        const verbMatch = cleaned.match(/^(write|build|create|ship|fix|research|schedule|call|send|review|plan|learn|setup|automate|optimize|test|deploy|set up|update|schedule|call|check|finish|complete)/i);
+        if (verbMatch) {
+          extracted.nextActions.push(cleaned);
+        }
+        break;
     }
   }
   
@@ -123,11 +136,11 @@ function estimateTimebox(task) {
   const lower = task.toLowerCase();
   const wordCount = task.split(' ').length;
   
-  if (lower.includes('quick') || lower.includes('fix') || wordCount < 10) {
+  if (lower.includes('quick') || lower.includes('fix') || lower.includes('review') || wordCount < 8) {
     return 'quick';
-  } else if (lower.includes('build') || lower.includes('create') || lower.includes('automate')) {
+  } else if (lower.includes('build') || lower.includes('create') || lower.includes('automate') || wordCount > 25) {
     return 'marathon';
-  } else if (wordCount < 30) {
+  } else if (wordCount < 15) {
     return 'standard';
   }
   return 'deep';
@@ -171,11 +184,15 @@ function generateDailyBrief(data) {
   
   // Sort nextActions by priority
   const sortedActions = data.nextActions
-    .map((task, i) => ({
-      task,
-      priority: prioritizeTask(task),
-      timebox: estimateTimebox(task)
-    }))
+    .map((task, i) => {
+      const timebox = estimateTimebox(task);
+      return {
+        task,
+        priority: prioritizeTask(task),
+        timebox,
+        timeboxConfig: TIMEBOXES[timebox] || TIMEBOXES.standard
+      };
+    })
     .sort((a, b) => {
       const priorityOrder = { urgent: 0, high: 1, medium: 2, low: 3 };
       return priorityOrder[a.priority] - priorityOrder[b.priority];

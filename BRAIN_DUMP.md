@@ -17,7 +17,7 @@
 - All work goes through PRs, no direct pushes
 - Daily brief each morning at 7am
 
-## NEXT ACTIONS / TODO
+## NEXT ACTIONS
 
 - Create daily brief automation (PR #1)
 - Set up Notion API integration
@@ -30,7 +30,7 @@
 - Research revenue streams in AI space
 - Schedule weekly planning session
 
-## IDEAS / SOMEDAY
+## IDEAS
 
 - Build anime character AI companion app
 - Create fashion brand with agent-managed inventory
@@ -48,7 +48,7 @@
 - Build and flip micro-SaaS
 - License internal tools to other founders
 
-## BLOCKERS / NEEDS
+## BLOCKERS
 
 - Need Notion API key
 - Need Claude Code installed/configured
