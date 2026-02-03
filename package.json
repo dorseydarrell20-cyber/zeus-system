@@ -1,0 +1,24 @@
+{
+  "name": "clawd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "log": "node boss-logger/boss-logger.js",
+    "log:revenue": "node boss-logger/boss-logger.js --type revenue",
+    "log:music": "node boss-logger/boss-logger.js --type music",
+    "log:systems": "node boss-logger/boss-logger.js --type systems",
+    "log:build": "node boss-logger/boss-logger.js --type build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "node-cron": "^4.2.1"
+  }
+}
