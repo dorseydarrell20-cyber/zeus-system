@@ -1,0 +1,25 @@
+{
+  "name": "boss-logger",
+  "version": "1.0.0",
+  "description": "Boss Log - Track your wins, tasks, and decisions for productivity reviews",
+  "main": "boss-logger.js",
+  "bin": {
+    "boss-logger": "./boss-logger.js"
+  },
+  "scripts": {
+    "log": "node boss-logger.js",
+    "log:revenue": "node boss-logger.js --type revenue",
+    "log:music": "node boss-logger.js --type music",
+    "log:systems": "node boss-logger.js --type systems",
+    "log:build": "node boss-logger.js --type build"
+  },
+  "keywords": [
+    "logger",
+    "productivity",
+    "time-tracking",
+    "boss-log",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT"
+}
