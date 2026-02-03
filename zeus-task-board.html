@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeus Task Board</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+        }
+        .header {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { font-size: 20px; font-weight: 600; }
+        .header h1::before { content: '⚡'; margin-right: 10px; }
+        .stats { display: flex; gap: 20px; font-size: 13px; color: #8b949e; }
+        .stats span { color: #e6edf3; font-weight: 600; }
+        .board {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+        .column {
+            min-width: 280px;
+            max-width: 280px;
+            background: #161b22;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+        }
+        .column-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid #30363d;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .column-header .count {
+            background: #30363d;
+            color: #8b949e;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+        .backlog .column-header { color: #8b949e; }
+        .building .column-header { color: #d29922; }
+        .review .column-header { color: #58a6ff; }
+        .done .column-header { color: #3fb950; }
+        .column-content {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+        }
+        .task-card {
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .task-card:hover { border-color: #484f58; }
+        .task-title { font-weight: 500; margin-bottom: 8px; line-height: 1.4; }
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #6e7681;
+        }
+        .badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+        .badge-pr { background: #30363d; color: #58a6ff; }
+        .badge-build { background: #30363d; color: #d29922; }
+        .badge-research { background: #30363d; color: #a371f7; }
+        .add-task-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 2px dashed #30363d;
+            border-radius: 6px;
+            color: #8b949e;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .add-task-btn:hover { border-color: #484f58; color: #e6edf3; }
+        .empty { text-align: center; color: #6e7681; padding: 30px; font-size: 12px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0d1117; }
+        ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Zeus Task Board</h1>
+        <div class="stats">
+            <div>Total: <span id="totalCount">0</span></div>
+            <div>Building: <span id="buildingCount">0</span></div>
+            <div>Done: <span id="doneCount">0</span></div>
+        </div>
+    </header>
+    <div class="board">
+        <div class="column backlog" data-status="backlog">
+            <div class="column-header">Backlog <span class="count" id="backlogCount">0</span></div>
+            <div class="column-content" id="backlog"></div>
+            <div style="padding: 12px;">
+                <button class="add-task-btn" onclick="addTask('backlog')">+ Assign to Zeus</button>
+            </div>
+        </div>
+        <div class="column building" data-status="building">
+            <div class="column-header">Building <span class="count" id="buildingCount">0</span></div>
+            <div class="column-content" id="building"></div>
+        </div>
+        <div class="column review" data-status="review">
+            <div class="column-header">Awaiting Review <span class="count" id="reviewCount">0</span></div>
+            <div class="column-content" id="review"></div>
+        </div>
+        <div class="column done" data-status="done">
+            <div class="column-header">Done <span class="count" id="doneCount">0</span></div>
+            <div class="column-content" id="done"></div>
+        </div>
+    </div>
+    <script>
+        let tasks = JSON.parse(localStorage.getItem('zeusTasks')) || [];
+        render();
+        function render() {
+            ['backlog', 'building', 'review', 'done'].forEach(status => {
+                const container = document.getElementById(status);
+                const statusTasks = tasks.filter(t => t.status === status);
+                if (statusTasks.length === 0) {
+                    container.innerHTML = `<div class="empty">No tasks</div>`;
+                } else {
+                    container.innerHTML = statusTasks.map(task => `
+                        <div class="task-card">
+                            <div class="task-title">${escape(task.title)}</div>
+                            <div class="task-meta">
+                                <span class="badge badge-${task.type}">${task.type.toUpperCase()}</span>
+                                <span>${formatDate(task.created)}</span>
+                            </div>
+                            ${task.status === 'building' ? `<button style="margin-top:10px;width:100%;padding:6px;background:#238636;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;" onclick="moveToReview('${task.id}')">→ Move to Review</button>` : ''}
+                            ${task.status === 'review' ? `<button style="margin-top:10px;width:100%;padding:6px;background:#238636;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer;" onclick="completeTask('${task.id}')">✓ Complete</button>` : ''}
+                        </div>
+                    `).join('');
+                }
+                document.getElementById(`${status}Count`).textContent = statusTasks.length;
+            });
+            document.getElementById('totalCount').textContent = tasks.length;
+            document.getElementById('buildingCount').textContent = tasks.filter(t => t.status === 'building').length;
+            document.getElementById('doneCount').textContent = tasks.filter(t => t.status === 'done').length;
+        }
+        function addTask(status) {
+            const title = prompt('Task description:');
+            if (title) {
+                const type = prompt('Type (build/research/automation/other):', 'build') || 'build';
+                tasks.push({ id: Date.now().toString(), title, status, type, created: new Date().toISOString() });
+                save();
+                render();
+            }
+        }
+        function moveToReview(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) { task.status = 'review'; save(); render(); }
+        }
+        function completeTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) { task.status = 'done'; save(); render(); }
+        }
+        function save() { localStorage.setItem('zeusTasks', JSON.stringify(tasks)); }
+        function escape(str) { return str.replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function formatDate(str) {
+            const d = new Date(str);
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+    </script>
+</body>
+</html>
