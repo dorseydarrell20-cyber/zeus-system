@@ -1,0 +1,2 @@
+timestamp,task_id,user_prompt_summary,provider,model,api_or_subscription,tokens_in,tokens_out,total_tokens,cost_usd,success_failure,notes
+2026-02-03T16:00:00Z,TASK-INIT,cost_telemetry_system_initialization,minimax-portal,MiniMax-M2.1,api,0,0,0,0.00,success,"Initial cost telemetry system created"

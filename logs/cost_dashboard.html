@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeus Cost Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d1117;
+            color: #e6edf3;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 16px 24px;
+            margin: -20px -20px 20px -20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { font-size: 20px; font-weight: 600; }
+        .header h1::before { content: '💰'; margin-right: 10px; }
+        .stats-row { display: flex; gap: 20px; }
+        .stat {
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 16px 24px;
+            text-align: center;
+        }
+        .stat-value { font-size: 28px; font-weight: 700; }
+        .stat-label { font-size: 12px; color: #8b949e; margin-top: 4px; }
+        .stat.today .stat-value { color: #58a6ff; }
+        .stat.month .stat-value { color: #a371f7; }
+        .stat.budget .stat-value { color: #3fb950; }
+        .stat.warning .stat-value { color: #d29922; }
+        .stat.danger .stat-value { color: #f85149; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .panel {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .panel-header {
+            background: #21262d;
+            padding: 12px 16px;
+            border-bottom: 1px solid #30363d;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .panel-content { padding: 16px; }
+        .model-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #30363d;
+        }
+        .model-row:last-child { border-bottom: none; }
+        .model-name { font-weight: 500; }
+        .model-cost { color: #58a6ff; font-weight: 600; }
+        .progress-bar {
+            height: 8px;
+            background: #30363d;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        .progress-fill.green { background: #3fb950; }
+        .progress-fill.yellow { background: #d29922; }
+        .progress-fill.red { background: #f85149; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 11px; color: #8b949e; padding: 8px; border-bottom: 1px solid #30363d; }
+        td { padding: 8px; font-size: 13px; border-bottom: 1px solid #30363d; }
+        tr:last-child td { border-bottom: none; }
+        .cost-cell { color: #3fb950; font-weight: 600; }
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .status-badge.success { background: #238636; color: #fff; }
+        .status-badge.failure { background: #da3633; color: #fff; }
+        .footer-info {
+            margin-top: 20px;
+            padding: 16px;
+            background: #21262d;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #8b949e;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0d1117; }
+        ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Zeus Cost Dashboard</h1>
+        <div class="stats-row">
+            <div class="stat today">
+                <div class="stat-value">$0.00</div>
+                <div class="stat-label">Today</div>
+            </div>
+            <div class="stat month">
+                <div class="stat-value">$0.00</div>
+                <div class="stat-label">This Month</div>
+            </div>
+            <div class="stat budget">
+                <div class="stat-value">$300</div>
+                <div class="stat-label">Monthly Budget</div>
+            </div>
+        </div>
+    </header>
+    <div class="grid">
+        <div class="panel">
+            <div class="panel-header">Budget Progress</div>
+            <div class="panel-content">
+                <div style="margin-bottom: 16px;">
+                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+                        <span>Daily: $0.00 / $10.00</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill green" style="width: 0%"></div></div>
+                </div>
+                <div>
+                    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+                        <span>Monthly: $0.00 / $300.00</span>
+                        <span>0%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill green" style="width: 0%"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-header">Model Usage This Month</div>
+            <div class="panel-content">
+                <div class="model-row">
+                    <span class="model-name">MiniMax-M2.1</span>
+                    <span class="model-cost">$0.00</span>
+                </div>
+                <div class="model-row">
+                    <span class="model-name">MiniMax-M2.1-lightning</span>
+                    <span class="model-cost">$0.00</span>
+                </div>
+                <div class="model-row">
+                    <span class="model-name">Claude (if used)</span>
+                    <span class="model-cost">$0.00</span>
+                </div>
+                <div class="model-row">
+                    <span class="model-name">Codex (if used)</span>
+                    <span class="model-cost">$0.00</span>
+                </div>
+            </div>
+        </div>
+        <div class="panel" style="grid-column: span 2;">
+            <div class="panel-header">Recent Tasks</div>
+            <div class="panel-content" style="max-height: 300px; overflow-y: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Task</th>
+                            <th>Model</th>
+                            <th>Tokens</th>
+                            <th>Cost</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskTable">
+                        <tr>
+                            <td>16:00</td>
+                            <td>Cost telemetry system initialization</td>
+                            <td>MiniMax-M2.1</td>
+                            <td>0</td>
+                            <td class="cost-cell">$0.00</td>
+                            <td><span class="status-badge success">success</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="footer-info">
+        📁 Cost logs stored in: <code>/logs/COST_LOG.csv</code><br>
+        💡 Tip: Run <code>node logs/cost_logger.js --status</code> for CLI view
+    </div>
+    <script>
+        // Simple refresh - in production, this would fetch from COST_LOG.csv
+        console.log('Cost Dashboard loaded. Logs from: /logs/COST_LOG.csv');
+    </script>
+</body>
+</html>
