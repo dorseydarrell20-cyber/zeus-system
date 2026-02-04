@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0a;
+            color: #e6edf3;
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .overlay {
+            background: rgba(10, 10, 10, 0.85);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #30363d;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .header h1::before {
+            font-size: 36px;
+        }
+        .datetime {
+            font-size: 14px;
+            color: #8b949e;
+            text-align: right;
+        }
+        .datetime .time { font-size: 24px; font-weight: 600; color: #e6edf3; }
+        .datetime .date { color: #8b949e; }
+        
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: rgba(22, 27, 34, 0.9);
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .stat-card:hover { border-color: #484f58; transition: 0.2s; }
+        .stat-value { font-size: 28px; font-weight: 700; margin-bottom: 5px; }
+        .stat-label { font-size: 12px; color: #8b949e; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .stat-card.today .stat-value { color: #58a6ff; }
+        .stat-card.month .stat-value { color: #a371f7; }
+        .stat-card.tasks .stat-value { color: #3fb950; }
+        .stat-card.builds .stat-value { color: #d29922; }
+        .stat-card.prs .stat-value { color: #f778ba; }
+        .stat-card.crons .stat-value { color: #79c0ff; }
+        
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        /* Panels */
+        .panel {
+            background: rgba(22, 27, 34, 0.9);
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .panel-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .panel-header span { color: #8b949e; font-size: 12px; font-weight: 400; }
+        .panel-content { padding: 15px; max-height: 350px; overflow-y: auto; }
+        
+        /* Task Lists */
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #21262d;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #30363d;
+            transition: 0.2s;
+        }
+        .task-item:hover { border-color: #484f58; transform: translateX(4px); }
+        .task-item:last-child { margin-bottom: 0; }
+        .task-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+        .task-status.backlog { background: #8b949e; }
+        .task-status.inprogress { background: #d29922; }
+        .task-status.done { background: #3fb950; }
+        .task-status.building { background: #d29922; }
+        .task-status.review { background: #58a6ff; }
+        .task-status.completed { background: #3fb950; }
+        .task-info { flex: 1; }
+        .task-title { font-weight: 500; font-size: 14px; margin-bottom: 3px; }
+        .task-meta { font-size: 11px; color: #6e7681; }
+        .task-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .task-badge.zeus { background: rgba(163, 113, 247, 0.2); color: #a371f7; }
+        .task-badge.boss { background: rgba(88, 166, 255, 0.2); color: #58a6ff; }
+        
+        /* Cron Jobs */
+        .cron-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #21262d;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .cron-name { font-size: 13px; font-weight: 500; }
+        .cron-time { font-size: 11px; color: #6e7681; }
+        .cron-active { color: #3fb950; font-size: 11px; }
+        .cron-paused { color: #f85149; font-size: 11px; }
+        
+        /* PRs */
+        .pr-item {
+            padding: 12px;
+            background: #21262d;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid #f778ba;
+        }
+        .pr-title { font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+        .pr-meta { font-size: 11px; color: #6e7681; }
+        .pr-files { font-size: 11px; color: #58a6ff; margin-top: 5px; }
+        
+        /* Revenue */
+        .revenue-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: #21262d;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .revenue-label { font-size: 13px; }
+        .revenue-value { font-weight: 600; font-size: 13px; }
+        .revenue-value.hot { color: #3fb950; }
+        .revenue-value.warm { color: #d29922; }
+        .revenue-value.cold { color: #8b949e; }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            padding: 10px 20px;
+            background: rgba(88, 166, 255, 0.15);
+            border: 1px solid #58a6ff;
+            border-radius: 8px;
+            color: #58a6ff;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .action-btn:hover {
+            background: rgba(88, 166, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        /* Music Section */
+        .music-streak {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(210, 153, 34, 0.15), rgba(210, 153, 34, 0.05));
+            border: 1px solid rgba(210, 153, 34, 0.3);
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .music-icon { font-size: 32px; }
+        .music-info { flex: 1; }
+        .music-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+        .music-stats { font-size: 12px; color: #8b949e; }
+        
+        /* Settings */
+        .settings-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+        }
+        .settings-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(22, 27, 34, 0.9);
+            border: 1px solid #30363d;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        .settings-btn:hover { border-color: #484f58; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #484f58; }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse { animation: pulse 2s infinite; }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <!-- Header -->
+        <header class="header">
+            <h1>⚡ Command Center</h1>
+            <div class="datetime">
+                <div class="time" id="currentTime">--:--</div>
+                <div class="date" id="currentDate">---- -- --</div>
+            </div>
+        </header>
+        
+        <!-- Stats Row -->
+        <div class="stats-row">
+            <div class="stat-card today">
+                <div class="stat-value" id="costToday">$0.00</div>
+                <div class="stat-label">Cost Today</div>
+            </div>
+            <div class="stat-card month">
+                <div class="stat-value" id="costMonth">$0.00</div>
+                <div class="stat-label">Cost This Month</div>
+            </div>
+            <div class="stat-card tasks">
+                <div class="stat-value" id="yourTasks">0</div>
+                <div class="stat-label">Your Tasks</div>
+            </div>
+            <div class="stat-card builds">
+                <div class="stat-value" id="myBuilds">0</div>
+                <div class="stat-label">My Builds</div>
+            </div>
+            <div class="stat-card prs">
+                <div class="stat-value" id="prCount">0</div>
+                <div class="stat-label">PRs Ready</div>
+            </div>
+            <div class="stat-card crons">
+                <div class="stat-value" id="cronCount">0</div>
+                <div class="stat-label">Active Crons</div>
+            </div>
+        </div>
+        
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Your Tasks (Mission Control) -->
+                <div class="panel" style="margin-bottom: 20px;">
+                    <div class="panel-header">
+                        🎯 Your Tasks <span id="yourTaskCount">0</span>
+                    </div>
+                    <div class="panel-content" id="yourTasksList">
+                        <div class="task-item">
+                            <div class="task-status backlog"></div>
+                            <div class="task-info">
+                                <div class="task-title">Send 10 real estate emails</div>
+                                <div class="task-meta">Mission Control • High Priority</div>
+                            </div>
+                            <span class="task-badge boss">Boss</span>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-status backlog"></div>
+                            <div class="task-info">
+                                <div class="task-title">Complete n8n tutorial</div>
+                                <div class="task-meta">Learning • Medium Priority</div>
+                            </div>
+                            <span class="task-badge boss">Boss</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- My Tasks (Zeus Task Board) -->
+                <div class="panel" style="margin-bottom: 20px;">
+                    <div class="panel-header">
+                        🔨 My Builds <span id="myBuildCount">0</span>
+                    </div>
+                    <div class="panel-content" id="myBuildsList">
+                        <div class="task-item">
+                            <div class="task-status building"></div>
+                            <div class="task-info">
+                                <div class="task-title">Command Dashboard</div>
+                                <div class="task-meta">Building • Tonight</div>
+                            </div>
+                            <span class="task-badge zeus">Zeus</span>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-status review"></div>
+                            <div class="task-info">
+                                <div class="task-title">Mission Control Static</div>
+                                <div class="task-meta">Review • PR Ready</div>
+                            </div>
+                            <span class="task-badge zeus">Zeus</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cron Jobs -->
+                <div class="panel">
+                    <div class="panel-header">
+                        ⏰ Cron Jobs <span id="cronListCount">0</span>
+                    </div>
+                    <div class="panel-content" id="cronJobsList">
+                        <div class="cron-item">
+                            <div>
+                                <div class="cron-name">🌅 Morning Brief</div>
+                                <div class="cron-time">7:00 AM CST</div>
+                            </div>
+                            <span class="cron-active">Active</span>
+                        </div>
+                        <div class="cron-item">
+                            <div>
+                                <div class="cron-name">💰 Revenue Sniper</div>
+                                <div class="cron-time">12:00 PM CST</div>
+                            </div>
+                            <span class="cron-active">Active</span>
+                        </div>
+                        <div class="cron-item">
+                            <div>
+                                <div class="cron-name">🎵 Music Session</div>
+                                <div class="cron-time">7:30 PM (Mon/Wed/Sat)</div>
+                            </div>
+                            <span class="cron-active">Active</span>
+                        </div>
+                        <div class="cron-item">
+                            <div>
+                                <div class="cron-name">🌙 Evening Wrap-Up</div>
+                                <div class="cron-time">10:30 PM CST</div>
+                            </div>
+                            <span class="cron-active">Active</span>
+                        </div>
+                        <div class="cron-item">
+                            <div>
+                                <div class="cron-name">🔨 Nightly Vibe Code</div>
+                                <div class="cron-time">11:00 PM (Tue/Thu)</div>
+                            </div>
+                            <span class="cron-active">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div>
+                <!-- Music Streak -->
+                <div class="music-streak">
+                    <div class="music-icon">🎵</div>
+                    <div class="music-info">
+                        <div class="music-title">Music Streak</div>
+                        <div class="music-streak" id="musicStreak">0 sessions this week</div>
+                    </div>
+                </div>
+                
+                <!-- PR Queue -->
+                <div class="panel" style="margin-bottom: 20px;">
+                    <div class="panel-header">
+                        📦 PR Queue <span id="prListCount">0</span>
+                    </div>
+                    <div class="panel-content" id="prList">
+                        <div class="pr-item">
+                            <div class="pr-title">feature/mission-control-static</div>
+                            <div class="pr-meta">2 files • Ready to merge</div>
+                            <div class="pr-files">+902 / -0</div>
+                        </div>
+                        <div class="pr-item">
+                            <div class="pr-title">docs/zeus-operator-manual</div>
+                            <div class="pr-meta">1 file • Ready to merge</div>
+                            <div class="pr-files">+121 / -1</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Revenue Pipeline -->
+                <div class="panel" style="margin-bottom: 20px;">
+                    <div class="panel-header">
+                        💰 Revenue Pipeline
+                    </div>
+                    <div class="panel-content" id="revenueList">
+                        <div class="revenue-item">
+                            <span class="revenue-label">Total Leads</span>
+                            <span class="revenue-value">50</span>
+                        </div>
+                        <div class="revenue-item">
+                            <span class="revenue-label">🔥 HOT Leads</span>
+                            <span class="revenue-value hot">27</span>
+                        </div>
+                        <div class="revenue-item">
+                            <span class="revenue-label">🌡️ WARM Leads</span>
+                            <span class="revenue-value warm">12</span>
+                        </div>
+                        <div class="revenue-item">
+                            <span class="revenue-label">❄️ Cold Leads</span>
+                            <span class="revenue-value cold">11</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="panel">
+                    <div class="panel-header">
+                        ⚡ Quick Actions
+                    </div>
+                    <div class="panel-content">
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="alert('Open Mission Control')">🎯 Add Task</button>
+                            <button class="action-btn" onclick="alert('Open Zeus Task Board')">🔨 Add Build</button>
+                            <button class="action-btn" onclick="alert('Run Daily Brief')">📋 Daily Brief</button>
+                            <button class="action-btn" onclick="alert('Check Revenue Pipeline')">💰 Check Pipeline</button>
+                            <button class="action-btn" onclick="alert('Start Music Session')">🎵 Start Music</button>
+                            <button class="action-btn" onclick="alert('View All PRs')">📦 View PRs</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings -->
+        <div class="settings-panel">
+            <button class="settings-btn" onclick="alert('Settings: Change wallpaper, customize dashboard')">⚙️</button>
+        </div>
+    </div>
+    
+    <script>
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: false 
+            });
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+        
+        // Load data from localStorage
+        function loadData() {
+            // Your tasks
+            const yourTasks = JSON.parse(localStorage.getItem('missionControlTasks')) || [];
+            document.getElementById('yourTasks').textContent = yourTasks.length;
+            document.getElementById('yourTaskCount').textContent = yourTasks.length;
+            
+            // My builds
+            const myBuilds = JSON.parse(localStorage.getItem('zeusTasks')) || [];
+            const building = myBuilds.filter(t => t.status === 'building').length;
+            const review = myBuilds.filter(t => t.status === 'review').length;
+            document.getElementById('myBuilds').textContent = building + review;
+            document.getElementById('myBuildCount').textContent = building + review;
+            
+            // Update my builds list
+            const buildsList = document.getElementById('myBuildsList');
+            if (myBuilds.length > 0) {
+                buildsList.innerHTML = myBuilds.slice(0, 5).map(task => `
+                    <div class="task-item">
+                        <div class="task-status ${task.status}"></div>
+                        <div class="task-info">
+                            <div class="task-title">${task.title}</div>
+                            <div class="task-meta">${task.status.charAt(0).toUpperCase() + task.status.slice(1)}</div>
+                        </div>
+                        <span class="task-badge zeus">Zeus</span>
+                    </div>
+                `).join('');
+            }
+            
+            // Update your tasks list
+            const yourTasksList = document.getElementById('yourTasksList');
+            if (yourTasks.length > 0) {
+                yourTasksList.innerHTML = yourTasks.slice(0, 5).map(task => `
+                    <div class="task-item">
+                        <div class="task-status ${task.status || 'backlog'}"></div>
+                        <div class="task-info">
+                            <div class="task-title">${task.title}</div>
+                            <div class="task-meta">${task.status || 'Backlog'}</div>
+                        </div>
+                        <span class="task-badge boss">Boss</span>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // Cost tracking (simplified)
+        const budgetState = {
+            dailySpend: 0.00,
+            monthlySpend: 0.00
+        };
+        document.getElementById('costToday').textContent = '$' + budgetState.dailySpend.toFixed(2);
+        document.getElementById('costMonth').textContent = '$' + budgetState.monthlySpend.toFixed(2);
+        
+        // Load on start
+        loadData();
+        
+        // Refresh every 30 seconds
+        setInterval(loadData, 30000);
+        
+        console.log('🚀 Command Center loaded');
+        console.log('Your Tasks:', localStorage.getItem('missionControlTasks') || 'None');
+        console.log('My Builds:', localStorage.getItem('zeusTasks') || 'None');
+    </script>
+</body>
+</html>
