@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-glass: rgba(18, 18, 26, 0.6);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(139, 92, 246, 0.4);
+            --accent-purple: #8b5cf6;
+            --accent-purple-glow: rgba(139, 92, 246, 0.35);
+            --accent-purple-dim: rgba(139, 92, 246, 0.1);
+            --accent-blue: #3b82f6;
+            --accent-green: #22c55e;
+            --accent-yellow: #f59e0b;
+            --text-primary: #f8fafc;
+            --text-secondary: #a5b4fc;
+            --text-muted: #64748b;
+            --gradient-primary: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; }
+        .bg-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; overflow: hidden; }
+        .bg-gif { width: 100%; height: 100%; object-fit: cover; opacity: 0.25; }
+        .bg-gradient { position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 50%); }
+        .container { max-width: 1500px; margin: 0 auto; padding: 28px 24px; position: relative; z-index: 1; }
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle); }
+        .logo { display: flex; align-items: center; gap: 16px; }
+        .logo-icon { width: 52px; height: 52px; background: var(--gradient-primary); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 8px 32px var(--accent-purple-glow); }
+        .logo-text h1 { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .logo-text span { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 500; }
+        .header-controls { display: flex; gap: 16px; }
+        .nav-link { padding: 10px 18px; background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-secondary); font-size: 13px; font-weight: 500; cursor: pointer; }
+        .nav-link:hover { background: var(--accent-purple-dim); border-color: var(--border-active); color: var(--text-primary); }
+        .tab-nav { display: flex; gap: 8px; margin-bottom: 28px; padding: 8px; background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 16px; }
+        .tab-btn { flex: 1; padding: 16px 24px; background: transparent; border: none; border-radius: 12px; color: var(--text-muted); font-size: 14px; font-weight: 600; cursor: pointer; }
+        .tab-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+        .tab-btn.active { background: var(--gradient-primary); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .rail-card { background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 20px; overflow: hidden; }
+        .rail-card:hover { transform: translateY(-4px); border-color: var(--border-active); }
+        .rail-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border-subtle); }
+        .rail-title { display: flex; align-items: center; gap: 14px; }
+        .rail-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .rail-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; }
+        .rail-info span { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 500; }
+        .rail-meta { font-size: 11px; color: var(--text-muted); background: rgba(255, 255, 255, 0.04); padding: 6px 12px; border-radius: 8px; font-family: monospace; }
+        .rail-content { padding: 16px; max-height: 300px; overflow-y: auto; }
+        .hub-item { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px; margin-bottom: 12px; cursor: pointer; }
+        .hub-item:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--border-active); transform: translateX(8px); }
+        .hub-item:last-child { margin-bottom: 0; }
+        .hub-item-title { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+        .hub-item-preview { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+        .hub-item-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+        .hub-item-time { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .hub-item-status { font-size: 10px; font-weight: 700; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; }
+        .status-ok { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); }
+        .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--accent-yellow); }
+        .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 28px; }
+        .stat-card { background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 24px; display: flex; align-items: center; gap: 20px; }
+        .stat-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        .stat-inbox .stat-icon { background: rgba(59, 130, 246, 0.2); color: var(--accent-blue); }
+        .stat-processing .stat-icon { background: rgba(245, 158, 11, 0.2); color: var(--accent-yellow); }
+        .stat-processed .stat-icon { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+        .stat-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+        .stat-info span { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; }
+        .signal-card { background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
+        .signal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border-subtle); }
+        .signal-header h2 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+        .signal-content { padding: 24px; }
+        .input-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .input-group label { display: block; font-size: 11px; font-weight: 600; margin-bottom: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; }
+        input, select, textarea { width: 100%; padding: 16px 18px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 12px; color: var(--text-primary); font-size: 14px; font-family: inherit; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-purple); }
+        textarea { min-height: 80px; resize: vertical; }
+        .signal-list { padding: 20px; border-top: 1px solid var(--border-subtle); }
+        .signal-item { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .signal-item:hover { background: rgba(255, 255, 255, 0.04); border-color: var(--border-active); transform: translateX(8px); }
+        .signal-title { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+        .signal-meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .badge { padding: 5px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-inbox { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .badge-processing { background: rgba(245, 158, 11, 0.15); color: var(--accent-yellow); }
+        .badge-processed { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); }
+        .btn { padding: 10px 18px; border: none; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-primary { background: var(--gradient-primary); color: white; box-shadow: 0 4px 16px var(--accent-purple-glow); }
+        .btn-secondary { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); border: 1px solid var(--border-subtle); }
+        .task-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .task-column { background: var(--bg-glass); border: 1px solid var(--border-subtle); border-radius: 16px; display: flex; flex-direction: column; }
+        .task-column-header { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+        .task-column-header .count { background: rgba(255, 255, 255, 0.08); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+        .task-list { padding: 12px; flex: 1; overflow-y: auto; }
+        .task-card { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
+        .task-card:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--border-active); transform: translateY(-2px); }
+        .task-title { font-size: 13px; font-weight: 500; margin-bottom: 10px; line-height: 1.4; }
+        .task-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-muted); }
+        .task-priority { padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+        .priority-high { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        .priority-medium { background: rgba(245, 158, 11, 0.15); color: var(--accent-yellow); }
+        .priority-low { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); }
+        .cron-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 1000; align-items: center; justify-content: center; }
+        .cron-modal.active { display: flex; }
+        .cron-content { background: var(--bg-primary); border: 1px solid var(--border-subtle); border-radius: 20px; width: 100%; max-width: 600px; max-height: 70vh; overflow: hidden; }
+        .cron-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border-subtle); }
+        .cron-header h3 { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 600; }
+        .modal-close { background: transparent; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+        .cron-list { padding: 16px; max-height: 50vh; overflow-y: auto; }
+        .cron-item { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: 12px; margin-bottom: 10px; }
+        .cron-name { font-size: 14px; font-weight: 500; }
+        .cron-schedule { font-size: 12px; color: var(--text-muted); font-family: monospace; }
+        .cron-status { font-size: 10px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; background: rgba(34, 197, 94, 0.15); color: var(--accent-green); }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <img src="bg-money.gif" class="bg-gif">
+        <div class="bg-gradient"></div>
+    </div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">&#9733;</div>
+                <div class="logo-text">
+                    <h1>Mission Control</h1>
+                    <span>Operations Hub</span>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button class="nav-link" onclick="location.reload()">Refresh</button>
+                <button class="nav-link" data-cron="true">Cron Jobs</button>
+            </div>
+        </header>
+        <nav class="tab-nav">
+            <button class="tab-btn active" onclick="showTab('hub')">Hub</button>
+            <button class="tab-btn" onclick="showTab('briefs')">Briefs</button>
+            <button class="tab-btn" onclick="showTab('signal')">Signals</button>
+            <button class="tab-btn" onclick="showTab('tasks')">Tasks <span id="tasksCount"></span></button>
+        </nav>
+        
+        <div id="hubTab" class="tab-content active">
+            <div class="hub-grid">
+                <div class="rail-card">
+                    <div class="rail-header">
+                        <div class="rail-title"><div class="rail-icon" style="background: rgba(59,130,246,0.15);">&#128221;</div><div class="rail-info"><h3>Briefs</h3><span>Daily Operations</span></div></div>
+                        <div class="rail-meta">7 AM Daily</div>
+                    </div>
+                    <div class="rail-content">
+                        <div class="hub-item" data-file="DAILY_BRIEF.md">
+                            <div class="hub-item-title">Todays Brief</div>
+                            <p class="hub-item-preview">Your daily briefing with top priorities</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rail-card">
+                    <div class="rail-header">
+                        <div class="rail-title"><div class="rail-icon" style="background: rgba(34,197,94,0.15);">&#128176;</div><div class="rail-info"><h3>Revenue</h3><span>Pipeline</span></div></div>
+                        <div class="rail-meta">8 AM M/W/F</div>
+                    </div>
+                    <div class="rail-content">
+                        <div class="hub-item" data-file="DAILY_BRIEF.md">
+                            <div class="hub-item-title">Opportunities</div>
+                            <p class="hub-item-preview">Revenue leads and prospects</p>
+                        </div>
+                        <div class="hub-item" data-url="https://github.com">
+                            <div class="hub-item-title">GitHub</div>
+                            <p class="hub-item-preview">Your repositories and code</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rail-card">
+                    <div class="rail-header">
+                        <div class="rail-title"><div class="rail-icon" style="background: rgba(236,72,153,0.15);">&#127925;</div><div class="rail-info"><h3>Music</h3><span>Weekly Sessions</span></div></div>
+                        <div class="rail-meta">Tue 6 PM</div>
+                    </div>
+                    <div class="rail-content">
+                        <div class="hub-item" data-file="music/">
+                            <div class="hub-item-title">Music Folder</div>
+                            <p class="hub-item-preview">Your music projects and sessions</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rail-card">
+                    <div class="rail-header">
+                        <div class="rail-title"><div class="rail-icon" style="background: rgba(245,158,11,0.15);">&#128257;</div><div class="rail-info"><h3>Automation</h3><span>Systems</span></div></div>
+                        <div class="rail-meta">10 PM Daily</div>
+                    </div>
+                    <div class="rail-content">
+                        <div class="hub-item" data-cron="true">
+                            <div class="hub-item-title">Cron Jobs</div>
+                            <p class="hub-item-preview">View scheduled automation jobs</p>
+                        </div>
+                        <div class="hub-item" data-url="https://notion.so">
+                            <div class="hub-item-title">Notion</div>
+                            <p class="hub-item-preview">Your workspace and projects</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="briefsTab" class="tab-content">
+            <div class="rail-card">
+                <div class="rail-header">
+                    <div class="rail-title"><div class="rail-icon" style="background: rgba(59,130,246,0.15);">&#128221;</div><div class="rail-info"><h3>Daily Briefs</h3><span>Your Documents</span></div></div>
+                </div>
+                <div class="rail-content">
+                    <div class="hub-item" data-file="DAILY_BRIEF.md">
+                        <div class="hub-item-title">DAILY_BRIEF.md</div>
+                        <p class="hub-item-preview">Your main daily briefing document</p>
+                    </div>
+                    <div class="hub-item" data-file="memory/">
+                        <div class="hub-item-title">Memory / Notes</div>
+                        <p class="hub-item-preview">Your daily notes and journal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="signalTab" class="tab-content">
+            <div class="stats-bar">
+                <div class="stat-card stat-inbox">
+                    <div class="stat-icon">&#128229;</div>
+                    <div class="stat-info"><h3 id="signalInbox">0</h3><span>Inbox</span></div>
+                </div>
+                <div class="stat-card stat-processing">
+                    <div class="stat-icon">&#9203;</div>
+                    <div class="stat-info"><h3 id="signalProcessing">0</h3><span>Processing</span></div>
+                </div>
+                <div class="stat-card stat-processed">
+                    <div class="stat-icon">&#10004;</div>
+                    <div class="stat-info"><h3 id="signalProcessed">0</h3><span>Processed</span></div>
+                </div>
+            </div>
+            <div class="signal-card">
+                <div class="signal-header">
+                    <h2>&#10133; Add New Signal</h2>
+                </div>
+                <div class="signal-content">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label>URL / Reference</label>
+                            <input type="text" id="signalUrl" placeholder="https://...">
+                        </div>
+                        <div class="input-group">
+                            <label>Intent</label>
+                            <select id="signalIntent">
+                                <option value="revenue">Revenue</option>
+                                <option value="music">Music</option>
+                                <option value="automation">Automation</option>
+                                <option value="learning">Learning</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Priority</label>
+                            <select id="signalPriority">
+                                <option value="high">High</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Title / Description</label>
+                        <textarea id="signalDesc" placeholder="Brief description..."></textarea>
+                    </div>
+                    <button class="btn btn-primary" onclick="addSignal()" style="margin-top: 16px;">Add Signal</button>
+                </div>
+            </div>
+            <div class="signal-card">
+                <div class="signal-header">
+                    <h2>&#128276; Signal Inbox</h2>
+                    <button class="btn btn-secondary" onclick="loadSignals()">Refresh</button>
+                </div>
+                <div class="signal-list" id="signalList">
+                    <p style="text-align: center; padding: 32px; color: var(--text-muted);">Loading signals...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="tasksTab" class="tab-content">
+            <div class="task-board">
+                <div class="task-column">
+                    <div class="task-column-header">Backlog <span class="count" id="backlogCount">0</span></div>
+                    <div class="task-list" id="backlogList"></div>
+                </div>
+                <div class="task-column">
+                    <div class="task-column-header">To Do <span class="count" id="todoCount">0</span></div>
+                    <div class="task-list" id="todoList"></div>
+                </div>
+                <div class="task-column">
+                    <div class="task-column-header">In Progress <span class="count" id="progressCount">0</span></div>
+                    <div class="task-list" id="progressList"></div>
+                </div>
+                <div class="task-column">
+                    <div class="task-column-header">Done <span class="count" id="doneCount">0</span></div>
+                    <div class="task-list" id="doneList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="cronModal" class="cron-modal">
+        <div class="cron-content">
+            <div class="cron-header">
+                <h3>Scheduled Jobs</h3>
+                <button class="modal-close" data-cron="true">X</button>
+            </div>
+            <div class="cron-list" id="cronList">
+                <p style="text-align: center; padding: 32px; color: var(--text-muted);">Loading...</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded');
+            
+            // Tab switching
+            document.querySelectorAll('.tab-btn').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var tabName = this.getAttribute('data-tab');
+                    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+                    document.querySelectorAll('.tab-content').forEach(function(c) { c.classList.remove('active'); });
+                    this.classList.add('active');
+                    document.getElementById(tabName + 'Tab').classList.add('active');
+                    console.log('Switched to tab:', tabName);
+                });
+            });
+            
+            // Hub item clicks - use data attributes
+            document.querySelectorAll('.hub-item[data-file]').forEach(function(item) {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var file = this.getAttribute('data-file');
+                    console.log('Opening file:', file);
+                    window.open(file, '_blank');
+                });
+            });
+            
+            // Cron button
+            var cronBtn = document.querySelector('.nav-link[data-cron]');
+            if(cronBtn) {
+                cronBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    toggleCronPanel();
+                });
+            }
+            
+            // Cron modal close
+            var closeBtn = document.querySelector('.modal-close');
+            if(closeBtn) {
+                closeBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    toggleCronPanel();
+                });
+            }
+            
+            console.log('All event listeners attached');
+        });
+        
+        function toggleCronPanel() {
+            var modal = document.getElementById('cronModal');
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) {
+                var jobs = [
+                    {name: 'opportunity-sniper', schedule: '6 AM Daily', enabled: true},
+                    {name: 'daily-brief', schedule: '7 AM Daily', enabled: true},
+                    {name: 'revenue-autopilot', schedule: '8 AM M/W/F', enabled: true},
+                    {name: 'loop-closer', schedule: '8 PM Daily', enabled: true},
+                    {name: 'evening-wrapup', schedule: '9 PM Daily', enabled: true},
+                    {name: 'autopilot', schedule: '10 PM Daily', enabled: true},
+                    {name: 'weekly-review', schedule: '6 PM Sunday', enabled: true},
+                    {name: 'music-prep', schedule: '6 PM Tuesday', enabled: true}
+                ];
+                document.getElementById('cronList').innerHTML = jobs.map(function(j) {
+                    return '<div class="cron-item"><div><div class="cron-name">' + j.name + '</div><div class="cron-schedule">' + j.schedule + '</div></div><span class="cron-status">' + (j.enabled ? 'Active' : 'Disabled') + '</span></div>';
+                }).join('');
+            }
+        }
+        
+        var SIGNAL_API = 'http://localhost:3001';
+        
+        function loadSignals() {
+            var list = document.getElementById('signalList');
+            list.innerHTML = '<p style="text-align: center; padding: 32px; color: var(--text-muted);">Loading...</p>';
+            fetch(SIGNAL_API + '/api/signals')
+                .then(function(r) { return r.json(); })
+                .then(function(s) {
+                    var inbox = s.filter(function(x) { return !x.status || x.status === 'inbox'; });
+                    var processing = s.filter(function(x) { return x.status === 'processing'; });
+                    var processed = s.filter(function(x) { return x.status === 'processed'; });
+                    document.getElementById('signalInbox').textContent = inbox.length;
+                    document.getElementById('signalProcessing').textContent = processing.length;
+                    document.getElementById('signalProcessed').textContent = processed.length;
+                    if (s.length === 0) {
+                        list.innerHTML = '<p style="text-align: center; padding: 32px; color: var(--text-muted);">No signals yet</p>';
+                    } else {
+                        list.innerHTML = s.map(function(x) {
+                            return '<div class="signal-item"><div><div class="signal-title">' + (x.title || x.url) + '</div><div class="signal-meta"><span class="badge badge-' + (x.status || 'inbox') + '">' + (x.status || 'inbox') + '</span></div></div></div>';
+                        }).join('');
+                    }
+                })
+                .catch(function() {
+                    list.innerHTML = '<p style="text-align: center; padding: 32px; color: var(--text-muted);">Signal Index not running on port 3001</p>';
+                });
+        }
+        
+        function addSignal() {
+            var u = document.getElementById('signalUrl').value;
+            var i = document.getElementById('signalIntent').value;
+            var p = document.getElementById('signalPriority').value;
+            var d = document.getElementById('signalDesc').value;
+            if (!u) { alert('URL required'); return; }
+            fetch(SIGNAL_API + '/api/signals', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({url: u, intent: i, priority: p, title: d || u, status: 'inbox'})
+            }).then(function() {
+                document.getElementById('signalUrl').value = '';
+                document.getElementById('signalDesc').value = '';
+                loadSignals();
+            }).catch(function() { alert('Failed to add signal'); });
+        }
+        
+        var defaultTasks = {
+            backlog: [
+                {title: 'Research AI automation tools', priority: 'medium'},
+                {title: 'Set up n8n workflows', priority: 'high'},
+                {title: 'Create client proposal template', priority: 'medium'},
+                {title: 'Update Notion with new leads', priority: 'low'}
+            ],
+            todo: [
+                {title: 'Daily Brief Review', priority: 'high'},
+                {title: 'Revenue follow-ups', priority: 'high'},
+                {title: 'Music session prep', priority: 'medium'}
+            ],
+            progress: [
+                {title: 'Mission Control v2', priority: 'high'}
+            ],
+            done: [
+                {title: 'Fix cron jobs', priority: 'high'},
+                {title: 'Create unified dashboard', priority: 'high'}
+            ]
+        };
+        
+        function loadTasks() {
+            var cols = {backlog: [], todo: [], progress: [], done: []};
+            fetch('http://localhost:3000/api/tasks')
+                .then(function(r) { return r.json(); })
+                .then(function(tasks) {
+                    tasks.forEach(function(t) {
+                        var s = t.status || 'backlog';
+                        if (cols[s]) cols[s].push(t);
+                    });
+                    renderTasks(cols);
+                })
+                .catch(function() {
+                    renderTasks(defaultTasks);
+                });
+        }
+        
+        function renderTasks(cols) {
+            Object.keys(cols).forEach(function(k) {
+                var c = cols[k] || [];
+                document.getElementById(k + 'Count').textContent = c.length;
+                document.getElementById(k + 'List').innerHTML = c.map(function(t) {
+                    return '<div class="task-card"><div class="task-title">' + t.title + '</div><div class="task-meta"><span class="task-priority priority-' + t.priority + '">' + t.priority + '</span></div></div>';
+                }).join('') || '<p style="text-align: center; padding: 20px; color: var(--text-muted);">Empty</p>';
+            });
+        }
+        
+        loadSignals();
+        loadTasks();
+    </script>
+</body>
+</html>

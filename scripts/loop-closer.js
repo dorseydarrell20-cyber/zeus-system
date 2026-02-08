@@ -126,8 +126,8 @@ function generateNotionTasks(loops) {
   
   // Convert ideas to "someday/maybe" if not actionable
   loops.ideas.forEach(idea => {
-    tasks.push `Explore({
-      name:: ${idea.text}`,
+    tasks.push({
+      name: `Explore: ${idea.text}`,
       status: 'Someday',
       priority: 'Low',
       source: 'IDEAS'

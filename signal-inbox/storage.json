@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "id": "ml8es3nc9z0sch3989",
+      "url": "https://www.youtube.com/watch?v=O0vIwYbCx1U&t=241s",
+      "intent": "Learning",
+      "note": "i want you to see this in learn how to do this design",
+      "outputType": "summary",
+      "status": "processed",
+      "createdAt": "2026-02-04T19:16:34.296Z",
+      "processedAt": "2026-02-04T19:16:53.756Z",
+      "result": {
+        "summary": "Educational content on AI and technology.",
+        "applyToDarrell": [
+          "Take notes on key concepts",
+          "Create flashcards for retention",
+          "Share with parents for their learning"
+        ],
+        "relevanceScore": 6,
+        "impactRating": "Medium",
+        "extractedNotes": "Beginner-friendly explanations."
+      },
+      "cost": 0.05,
+      "model": "mock-v1",
+      "processingStarted": "2026-02-04T19:16:51.731Z"
+    }
+  ],
+  "archive": [
+    {
+      "id": "ml8c7l83h7fkd0fa5i",
+      "url": "https://youtube.com/watch?v=test123",
+      "intent": "Revenue",
+      "note": "Test video for signal inbox",
+      "outputType": "summary",
+      "status": "processed",
+      "createdAt": "2026-02-04T18:04:38.067Z",
+      "processedAt": "2026-02-04T18:04:40.085Z",
+      "result": {
+        "summary": "Key insights about revenue generation strategies.",
+        "applyToDarrell": [
+          "Identify 3 potential clients from this content",
+          "Draft outreach template mentioning these tactics",
+          "Set up call with 1 warm lead this week"
+        ],
+        "relevanceScore": 8,
+        "impactRating": "High",
+        "extractedNotes": "Strong focus on automation and scaling."
+      },
+      "cost": 0.05,
+      "model": "mock-v1",
+      "processingStarted": "2026-02-04T18:04:38.073Z",
+      "archivedAt": "2026-02-04T18:04:40.126Z"
+    }
+  ]
+}

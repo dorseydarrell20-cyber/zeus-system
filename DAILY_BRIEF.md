@@ -1,4 +1,4 @@
-# 📋 DAILY BRIEF - Tuesday, January 27, 2026
+# 📋 DAILY BRIEF - Thursday, February 5, 2026
 
 ## 🌅 Morning Overview
 
@@ -92,6 +92,8 @@ No deep work blocks identified today.
 - Need Claude Code installed/configured
 - Need n8n instance running
 - Need to clean up living situation energy drain
+- Install Visual Studio Build Tools 2022 with C++ workload (needed for better-sqlite3)
+- Set up WhatsApp integration with Clawdbot (so we can chat while you're away)
 
 ---
 

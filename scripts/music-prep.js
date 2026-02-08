@@ -27,7 +27,7 @@ const sessionTemplates = {
     duration: DURATION,
     structure: [
       { time: '0-10 min', activity: 'Warm-up - play anything, no judgment' },
-      { time: '10-20 min', activity: 'Review previous sessions, identify what's working' },
+      { time: '10-20 min', activity: "Review previous sessions, identify what's working" },
       { time: '20-40 min', activity: 'Core creation - new ideas, melodies, chords' },
       { time: '40-50 min', activity: 'Develop top 1-2 ideas' },
       { time: '50-60 min', activity: 'Record and document, plan next session' }
@@ -193,7 +193,7 @@ ${sessionType === 'writing' ? 'Start with bass line first, build around it' :
 
 ## 📁 FILING SYSTEM
 
-```
+\`\`\`
 sessions/YYYY-MM/ession-${sessionNum}-${sessionType}/
   ├── project/
   │   └── Session-${sessionNum}-${sessionType}.prproj
@@ -204,7 +204,7 @@ sessions/YYYY-MM/ession-${sessionNum}-${sessionType}/
   │   └── session-notes.md
   └── references/
       └── inspiration-track.mp3
-```
+\`\`\`
 
 ---
 

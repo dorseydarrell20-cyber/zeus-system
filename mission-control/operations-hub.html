@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-glass: rgba(18, 18, 26, 0.5);
+            --bg-glass-subtle: rgba(18, 18, 26, 0.3);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --border-active: rgba(139, 92, 246, 0.3);
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            --accent-green: #22c55e;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-pink: #ec4899;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-gif {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+        }
+
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 20% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+        }
+
+        .bg-gradient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 100% 100%, rgba(59, 130, 246, 0.04) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .logo h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            padding: 10px 18px;
+            background: var(--bg-glass-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-color: var(--border-active);
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+        }
+
+        .sync-dot.syncing {
+            background: var(--accent-yellow);
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 16px;
+        }
+
+        .rail-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .rail-card:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .rail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .rail-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rail-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .rail-info h3 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .rail-info span {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .rail-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .rail-content {
+            padding: 12px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .rail-briefs .rail-icon { background: rgba(59, 130, 246, 0.15); }
+        .rail-briefs .rail-info h3 { color: var(--accent-blue); }
+        .rail-revenue .rail-icon { background: rgba(34, 197, 94, 0.15); }
+        .rail-revenue .rail-info h3 { color: var(--accent-green); }
+        .rail-music .rail-icon { background: rgba(236, 72, 153, 0.15); }
+        .rail-music .rail-info h3 { color: var(--accent-pink); }
+        .rail-tracking .rail-icon { background: rgba(245, 158, 11, 0.15); }
+        .rail-tracking .rail-info h3 { color: var(--accent-yellow); }
+        .rail-systems .rail-icon { background: rgba(139, 92, 246, 0.15); }
+        .rail-systems .rail-info h3 { color: var(--accent-purple); }
+        .rail-weekly .rail-icon { background: rgba(59, 130, 246, 0.15); }
+        .rail-weekly .rail-info h3 { color: var(--accent-blue); }
+
+        .hub-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .hub-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .hub-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .hub-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .hub-item-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .hub-item-preview {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .hub-item-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .hub-item-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hub-item-status {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .status-ok { background: rgba(34, 197, 94, 0.15); color: var(--accent-green); }
+        .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--accent-yellow); }
+        .status-missed { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); }
+
+        .empty-item {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-item h4 {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+        }
+
+        .empty-item p {
+            font-size: 11px;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .action-btn {
+            padding: 10px 18px;
+            background: var(--bg-glass-subtle);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-color: var(--border-active);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .hub-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <img class="bg-gif" src="bg-money.gif" alt="Background">
+        <div class="bg-gradient"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📊</div>
+                <h1>Operations Hub</h1>
+            </div>
+            <div class="header-controls">
+                <a href="index.html" class="back-btn">← Mission Control</a>
+                <div class="sync-status">
+                    <div class="sync-dot" id="syncDot"></div>
+                    <span id="syncText">Auto-refresh 30s</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="quick-actions">
+            <button class="action-btn" onclick="refreshAll()">🔄 Refresh</button>
+            <button class="action-btn" onclick="window.location.reload()">↻ Reload</button>
+        </div>
+
+        <div class="hub-grid" id="hubGrid">
+            <!-- Briefs & Journal -->
+            <div class="rail-card rail-briefs">
+                <div class="rail-header">
+                    <div class="rail-title">
+                        <div class="rail-icon">📋</div>
+                        <div class="rail-info">
+                            <h3>Briefs & Journal</h3>
+                            <span>Daily Records</span>
+                        </div>
+                    </div>
+                    <div class="rail-meta">brain/03_journal</div>
+                </div>
+                <div class="rail-content" id="briefsList">
+                    <div class="empty-item"><h4>Loading...</h4></div>
+                </div>
+            </div>
+
+            <!-- Revenue -->
+            <div class="rail-card rail-revenue">
+                <div class="rail-header">
+                    <div class="rail-title">
+                        <div class="rail-icon">💰</div>
+                        <div class="rail-info">
+                            <h3>Revenue</h3>
+                            <span>Lead Generation</span>
+                        </div>
+                    </div>
+                    <div class="rail-meta">12:00 PM</div>
+                </div>
+                <div class="rail-content" id="revenueList">
+                    <div class="empty-item"><h4>💰 Revenue Sniper</h4><p>Scanning at noon daily</p></div>
+                </div>
+            </div>
+
+            <!-- Music -->
+            <div class="rail-card rail-music">
+                <div class="rail-header">
+                    <div class="rail-title">
+                        <div class="rail-icon">🎵</div>
+                        <div class="rail-info">
+                            <h3>Music</h3>
+                            <span>Session Tracking</span>
+                        </div>
+                    </div>
+                    <div class="rail-meta">Mon/Wed/Fri</div>
+                </div>
+                <div class="rail-content" id="musicList">
+                    <div class="empty-item"><h4>🎵 Music Sessions</h4><p>Mon/Wed/Fri at 6:30 PM</p></div>
+                </div>
+            </div>
+
+            <!-- Tracking -->
+            <div class="rail-card rail-tracking">
+                <div class="rail-header">
+                    <div class="rail-title">
+                        <div class="rail-icon">📈</div>
+                        <div class="rail-info">
+                            <h3>Tracking</h3>
+                            <span>Follow-ups & Wrap-ups</span>
+                        </div>
+                    </div>
+                    <div class="rail-meta">4PM / 10:30PM</div>
+                </div>
+                <div class="rail-content" id="trackingList">
+                    <div class="empty-item"><h4>📈 Pipeline Tracking</h4><p>Follow-ups at 4 PM, Wrap-up at 10:30 PM</p></div>
+                </div>
+            </div>
+
+            <!-- Night Shift -->
+            <div class="rail-card rail-systems">
+                <div class="rail-header">
+                    <div class="rail-title">
+                        <div class="rail-icon">🔧</div>
+                        <div class="rail-info">
+                            <h3>Night Shift</h3>
+                            <span>System Builds</span>
+                        </div>
+                    </div>
+                    <div class="rail-meta">3:00 AM</div>
+                </div>
+                <div class="rail-content" id="systemsList">
+                    <div class="empty-item"><h4>🌙 Building Tonight</h4><p>Cost Dashboard</p></div>
+                </div>
+            </div>
+
+            <!-- Weekly Review -->
+            <div class="rail-card rail-weekly">
+                <div class="rail-header">
+                    <div class="rail-title">
+                        <div class="rail-icon">📅</div>
+                        <div class="rail-info">
+                            <h3>Weekly Review</h3>
+                            <span>Ship Log & Audit</span>
+                        </div>
+                    </div>
+                    <div class="rail-meta">Sunday 6PM</div>
+                </div>
+                <div class="rail-content" id="weeklyList">
+                    <div class="empty-item"><h4>📅 Weekly Review</h4><p>Ship log audit Sunday 6 PM</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '';
+
+        // Document links for each section - use doc-viewer to render markdown
+        const docLinks = {
+            revenue: 'LEADS_PIPELINE.md',
+            tracking: 'EVENING_WRAPUP.md',
+            weekly: 'PROGRESS.md',
+            musicTracker: 'music-tracker.json'
+        };
+
+        async function loadBriefs() {
+            try {
+                const res = await fetch(`${API_BASE}/api/briefs`);
+                const briefs = await res.json();
+                const container = document.getElementById('briefsList');
+
+                if (briefs.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-item">
+                            <h4>No briefs yet</h4>
+                            <p>Cron runs at 7 AM daily</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = briefs.slice(0, 5).map(brief => `
+                    <div class="hub-item" onclick="openBrief('${brief.date}')">
+                        <div class="hub-item-title">${escapeHtml(brief.title || 'Morning Brief')}</div>
+                        ${brief.excerpt ? `<div class="hub-item-preview">${escapeHtml(brief.excerpt.substring(0, 100))}...</div>` : ''}
+                        <div class="hub-item-meta">
+                            <span class="hub-item-time">${formatDate(brief.date)}</span>
+                            <span class="hub-item-status status-ok">Read</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Failed to load briefs:', error);
+            }
+        }
+
+        function openBrief(date) {
+            window.location.href = `briefs-archive.html?date=${date}`;
+        }
+
+        async function loadRevenue() {
+            const container = document.getElementById('revenueList');
+            container.innerHTML = `
+                <div class="hub-item" onclick="openDoc('${docLinks.revenue}')">
+                    <div class="hub-item-title">💰 Revenue Pipeline</div>
+                    <div class="hub-item-preview">50 leads, 27 hot, target: real estate agents</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">Updated 1/29</span>
+                        <span class="hub-item-status status-ok">View</span>
+                    </div>
+                </div>
+                <div class="hub-item" onclick="openDoc('${docLinks.revenue}')">
+                    <div class="hub-item-title">📊 Lead Pipeline</div>
+                    <div class="hub-item-preview">Current opportunities and next actions</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">Active</span>
+                        <span class="hub-item-status status-pending">5 leads</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadMusic() {
+            const container = document.getElementById('musicList');
+            container.innerHTML = `
+                <div class="hub-item" onclick="openDoc('${docLinks.musicTracker}')">
+                    <div class="hub-item-title">🎵 Music Sessions</div>
+                    <div class="hub-item-preview">Session logs and progress tracking</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">This week</span>
+                        <span class="hub-item-status status-pending">Track</span>
+                    </div>
+                </div>
+                <div class="hub-item" onclick="openDoc('${docLinks.musicTracker}')">
+                    <div class="hub-item-title">📝 Session Notes</div>
+                    <div class="hub-item-preview">Ideas, drafts, and work in progress</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">Active</span>
+                        <span class="hub-item-status status-ok">View</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadTracking() {
+            const container = document.getElementById('trackingList');
+            container.innerHTML = `
+                <div class="hub-item" onclick="openDoc('${docLinks.tracking}')">
+                    <div class="hub-item-title">📈 Follow-Up Tracker</div>
+                    <div class="hub-item-preview">Nurture sequences for warm leads</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">4:00 PM</span>
+                        <span class="hub-item-status status-pending">Scheduled</span>
+                    </div>
+                </div>
+                <div class="hub-item" onclick="openDoc('${docLinks.tracking}')">
+                    <div class="hub-item-title">🌙 Evening Wrap-Up</div>
+                    <div class="hub-item-preview">Log wins, prepare tomorrow</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">10:30 PM</span>
+                        <span class="hub-item-status status-pending">Scheduled</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadSystems() {
+            const container = document.getElementById('systemsList');
+            container.innerHTML = `
+                <div class="hub-item" onclick="openBriefs()">
+                    <div class="hub-item-title">🌙 Tonight: Cost Dashboard</div>
+                    <div class="hub-item-preview">Phase 1 internal system build</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">3:00 AM</span>
+                        <span class="hub-item-status status-pending">Queued</span>
+                    </div>
+                </div>
+                <div class="hub-item" onclick="openBriefs()">
+                    <div class="hub-item-title">✅ Completed This Week</div>
+                    <div class="hub-item-preview">Briefs Portal, Mission Control v2, Signal Inbox</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">This week</span>
+                        <span class="hub-item-status status-ok">Done</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadWeekly() {
+            const container = document.getElementById('weeklyList');
+            container.innerHTML = `
+                <div class="hub-item" onclick="openDoc('${docLinks.weekly}')">
+                    <div class="hub-item-title">📅 Weekly Review</div>
+                    <div class="hub-item-preview">Ship log audit and next week priorities</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">Sunday 6PM</span>
+                        <span class="hub-item-status status-pending">Scheduled</span>
+                    </div>
+                </div>
+                <div class="hub-item" onclick="openDoc('${docLinks.weekly}')">
+                    <div class="hub-item-title">📊 Progress Log</div>
+                    <div class="hub-item-preview">Weekly achievements and metrics</div>
+                    <div class="hub-item-meta">
+                        <span class="hub-item-time">This week</span>
+                        <span class="hub-item-status status-ok">View</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openDoc(path) {
+            window.open(`doc-viewer.html?path=${encodeURIComponent(path)}`, '_blank');
+        }
+
+        function openBriefs() {
+            window.open('index-briefs.html', '_blank');
+        }
+
+        async function refreshAll() {
+            const dot = document.getElementById('syncDot');
+            const text = document.getElementById('syncText');
+
+            dot.classList.add('syncing');
+            text.textContent = 'Refreshing...';
+
+            await Promise.all([
+                loadBriefs(),
+                loadRevenue(),
+                loadMusic(),
+                loadTracking(),
+                loadSystems(),
+                loadWeekly()
+            ]);
+
+            dot.classList.remove('syncing');
+            text.textContent = 'Auto-refresh 30s';
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            refreshAll();
+            setInterval(refreshAll, 30000);
+        });
+    </script>
+</body>
+</html>

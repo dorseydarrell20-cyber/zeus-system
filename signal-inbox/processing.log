@@ -1,0 +1,5 @@
+{"timestamp":"2026-02-04T18:04:38.067Z","url":"https://youtube.com/watch?v=test123","action":"added_to_inbox","id":"ml8c7l83h7fkd0fa5i","intent":"Revenue"}
+{"timestamp":"2026-02-04T18:04:40.086Z","url":"https://youtube.com/watch?v=test123","action":"processed","id":"ml8c7l83h7fkd0fa5i","intent":"Revenue","model":"mock-v1","cost":0.05}
+{"timestamp":"2026-02-04T18:04:40.126Z","url":"https://youtube.com/watch?v=test123","action":"archived","id":"ml8c7l83h7fkd0fa5i"}
+{"timestamp":"2026-02-04T19:16:34.298Z","url":"https://www.youtube.com/watch?v=O0vIwYbCx1U&t=241s","action":"added_to_inbox","id":"ml8es3nc9z0sch3989","intent":"Learning"}
+{"timestamp":"2026-02-04T19:16:53.758Z","url":"https://www.youtube.com/watch?v=O0vIwYbCx1U&t=241s","action":"processed","id":"ml8es3nc9z0sch3989","intent":"Learning","model":"mock-v1","cost":0.05}

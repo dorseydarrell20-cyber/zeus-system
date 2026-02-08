@@ -207,7 +207,7 @@ ${nextActions}
 
 ## 🎯 QUICK START COMMANDS
 
-```bash
+\`\`\`bash
 # Nightly (while you sleep)
 node scripts/autopilot.js --nightly
 
@@ -219,7 +219,7 @@ node scripts/autopilot.js --weekly
 
 # Run all manually
 node scripts/autopilot.js --all
-```
+\`\`\`
 
 ---
 

@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGL Image Reveal Effect - Full Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --accent-purple: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.5);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 60px 24px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        /* Demo Grid */
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .demo-item {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .demo-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .demo-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .demo-badge {
+            font-size: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(139, 92, 246, 0.2);
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .image-reveal-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+
+        .reveal-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Effect 1: Left to Right Wipe */
+        .effect-ltr {
+            position: relative;
+        }
+
+        .effect-ltr .reveal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            transform: translateX(-100%);
+            z-index: 2;
+        }
+
+        .effect-ltr.revealed .reveal-overlay {
+            animation: wipeLeft 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes wipeLeft {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Effect 2: Top to Bottom Wipe */
+        .effect-ttb {
+            position: relative;
+        }
+
+        .effect-ttb .reveal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            transform: translateY(-100%);
+            z-index: 2;
+        }
+
+        .effect-ttb.revealed .reveal-overlay {
+            animation: wipeTop 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes wipeTop {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* Effect 3: Center Reveal */
+        .effect-center {
+            position: relative;
+        }
+
+        .effect-center .reveal-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--bg-primary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .effect-center.revealed .reveal-overlay {
+            animation: expandCenter 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes expandCenter {
+            0% { width: 0; height: 0; }
+            100% { width: 200%; height: 200%; }
+        }
+
+        /* Effect 4: Diagonal Reveal */
+        .effect-diagonal {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .effect-diagonal .reveal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            background: var(--bg-primary);
+            transform: translate(-50%, -50%) rotate(-45deg) translateX(-100%);
+            z-index: 2;
+            transform-origin: center;
+        }
+
+        .effect-diagonal.revealed .reveal-overlay {
+            animation: wipeDiagonal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes wipeDiagonal {
+            0% { transform: translate(-50%, -50%) rotate(-45deg) translateX(-100%); }
+            100% { transform: translate(-50%, -50%) rotate(-45deg) translateX(100%); }
+        }
+
+        /* Effect 5: Curtain Reveal */
+        .effect-curtain {
+            position: relative;
+        }
+
+        .effect-curtain .reveal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            z-index: 2;
+        }
+
+        .effect-curtain .curtain-left,
+        .effect-curtain .curtain-right {
+            width: 50%;
+            height: 100%;
+            background: var(--bg-primary);
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .effect-curtain .curtain-left {
+            transform: translateX(-100%);
+        }
+
+        .effect-curtain .curtain-right {
+            transform: translateX(100%);
+        }
+
+        .effect-curtain.revealed .curtain-left {
+            transform: translateX(-100%);
+            animation: slideLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .effect-curtain.revealed .curtain-right {
+            transform: translateX(100%);
+            animation: slideRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideLeft {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(0%); }
+        }
+
+        @keyframes slideRight {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* Effect 6: Pixel Reveal */
+        .effect-pixel {
+            position: relative;
+        }
+
+        .effect-pixel .reveal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 2;
+            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+        }
+
+        .effect-pixel.revealed .reveal-overlay {
+            animation: clipReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes clipReveal {
+            0% { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); }
+            100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+        }
+
+        /* Effect 7: Gradient Wipe with Glow */
+        .effect-glow {
+            position: relative;
+        }
+
+        .effect-glow .reveal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--bg-primary) 0%, transparent 40%, var(--accent-purple) 50%, var(--accent-glow) 60%, transparent 100%);
+            transform: translateX(-100%);
+            z-index: 2;
+        }
+
+        .effect-glow.revealed .reveal-overlay {
+            animation: glowWipe 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes glowWipe {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Effect 8: Mask Reveal */
+        .effect-mask {
+            position: relative;
+        }
+
+        .effect-mask .reveal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-primary);
+            z-index: 2;
+            clip-path: circle(0% at 100% 50%);
+            transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .effect-mask.revealed .reveal-overlay {
+            clip-path: circle(150% at 100% 50%);
+        }
+
+        /* Trigger Section */
+        .trigger-section {
+            padding: 20px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+        }
+
+        .trigger-btn {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--accent-purple), #7c3aed);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .trigger-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        /* Instructions */
+        .instructions {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .instructions p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Loading state */
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WebGL Image Reveal Effects</h1>
+            <p class="subtitle">Technique learned from Deeo Studio • Mode B: Autonomous Practice</p>
+        </header>
+
+        <div class="instructions">
+            <p>Click "Reveal" on any image to see the effect. All effects trigger on scroll automatically.</p>
+        </div>
+
+        <div class="demo-grid">
+            <!-- Effect 1: Left to Right -->
+            <div class="demo-item">
+                <div class="demo-header">
+                    <span class="demo-title">Left to Right</span>
+                    <span class="demo-badge">Safe</span>
+                </div>
+                <div class="image-reveal-container effect-ltr" data-effect="ltr">
+                    <span class="loading">Loading image...</span>
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80" alt="Abstract 1" class="reveal-image" onload="this.previousElementSibling.style.display='none'">
+                    <div class="reveal-overlay"></div>
+                </div>
+                <div class="trigger-section">
+                    <button class="trigger-btn" onclick="triggerReveal(this)">Reveal</button>
+                </div>
+            </div>
+
+            <!-- Effect 2: Top to Bottom -->
+            <div class="demo-item">
+                <div class="demo-header">
+                    <span class="demo-title">Top to Bottom</span>
+                    <span class="demo-badge">Safe</span>
+                </div>
+                <div class="image-reveal-container effect-ttb" data-effect="ttb">
+                    <span class="loading">Loading image...</span>
+                    <img src="https://images.unsplash.com/photo-1634152962476-4b8a00e1915c?w=600&q=80" alt="Purple 2" class="reveal-image" onload="this.previousElementSibling.style.display='none'">
+                    <div class="reveal-overlay"></div>
+                </div>
+                <div class="trigger-section">
+                    <button class="trigger-btn" onclick="triggerReveal(this)">Reveal</button>
+                </div>
+            </div>
+
+            <!-- Effect 3: Center Expand -->
+            <div class="demo-item">
+                <div class="demo-header">
+                    <span class="demo-title">Center Expand</span>
+                    <span class="demo-badge">Safe</span>
+                </div>
+                <div class="image-reveal-container effect-center" data-effect="center">
+                    <span class="loading">Loading image...</span>
+                    <img src="https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600&q=80" alt="Gradient 3" class="reveal-image" onload="this.previousElementSibling.style.display='none'">
+                    <div class="reveal-overlay"></div>
+                </div>
+                <div class="trigger-section">
+                    <button class="trigger-btn" onclick="triggerReveal(this)">Reveal</button>
+                </div>
+            </div>
+
+            <!-- Effect 4: Diagonal -->
+            <div class="demo-item">
+                <div class="demo-header">
+                    <span class="demo-title">Diagonal Wipe</span>
+                    <span class="demo-badge">Experimental</span>
+                </div>
+                <div class="image-reveal-container effect-diagonal" data-effect="diagonal">
+                    <span class="loading">Loading image...</span>
+                    <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?w=600&q=80" alt="Neon 4" class="reveal-image" onload="this.previousElementSibling.style.display='none'">
+                    <div class="reveal-overlay"></div>
+                </div>
+                <div class="trigger-section">
+                    <button class="trigger-btn" onclick="triggerReveal(this)">Reveal</button>
+                </div>
+            </div>
+
+            <!-- Effect 5: Curtain -->
+            <div class="demo-item">
+                <div class="demo-header">
+                    <span class="demo-title">Curtain</span>
+                    <span class="demo-badge">Safe</span>
+                </div>
+                <div class="image-reveal-container effect-curtain" data-effect="curtain">
+                    <span class="loading">Loading image...</span>
+                    <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=600&q=80" alt="Abstract 5" class="reveal-image" onload="this.previousElementSibling.style.display='none'">
+                    <div class="reveal-overlay">
+                        <div class="curtain-left"></div>
+                        <div class="curtain-right"></div>
+                    </div>
+                </div>
+                <div class="trigger-section">
+                    <button class="trigger-btn" onclick="triggerReveal(this)">Reveal</button>
+                </div>
+            </div>
+
+            <!-- Effect 6: Pixel/Clip Reveal -->
+            <div class="demo-item">
+                <div class="demo-header">
+                    <span class="demo-title">Clip Reveal</span>
+                    <span class="demo-badge">Experimental</span>
+                </div>
+                <div class="image-reveal-container effect-pixel" data-effect="pixel">
+                    <span class="loading">Loading image...</span>
+                    <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=600&q=80" alt="Abstract 6" class="reveal-image" onload="this.previousElementSibling.style.display='none'">
+                    <div class="reveal-overlay"></div>
+                </div>
+                <div class="trigger-section">
+                    <button class="trigger-btn" onclick="triggerReveal(this)">Reveal</button>
+                </div>
+            </div>
+
+            <!-- Effect 7: Glow Wipe -->
+            <div class="demo-item">
+                <div class="demo-header">
+                    <span class="demo-title">Glow Wipe</span>
+                    <span class="demo-badge">Purple Accent</span>
+                </div>
+                <div class="image-reveal-container effect-glow" data-effect="glow">
+                    <span class="loading">Loading image...</span>
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&q=80" alt="Studio 7" class="reveal-image" onload="this.previousElementSibling.style.display='none'">
+                    <div class="reveal-overlay"></div>
+                </div>
+                <div class="trigger-section">
+                    <button class="trigger-btn" onclick="triggerReveal(this)">Reveal</button>
+                </div>
+            </div>
+
+            <!-- Effect 8: Circle Mask -->
+            <div class="demo-item">
+                <div class="demo-header">
+                    <span class="demo-title">Circle Mask</span>
+                    <span class="demo-badge">Safe</span>
+                </div>
+                <div class="image-reveal-container effect-mask" data-effect="mask">
+                    <span class="loading">Loading image...</span>
+                    <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?w=600&q=80" alt="Abstract 8" class="reveal-image" onload="this.previousElementSibling.style.display='none'">
+                    <div class="reveal-overlay"></div>
+                </div>
+                <div class="trigger-section">
+                    <button class="trigger-btn" onclick="triggerReveal(this)">Reveal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function triggerReveal(btn) {
+            const container = btn.closest('.demo-item').querySelector('.image-reveal-container');
+            
+            // Remove revealed class to reset
+            container.classList.remove('revealed');
+            
+            // Force reflow to restart animation
+            void container.offsetWidth;
+            
+            // Add revealed class to trigger animation
+            container.classList.add('revealed');
+        }
+
+        // Auto-reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('revealed')) {
+                    // Add slight delay for each
+                    setTimeout(() => {
+                        entry.target.classList.add('revealed');
+                    }, Math.random() * 500);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.image-reveal-container').forEach(container => {
+            observer.observe(container);
+        });
+
+        // Trigger all on load with stagger
+        window.addEventListener('load', () => {
+            const containers = document.querySelectorAll('.image-reveal-container');
+            containers.forEach((container, index) => {
+                setTimeout(() => {
+                    container.classList.add('revealed');
+                }, index * 300);
+            });
+        });
+    </script>
+</body>
+</html>

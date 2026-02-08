@@ -1,107 +1,24 @@
----
-# Notion Tasks - 1/27/2026
+# NOTION TASKS - Generated 2/5/2026
 
----
-id: task-1769577751331-0
-title: "Write music today (at least 30 min)"
-priority: urgent
-status: not_started
-timebox: ⚡ Quick Win
-created: 2026-01-28T05:22:31.331Z
-due: 
-estimate: 5-30 min
-dod: 
----
-
-## 🔴 Write music today (at least 30 min)
-
-**Priority:** URGENT | **Timebox:** ⚡ Quick Win
-
-### Definition of Done
-- [ ] 
-
-### Notes
-
----
-id: task-1769577751331-1
-title: "Create daily brief automation (PR #1)"
-priority: medium
-status: not_started
-timebox: ⚡ Quick Win
-created: 2026-01-28T05:22:31.331Z
-due: 
-estimate: 5-30 min
-dod: 
----
-
-## 🟡 Create daily brief automation (PR #1)
-
-**Priority:** MEDIUM | **Timebox:** ⚡ Quick Win
-
-### Definition of Done
-- [ ] 
-
-### Notes
-
----
-id: task-1769577751331-2
-title: "Set up Notion API integration"
-priority: medium
-status: not_started
-timebox: ⚡ Quick Win
-created: 2026-01-28T05:22:31.331Z
-due: 
-estimate: 5-30 min
-dod: 
----
-
-## 🟡 Set up Notion API integration
-
-**Priority:** MEDIUM | **Timebox:** ⚡ Quick Win
-
-### Definition of Done
-- [ ] 
-
-### Notes
-
----
-id: task-1769577751331-3
-title: "Build Ship Log template"
-priority: medium
-status: not_started
-timebox: ⚡ Quick Win
-created: 2026-01-28T05:22:31.331Z
-due: 
-estimate: 5-30 min
-dod: 
----
-
-## 🟡 Build Ship Log template
-
-**Priority:** MEDIUM | **Timebox:** ⚡ Quick Win
-
-### Definition of Done
-- [ ] 
-
-### Notes
-
----
-id: task-1769577751331-4
-title: "Research n8n workflows for automation"
-priority: medium
-status: not_started
-timebox: ⚡ Quick Win
-created: 2026-01-28T05:22:31.331Z
-due: 
-estimate: 5-30 min
-dod: 
----
-
-## 🟡 Research n8n workflows for automation
-
-**Priority:** MEDIUM | **Timebox:** ⚡ Quick Win
-
-### Definition of Done
-- [ ] 
-
-### Notes
+- [ ] Create daily brief automation (PR #1) #High #BRAIN_DUMP
+- [ ] Set up Notion API integration #High #BRAIN_DUMP
+- [ ] Build Ship Log template #High #BRAIN_DUMP
+- [ ] Research n8n workflows for automation #High #BRAIN_DUMP
+- [ ] Create Claude Code wrapper script #High #BRAIN_DUMP
+- [ ] Write music today (at least 30 min) #High #BRAIN_DUMP
+- [ ] Update Poppy AI with new creative references #High #BRAIN_DUMP
+- [ ] Review GitHub repos for cleanup opportunities #High #BRAIN_DUMP
+- [ ] Research revenue streams in AI space #High #BRAIN_DUMP
+- [ ] Schedule weekly planning session #High #BRAIN_DUMP
+- [ ] Explore: Build anime character AI companion app #Low #IDEAS
+- [ ] Explore: Create fashion brand with agent-managed inventory #Low #IDEAS
+- [ ] Explore: Automate music production workflow #Low #IDEAS
+- [ ] Explore: Build family continuity AI assistant #Low #IDEAS
+- [ ] Explore: Create personalized news digest agent #Low #IDEAS
+- [ ] Explore: Build automated social media content generator #Low #IDEAS
+- [ ] Explore: Create AI-powered study buddy for parents #Low #IDEAS
+- [ ] Research: Sell small AI-built apps on Gumroad #High #REVENUE
+- [ ] Research: Offer automation consulting #High #REVENUE
+- [ ] Research: Create course on "AI Founder" workflow #High #REVENUE
+- [ ] Research: Build and flip micro-SaaS #High #REVENUE
+- [ ] Research: License internal tools to other founders #High #REVENUE

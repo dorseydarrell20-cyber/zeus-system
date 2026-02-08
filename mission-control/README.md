@@ -1,63 +1,45 @@
 # Mission Control
 
-Kanban board for tracking Zeus's (AI assistant) work and Boss's (Darrell) tasks.
+Unified dashboard for all operations - tasks, revenue pipeline, music sessions, and cron automation.
 
 ## Features
 
-- **4 Columns**: Backlog, To Do, In Progress, Done
-- **Drag & Drop**: Move tasks between columns
-- **Task Cards**: Title, description, assignee, priority, created date
-- **Assign Tasks**: Assign to Zeus (AI) or Boss (Darrell)
-- **Complete Task**: Zeus can mark tasks as complete
-- **Activity Feed**: Real-time feed of all task changes
-- **WIP Limits**: Max 3 tasks in "In Progress"
-- **localStorage**: Data persists across sessions
+- **Dashboard** - Overview of all systems with quick stats
+- **Tasks** - Kanban board for task management (syncs with DAILY_BRIEF.md)
+- **Leads** - Revenue pipeline with hot/warm lead tracking
+- **Music** - Weekly session tracker and progress
+- **Automation** - Cron job monitoring and status
 
 ## Usage
 
-### Open the Board
+Open `index.html` in a browser:
 
 ```bash
-# Open in browser
+# Option 1: Direct file open
 open mission-control/index.html
-# Or double-click mission-control/index.html in your file explorer
+
+# Option 2: Serve locally
+cd mission-control
+npx serve .
 ```
 
-### Adding Tasks
+## Auto-Sync
 
-1. Click **+ Add Task** in the Backlog column
-2. Fill in title, description, assignee, and priority
-3. Click **Add Task**
+The dashboard auto-refreshes every 30 seconds, or click "Sync Now" to update manually.
 
-### Moving Tasks
+## Data Sources
 
-- **Drag and drop** cards between columns
-- Or let Zeus update status as he works
+- Tasks: `DAILY_BRIEF.md`
+- Leads: `LEADS_PIPELINE.md`  
+- Music: `MUSIC_SESSION.md`
+- Cron: OpenClaw cron jobs (mock data - needs API integration)
 
-### Completing Tasks
+## File Structure
 
-- Tasks assigned to **Zeus** in "In Progress" show a **Complete Task** button
-- Clicking it moves the task to Done and logs the activity
-
-### Assignees
-
-- **Boss (Darrell)**: Tasks for you to do
-- **Zeus (AI)**: Tasks for the AI assistant to handle
-
-## Data Storage
-
-All data is stored in browser `localStorage`:
-- Tasks: `missionControlTasks`
-- Activity: `missionControlActivity`
-
-Clear your browser cache to reset all data.
-
-## Keyboard Shortcuts
-
-- `ESC`: Close modal
-
-## Tech Stack
-
-- Vanilla HTML/CSS/JS (no build required)
-- Google Fonts (Inter)
-- localStorage for persistence
+```
+mission-control/
+├── index.html          # Main dashboard
+├── server.js           # Optional local server
+├── config.js           # Configuration
+└── README.md          # This file
+```

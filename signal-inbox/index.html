@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📥 Signal Inbox</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: rgba(18, 18, 26, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-primary: #8b5cf6;
+            --accent-secondary: #a78bfa;
+            --accent-glow: rgba(139, 92, 246, 0.4);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* Animated Background */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-gif {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+        }
+        
+        .bg-orbs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-primary);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: #ec4899;
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+        
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: #06b6d4;
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(20px, -20px) scale(1.05); }
+            50% { transform: translate(-10px, 10px) scale(0.95); }
+            75% { transform: translate(15px, 15px) scale(1.02); }
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            position: relative;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        
+        .logo h1 {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-link {
+            padding: 10px 18px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(167, 139, 250, 0.1));
+            border-color: rgba(139, 92, 246, 0.3);
+            color: var(--accent-secondary);
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .stat-inbox .stat-icon { background: rgba(59, 130, 246, 0.15); }
+        .stat-processing .stat-icon { background: rgba(245, 158, 11, 0.15); }
+        .stat-processed .stat-icon { background: rgba(34, 197, 94, 0.15); }
+        
+        .stat-info h3 {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        
+        .stat-inbox .stat-info h3 { color: var(--info); }
+        .stat-processing .stat-info h3 { color: var(--warning); }
+        .stat-processed .stat-info h3 { color: var(--success); }
+        
+        .stat-info span {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+        
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Form Styles */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        input::placeholder, textarea::placeholder {
+            color: var(--text-muted);
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+            background: rgba(255, 255, 255, 0.06);
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 40px;
+        }
+        
+        textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), #7c3aed);
+            color: #fff;
+            box-shadow: 0 4px 15px var(--accent-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px var(--accent-glow);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .btn-sm {
+            padding: 10px 14px;
+            font-size: 12px;
+        }
+        
+        /* Item Cards */
+        .item-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .item-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(139, 92, 246, 0.3);
+            transform: translateX(4px);
+        }
+        
+        .item-card:last-child {
+            margin-bottom: 0;
+        }
+        
+        .item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .item-title {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--text-primary);
+        }
+        
+        .item-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            gap: 14px;
+            align-items: center;
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .badge-inbox { background: rgba(59, 130, 246, 0.15); color: var(--info); }
+        .badge-processing { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .badge-processed { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+        
+        .intent-revenue { background: rgba(34, 197, 94, 0.15); color: var(--success); }
+        .intent-music { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
+        .intent-automation { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .intent-learning { background: rgba(59, 130, 246, 0.15); color: var(--info); }
+        
+        .item-actions {
+            display: flex;
+            gap: 8px;
+            margin-left: 16px;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-muted);
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .empty-state h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .empty-state p {
+            font-size: 14px;
+        }
+        
+        /* Processing Animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .processing {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(245, 158, 11, 0.3);
+            border-top-color: var(--warning);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+            
+            .item-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            
+            .item-actions {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .item-actions .btn {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <img class="bg-gif" alt="Background">
+        <div class="bg-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📥</div>
+                <h1>Signal Inbox</h1>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link active">📥 Inbox</a>
+                <a href="/archive" class="nav-link">📦 Archive</a>
+                <a href="http://localhost:3000" class="nav-link" target="_blank">🚀 Mission Control</a>
+            </div>
+        </header>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card stat-inbox">
+                <div class="stat-icon">📥</div>
+                <div class="stat-info">
+                    <h3 id="inboxCount">0</h3>
+                    <span>Inbox</span>
+                </div>
+            </div>
+            <div class="stat-card stat-processing">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <h3 id="processingCount">0</h3>
+                    <span>Processing</span>
+                </div>
+            </div>
+            <div class="stat-card stat-processed">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h3 id="processedCount">0</h3>
+                    <span>Processed</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add New Item -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">✨ Add New Signal</h2>
+            </div>
+            <div class="input-grid">
+                <div class="input-group">
+                    <label>Content URL</label>
+                    <input type="url" id="itemUrl" placeholder="https://youtube.com/watch?v=... or any link">
+                </div>
+                <div class="input-group">
+                    <label>Intent</label>
+                    <select id="itemIntent">
+                        <option value="Revenue">💰 Revenue</option>
+                        <option value="Music">🎵 Music</option>
+                        <option value="Automation">🔧 Automation</option>
+                        <option value="Learning">📚 Learning</option>
+                        <option value="General">📝 General</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Output Type</label>
+                    <select id="itemOutput">
+                        <option value="summary">Summary + Actions</option>
+                        <option value="actions">Actions Only</option>
+                        <option value="full">Full Transcript</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Note (optional)</label>
+                <textarea id="itemNote" placeholder="Why is this important? What am I looking for?"></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="addItem()" style="margin-top: 8px;">
+                ➕ Add to Inbox
+            </button>
+        </div>
+        
+        <!-- Inbox Items -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">📥 Inbox</h2>
+            </div>
+            <div id="inboxList"></div>
+        </div>
+        
+        <!-- Processing Items -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">⚡ Processing</h2>
+            </div>
+            <div id="processingList"></div>
+        </div>
+        
+        <!-- Processed Items -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">✅ Processed</h2>
+            </div>
+            <div id="processedList"></div>
+        </div>
+    </div>
+    
+    <script>
+        const API = '';
+        
+        async function loadItems() {
+            const res = await fetch(`${API}/api/items`);
+            const items = await res.json();
+            
+            const inbox = items.filter(i => i.status === 'inbox');
+            const processing = items.filter(i => i.status === 'processing');
+            const processed = items.filter(i => i.status === 'processed');
+            
+            document.getElementById('inboxCount').textContent = inbox.length;
+            document.getElementById('processingCount').textContent = processing.length;
+            document.getElementById('processedCount').textContent = processed.length;
+            
+            renderList('inboxList', inbox);
+            renderList('processingList', processing, true);
+            renderList('processedList', processed);
+        }
+        
+        function renderList(containerId, items, isProcessing = false) {
+            const container = document.getElementById(containerId);
+            
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">${isProcessing ? '⚡' : '📭'}</div>
+                        <h3>No items yet</h3>
+                        <p>Add a link above to get started</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = items.map(item => `
+                <div class="item-card">
+                    <div class="item-info">
+                        <div class="item-title">${escapeHtml(item.url)}</div>
+                        <div class="item-meta">
+                            <span class="badge intent-${item.intent.toLowerCase()}">${getIntentIcon(item.intent)} ${item.intent}</span>
+                            <span>${formatDate(item.createdAt)}</span>
+                            ${item.note ? `<span>📝 ${escapeHtml(item.note.substring(0, 60))}${item.note.length > 60 ? '...' : ''}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="item-actions">
+                        ${isProcessing 
+                            ? `<span class="badge badge-processing processing"><span class="spinner"></span> Processing...</span>`
+                            : `
+                                <a href="/item/${item.id}" class="btn btn-secondary btn-sm">👁️ View</a>
+                                ${item.status === 'inbox' ? `<button class="btn btn-primary btn-sm" onclick="processItem('${item.id}')">⚡ Process</button>` : ''}
+                                <button class="btn btn-secondary btn-sm" onclick="archiveItem('${item.id}')">📦</button>
+                            `
+                        }
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        async function addItem() {
+            const url = document.getElementById('itemUrl').value.trim();
+            const intent = document.getElementById('itemIntent').value;
+            const note = document.getElementById('itemNote').value.trim();
+            const outputType = document.getElementById('itemOutput').value;
+            
+            if (!url) {
+                alert('Please enter a URL');
+                return;
+            }
+            
+            const res = await fetch(`${API}/api/items`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ url, intent, note, outputType })
+            });
+            
+            if (res.ok) {
+                document.getElementById('itemUrl').value = '';
+                document.getElementById('itemNote').value = '';
+                loadItems();
+            }
+        }
+        
+        async function processItem(id) {
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner"></span> Processing...';
+            
+            const res = await fetch(`${API}/api/items/${id}/process`, { method: 'POST' });
+            
+            if (res.ok) {
+                loadItems();
+            }
+            
+            btn.disabled = false;
+            btn.textContent = '⚡ Process';
+        }
+        
+        async function archiveItem(id) {
+            if (!confirm('Archive this item?')) return;
+            
+            await fetch(`${API}/api/items/${id}/archive`, { method: 'POST' });
+            loadItems();
+        }
+        
+        function getIntentIcon(intent) {
+            const icons = { 'Revenue': '💰', 'Music': '🎵', 'Automation': '🔧', 'Learning': '📚', 'General': '📝' };
+            return icons[intent] || '📝';
+        }
+        
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const now = new Date();
+            const isToday = date.toDateString() === now.toDateString();
+            
+            if (isToday) {
+                return 'Today ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+            return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Auto-refresh every 10 seconds
+        loadItems();
+        setInterval(loadItems, 10000);
+    </script>
+</body>
+</html>

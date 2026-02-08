@@ -199,7 +199,7 @@ ${constraints[Math.floor(Math.random() * constraints.length)]}
   return {
     completed: progress.completed.length,
     inProgress: progress.inProgress.length,
-    pending: pending.length,
+    pending: progress.pending.length,
     completionRate,
     file: WEEKLY_REVIEW_FILE
   };

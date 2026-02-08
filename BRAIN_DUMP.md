@@ -54,3 +54,5 @@
 - Need Claude Code installed/configured
 - Need n8n instance running
 - Need to clean up living situation energy drain
+- Install Visual Studio Build Tools 2022 with C++ workload (needed for better-sqlite3)
+- Set up WhatsApp integration with Clawdbot (so we can chat while you're away)

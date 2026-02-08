@@ -1,0 +1,22 @@
+{
+  "sessions": [
+    {
+      "date": "2026-02-04",
+      "time": "07:25",
+      "type": "Practice flow",
+      "duration": 20,
+      "notes": "Focused on syllable counts"
+    }
+  ],
+  "streak": 1,
+  "total_sessions": 1,
+  "total_minutes": 20,
+  "last_session": "2026-02-04T07:25:43.192629",
+  "best_streak": 1,
+  "nextSession": {
+    "number": 1,
+    "type": "Writing",
+    "reason": "Starting fresh - begin with creation",
+    "generatedAt": "2026-02-08T07:06:15.412Z"
+  }
+}

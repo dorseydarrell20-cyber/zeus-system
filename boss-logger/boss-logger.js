@@ -47,7 +47,10 @@ for (let i = 0; i < args.length; i++) {
       break;
     case '--tags':
     case '-g':
-      parsed.tags = args[++i] ? args[++i].split(',').map(t => t.trim()) : [];
+      {
+        const nextArg = args[++i];
+        parsed.tags = nextArg ? nextArg.split(',').map(t => t.trim()) : [];
+      }
       break;
     case '--notes':
     case '-n':
@@ -159,9 +162,24 @@ function writeLog(entry) {
   let content;
   
   if (existing && existing.includes('| Timestamp |')) {
-    // Insert new entry after header and table separator
+    // Insert new entry after the Log Entries table header and separator
     const lines = existing.split('\n');
-    const separatorIndex = lines.findIndex(line => line.includes('|---'));
+    
+    // Find the Log Entries section - look for the separator after "Timestamp | Type | Outcome |"
+    let separatorIndex = -1;
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].includes('| Timestamp | Type | Outcome | Time Spent |')) {
+        // Found the header, look for the next separator
+        for (let j = i + 1; j < lines.length; j++) {
+          if (lines[j].match(/^\|[\s-]+\|[\s-]+\|[\s-]+\|[\s-]+\|$/)) {
+            separatorIndex = j;
+            break;
+          }
+        }
+        break;
+      }
+    }
+    
     if (separatorIndex !== -1) {
       lines.splice(separatorIndex + 1, 0, entry);
       content = lines.join('\n');
@@ -185,6 +203,7 @@ console.log('\n✅ Log entry added to BOSS_LOG.md\n');
 console.log(`Entry: ${entry}\n`);
 
 // Show summary
+const existingLog = readExistingLog();
 const totalByType = {};
 if (existingLog) {
   const typeMatches = existingLog.match(/\| .* \| (\w+) \|/g);
