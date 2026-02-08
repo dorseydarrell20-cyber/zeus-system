@@ -1,0 +1,77 @@
+{
+  "night_plan": {
+    "created": "2026-02-07T23:03:00-06:00",
+    "sprint": 1,
+    "plan_items": [
+      {
+        "item_id": "rev-001",
+        "action": "build_followup_reminder_system",
+        "file": "scripts/revenue_followup.js",
+        "description": "Create script that checks LEADS_PIPELINE.md for stalled leads and generates follow-up reminders",
+        "acceptance_criteria": [
+          "Reads leads from LEADS_PIPELINE.md",
+          "Identifies leads with no response > 7 days",
+          "Outputs follow-up message draft",
+          "Logs action to revenue-tracker.md"
+        ],
+        "timebox": "30min",
+        "priority": 1,
+        "status": "queued"
+      },
+      {
+        "item_id": "sys-001",
+        "action": "create_notion_mcp_template",
+        "file": "notion/mcp-integration-template.md",
+        "description": "Create documentation and template for Notion API integration pattern",
+        "acceptance_criteria": [
+          "Documents current Notion setup",
+          "Creates MCP integration checklist",
+          "Provides example MCP JSON payload",
+          "Saves to notion/MCP_TEMPLATE.md"
+        ],
+        "timebox": "45min",
+        "priority": 2,
+        "status": "queued"
+      },
+      {
+        "item_id": "mus-001",
+        "action": "generate_music_prompt",
+        "file": "scripts/music-weekly-prompt.js",
+        "description": "Create script that generates weekly music session prompt based on session history",
+        "acceptance_criteria": [
+          "Reads MUSIC_SESSION.md",
+          "Analyzes last session type (write/build/finish)",
+          "Generates next session prompt",
+          "Outputs to music-tracker.json"
+        ],
+        "timebox": "15min",
+        "priority": 3,
+        "status": "queued"
+      },
+      {
+        "item_id": "aut-001",
+        "action": "run_autopilot_health_check",
+        "file": "scripts/autopilot-health.js",
+        "description": "Create health check script for all autopilot systems",
+        "acceptance_criteria": [
+          "Checks each script in scripts/ has been run today",
+          "Verifies output files exist (LEADS_PIPELINE.md, revenue-tracker.md, etc.)",
+          "Outputs health report to AUTOPILOT_REPORT.md"
+        ],
+        "timebox": "10min",
+        "priority": 4,
+        "status": "queued"
+      }
+    ],
+    "execution_order": ["rev-001", "sys-001", "mus-001", "aut-001"],
+    "total_time": "100min",
+    "sprint_window": "11:00 PM - 3:00 AM (4 hours)",
+    "deliverable": "PR with all 4 scripts + documentation",
+    "notes": [
+      "Revenue system takes priority - highest ROI",
+      "Notion integration is foundational for Personal OS",
+      "Music prep ensures weekly cadence continues",
+      "Autopilot health ensures sustainability"
+    ]
+  }
+}

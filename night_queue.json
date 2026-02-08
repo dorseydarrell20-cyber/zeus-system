@@ -1,0 +1,50 @@
+{
+  "night_shift_1": {
+    "created": "2026-02-07T23:02:00-06:00",
+    "sprint": 1,
+    "phase": "planning",
+    "queue_items": [
+      {
+        "id": "rev-001",
+        "type": "revenue_automation",
+        "name": "Revenue Outreach Follow-up System",
+        "priority": 1,
+        "description": "Automate follow-up reminders for leads in outreach queue",
+        "source": "LEADS_PIPELINE.md",
+        "estimated_time": "30min"
+      },
+      {
+        "id": "sys-001",
+        "type": "notion_integration",
+        "name": "Notion Task Sync",
+        "priority": 2,
+        "description": "Create MCP integration for auto-syncing tasks to Notion Tasks database",
+        "source": "NOTION_TASKS.md",
+        "estimated_time": "45min"
+      },
+      {
+        "id": "mus-001",
+        "type": "music_session",
+        "name": "Music Session Prep",
+        "priority": 3,
+        "description": "Generate weekly music session prompt and prep materials",
+        "source": "MUSIC_SESSION.md",
+        "estimated_time": "15min"
+      },
+      {
+        "id": "aut-001",
+        "type": "autopilot",
+        "name": "Autopilot Health Check",
+        "priority": 4,
+        "description": "Verify autopilot scripts are running and healthy",
+        "source": "AUTOPILOT_REPORT.md",
+        "estimated_time": "10min"
+      }
+    ],
+    "notes": [
+      "First Night Shift cycle - establishing baseline workflow",
+      "Focus on revenue automation as priority 1",
+      "Keep builds small and shippable in PRs"
+    ]
+  }
+}
