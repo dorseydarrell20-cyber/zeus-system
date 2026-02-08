@@ -1,0 +1,130 @@
+{
+  "name": "Daily Brief Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": {
+            "field": "hours",
+            "hoursInterval": 4
+          }
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "path": "BRAIN_DUMP.md"
+      },
+      "id": "read-brain-dump",
+      "name": "Read Brain Dump",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [300, 200]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "path": "NOTION_TASKS.md"
+      },
+      "id": "read-tasks",
+      "name": "Read Tasks",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [300, 350]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "prompt": "=Generate a morning DAILY_BRIEF.md based on:\n\nBrain Dump:\n{{ $json[\"content\"] }}\n\nYesterday's Tasks:\n{{ $json[\"content\"] }}\n\nFormat:\n- TOP 3 OUTCOMES (numbered)\n- 2 DEEP WORK BLOCKS with timeboxes\n- TASKS (sorted by priority)\n- What to IGNORE today\n- Decisions needed\n- Goals in focus",
+        "options": {}
+      },
+      "id": "generate-brief",
+      "name": "Generate Brief",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [500, 275],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "=☀️ **Morning Brief Ready**\n\n{{ $json[\"text\"] }}"
+      },
+      "id": "telegram-notify",
+      "name": "Telegram Notify",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [700, 275],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credential-id",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Brain Dump",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Brain Dump": {
+      "main": [
+        [
+          {
+            "node": "Generate Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Tasks": {
+      "main": [
+        [
+          {
+            "node": "Generate Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Brief": {
+      "main": [
+        [
+          {
+            "node": "Telegram Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

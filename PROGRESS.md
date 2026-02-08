@@ -178,13 +178,43 @@
 
 ### Pending 📋
 
-- [ ] Build Claude Code wrapper script
-- [ ] Create n8n workflow templates
+- [x] ~~Build Claude Code wrapper script~~ ✅ Sprint 3
+- [x] ~~Create n8n workflow templates~~ ✅ Sprint 3
 - [ ] Personal CFO (spending tracker)
 - [ ] Shadow You (avoidance loop detector)
 - [ ] Content workflow automation
 - [ ] Music output tracker
 - [ ] Replace Sniper/Radar mock data with real APIs
+
+---
+
+## NIGHT SHIFT SPRINT 3 (2026-02-08) ✅
+
+### Completed ✅
+
+**Core Features Implemented:**
+
+- [x] **Claude Code Wrapper Script** (`scripts/claude-code-wrapper.js`)
+  - Purpose: Simplify Claude Code CLI with presets and patterns
+  - Features: Task patterns (fix/build/test/review/refactor), auto-model selection, session summaries
+  - Usage: `node scripts/claude-code-wrapper.js --task "fix bug" --quick`
+
+- [x] **n8n Workflow Templates Documentation** (`n8n/WORKFLOW_TEMPLATES.md`)
+  - 8 workflow templates documented with node structures
+  - Daily Brief, Revenue Engine, Music Session, Content Pipeline
+  - Weekly Review, Loop Closure, Opportunity Snooper, Health Check
+
+- [x] **Importable n8n Workflows** (`n8n/workflows/`)
+  - `daily-brief.json` - Morning routine automation
+  - `revenue-engine.json` - Lead research → CRM → outreach
+  - `music-session.json` - Weekly session prep and tracking
+
+**Files Created:**
+- scripts/claude-code-wrapper.js (290 lines)
+- n8n/WORKFLOW_TEMPLATES.md (documented)
+- n8n/workflows/daily-brief.json (importable)
+- n8n/workflows/revenue-engine.json (importable)
+- n8n/workflows/music-session.json (importable)
 
 ---
 

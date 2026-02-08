@@ -1,0 +1,229 @@
+{
+  "name": "Revenue Engine Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": {
+            "field": "hours",
+            "hoursInterval": 4
+          }
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.twitter.com/2/tweets/search/recent?query={{ $node[\"Parameters\"].json[\"query\"] }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": false,
+        "specifyBody": "json",
+        "jsonBody": "={}",
+        "options": {}
+      },
+      "id": "twitter-search",
+      "name": "Twitter Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [300, 200],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "twitter-bearer-id",
+          "name": "Twitter Bearer Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.reddit.com/r/indiehackers/search.json?q={{ $node[\"Parameters\"].json[\"query\"] }}&sort=relevance&limit=25",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "n8n-bot/1.0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "reddit-search",
+      "name": "Reddit Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Filter and score leads\nconst leads = [];\nconst keywords = ['automation', 'AI', 'workflow', 'productivity', 'no-code'];\nconst sources = [\n  ...($json?.data || []),\n  ...($node['Reddit Search'].json?.data?.children || []).map(c => c.data)\n];\n\nfor (const item of sources) {\n  const text = (item.text || item.full_text || item.title || '').toLowerCase();\n  const score = keywords.reduce((acc, kw) => \n    acc + (text.includes(kw) ? 20 : 0), 0);\n  \n  // Intent signals\n  const signals = [];\n  if (text.includes('looking for') || text.includes('need help')) signals.push('seeking');\n  if (text.includes('frustrated') || text.includes('tired of')) signals.push('pain');\n  if (text.includes('anyone know') || text.includes('suggestion')) signals.push('research');\n  \n  leads.push({\n    source: item.subreddit || 'twitter',\n    title: item.title || item.text?.substring(0, 100),\n    url: item.url || `https://twitter.com/i/web/status/${item.id}`,\n    score: Math.min(score, 100),\n    signals,\n    category: score >= 60 ? 'HOT' : score >= 40 ? 'WARM' : 'COLD',\n    timestamp: new Date().toISOString()\n  });\n}\n\n// Sort by score descending\nreturn leads.sort((a, b) => b.score - a.score);\n"
+      },
+      "id": "score-leads",
+      "name": "Score & Filter Leads",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [500, 250]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "databaseId": "={{ $env.NOTION_LEADS_DB_ID }}",
+        "properties": {
+          "Name": {
+            "title": [
+              {
+                "text": {
+                  "content": "={{ $json.title?.substring(0, 50) }}"
+                }
+              }
+            ]
+          },
+          "Score": {
+            "number": "={{ $json.score }}"
+          },
+          "Category": {
+            "select": {
+              "name": "={{ $json.category }}"
+            }
+          },
+          "Source": {
+            "rich_text": [
+              {
+                "text": {
+                  "content": "={{ $json.source }}"
+                }
+              }
+            ]
+          },
+          "URL": {
+            "url": "={{ $json.url }}"
+          },
+          "Signals": {
+            "multi_select": "={{ $json.signals }}"
+          }
+        }
+      },
+      "id": "notion-crm",
+      "name": "Notion CRM Update",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 1,
+      "position": [700, 250],
+      "credentials": {
+        "notionApi": {
+          "id": "notion-api-id",
+          "name": "Notion Integration"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "=🔥 **HOT LEAD DETECTED**\n\n**Source:** {{ $json.source }}\n**Score:** {{ $json.score }}/100\n**Signal:** {{ $json.signals.join(', ') }}\n\n{{ $json.title }}\n\n{{ $json.url }}"
+      },
+      "id": "hot-lead-alert",
+      "name": "Hot Lead Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [900, 150],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credential-id",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "=📊 **Revenue Snoop Report**\n\n**Scanned:** Twitter + Reddit\n**Total Found:** {{ $json.length }}\n**HOT:** {{ $json.filter(l => l.category === 'HOT').length }}\n**WARM:** {{ $json.filter(l => l.category === 'WARM').length }}\n\nTop opportunities in Notion CRM."
+      },
+      "id": "digest-notify",
+      "name": "Digest Notification",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [900, 350],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credential-id",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Twitter Search",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Reddit Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twitter Search": {
+      "main": [
+        [
+          {
+            "node": "Score & Filter Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reddit Search": {
+      "main": [
+        [
+          {
+            "node": "Score & Filter Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score & Filter Leads": {
+      "main": [
+        [
+          {
+            "node": "Notion CRM Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion CRM Update": {
+      "main": [
+        [
+          {
+            "node": "Hot Lead Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Digest Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
