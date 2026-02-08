@@ -1,0 +1,124 @@
+{
+  "name": "Loop Closure Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "cron": {
+            "expression": "0 22 * * *"
+          }
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily 10PM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "prompt": "=Analyze open loops from memory files and recent notes:\n\nReturn a JSON array with:\n[\n  {\"loop\": \"description\", \"action\": \"close|start|archive\", \"priority\": 1-5}\n]\n\nAnalyze:\n- Goals with no progress\n- Tasks with no deadline\n- Ideas never executed\n- Conversations incomplete\n- Decisions pending",
+        "options": {}
+      },
+      "id": "analyze-loops",
+      "name": "Analyze Open Loops",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [300, 200],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "=## OPEN LOOPS - {{ $now.format('YYYY-MM-DD') }}\n\n{{ $json[\"text\"] }}\n\n### Tomorrow's First Action\n- ",
+        "options": {}
+      },
+      "id": "generate-report",
+      "name": "Generate Loop Report",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [500, 200],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileName": "=LOOPS_{{ $now.format('YYYY_MM_DD') }}.md",
+        "options": {}
+      },
+      "id": "save-report",
+      "name": "Save Report",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [700, 200]
+    },
+    {
+      "parameters": {
+        "text": "=🔄 **Loop Closure Report**\n\n{{ $json[\"text\"] }}"
+      },
+      "id": "telegram-notify",
+      "name": "Telegram Notify",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [900, 200],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credential-id",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Analyze Open Loops",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Open Loops": {
+      "main": [
+        [
+          {
+            "node": "Generate Loop Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Loop Report": {
+      "main": [
+        [
+          {
+            "node": "Save Report",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

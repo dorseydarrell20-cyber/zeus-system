@@ -1,0 +1,142 @@
+{
+  "name": "Content Pipeline Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "cron": {
+            "expression": "0 10 * * 2,4,6"
+          }
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "path": "brain/04_research/content-ideas.md"
+      },
+      "id": "read-ideas",
+      "name": "Read Content Ideas",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [300, 200]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "prompt": "=Select the best content topic from ideas:\n\nIdeas:\n{{ $json[\"content\"] }}\n\nCurrent Projects: \n{{ $node[\"Read Projects\"].json[\"content\"] }}\n\nReturn:\n- TOPIC: One clear topic\n- FORMAT: Video/post/article\n- HOOK: One attention-grabbing hook\n- PLATFORM: Twitter/LinkedIn/TikTok",
+        "options": {}
+      },
+      "id": "select-topic",
+      "name": "Select Topic",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [500, 200],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "path": "projects/active.md"
+      },
+      "id": "read-projects",
+      "name": "Read Projects",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [300, 350]
+    },
+    {
+      "parameters": {
+        "text": "=📝 **Content for {{ $now.format('YYYY-MM-DD') }}**\n\n{{ $json[\"text\"] }}"
+      },
+      "id": "create-draft",
+      "name": "Create Draft",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [700, 200],
+      "parameters": {
+        "fileName": "=drafts/content-{{ $now.format('YYYY-MM-DD') }}.md",
+        "options": {}
+      }
+    },
+    {
+      "parameters": {
+        "text": "=🎯 **Content Session**\n\n{{ $node[\"Select Topic\"].json[\"text\"] }}\n\nDraft: drafts/content-{{ $now.format('YYYY-MM-DD') }}.md"
+      },
+      "id": "telegram-notify",
+      "name": "Telegram Notify",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [900, 200],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credential-id",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Content Ideas",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Content Ideas": {
+      "main": [
+        [
+          {
+            "node": "Select Topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Projects": {
+      "main": [
+        []
+      ]
+    },
+    "Select Topic": {
+      "main": [
+        [
+          {
+            "node": "Create Draft",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

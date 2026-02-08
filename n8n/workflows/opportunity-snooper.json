@@ -1,0 +1,154 @@
+{
+  "name": "Opportunity Snooper Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "cron": {
+            "expression": "0 */6 * * *"
+          }
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "prompt": "=Search for opportunities in tracked niches:\n\nKeywords to track:\n- AI automation\n- creator tools\n- no-code\n- indie hackers\n- solopreneur\n\nReturn JSON array:\n[\n  {\"source\": \"Twitter\", \"topic\": \"...\", \"link\": \"...\", \"score\": 80, \"hot\": true}\n]\n\nInclude:\n- Twitter/X threads\n- Reddit discussions\n- Indie Hackers posts\n- Product Hunt launches\n- Newsletter announcements",
+        "options": {}
+      },
+      "id": "search-opportunities",
+      "name": "Search Opportunities",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [300, 200],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "prompt": "=Score each opportunity:\n\nOpportunities:\n{{ $json[\"text\"] }}\n\nScoring criteria (0-100):\n- Market timing (30 pts)\n- Competition level (25 pts)\n- Technical feasibility (25 pts)\n- Personal fit (20 pts)\n\nHOT: ≥75\nWARM: 50-74\nCOLD: <50",
+        "options": {}
+      },
+      "id": "score-opportunities",
+      "name": "Score Opportunities",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [500, 200],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "=## OPPORTUNITIES - {{ $now.format('YYYY-MM-DD') }}\n\n### 🔥 HOT Leads (Score ≥75)\n{{ $json[\"text\"] }}\n\n### 🟡 WARM Leads (50-74)\n\n### ❄️ COLD Leads (<50)\n\n## Actions\n- HOT: Research deep, prepare outreach\n- WARM: Add to watchlist\n- COLD: Archive",
+        "options": {}
+      },
+      "id": "generate-report",
+      "name": "Generate Report",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [700, 200],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileName": "=OPPORTUNITIES_{{ $now.format('YYYY_MM_DD') }}.md",
+        "options": {}
+      },
+      "id": "save-report",
+      "name": "Save Report",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [900, 200]
+    },
+    {
+      "parameters": {
+        "text": "=🎯 **Opportunity Alert**\n\n{{ $json[\"text\"] }}\n\nFull report: OPPORTUNITIES_{{ $now.format('YYYY_MM_DD') }}.md",
+        "options": {}
+      },
+      "id": "telegram-hot-lead",
+      "name": "Telegram HOT Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [1100, 200],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credential-id",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Search Opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Opportunities": {
+      "main": [
+        [
+          {
+            "node": "Score Opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Opportunities": {
+      "main": [
+        [
+          {
+            "node": "Generate Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Report": {
+      "main": [
+        [
+          {
+            "node": "Save Report",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram HOT Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

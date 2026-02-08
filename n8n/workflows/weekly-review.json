@@ -1,0 +1,145 @@
+{
+  "name": "Weekly Review Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "cron": {
+            "expression": "0 20 * * 0"
+          }
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Sunday 8PM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "operation": "list",
+        "path": "memory/"
+      },
+      "id": "list-memory",
+      "name": "List Weekly Memory",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [300, 200]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "path": "PROGRESS.md"
+      },
+      "id": "read-progress",
+      "name": "Read Progress",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [300, 350]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "prompt": "=Generate weekly review summary:\n\nThis Week's Memory:\n{{ $json[\"content\"] }}\n\nProgress:\n{{ $node[\"Read Progress\"].json[\"content\"] }}\n\nFormat:\n## WEEKLY REVIEW - {{ $now.format('YYYY-MM-DD') }}\n\n### 🚢 What Shipped\n- \n\n### 🛑 What Stalled\n- \n\n### 🎯 Top 3 Priorities Next Week\n1. \n2. \n3. \n\n### ⚠️ 1 Constraint to Reduce Drift\n- ",
+        "options": {}
+      },
+      "id": "generate-review",
+      "name": "Generate Review",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [500, 275],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileName": "=WEEKLY_REVIEW_{{ $now.format('YYYY_MM_DD') }}.md",
+        "options": {}
+      },
+      "id": "save-review",
+      "name": "Save Review",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [700, 275]
+    },
+    {
+      "parameters": {
+        "text": "=📅 **Weekly Review Ready**\n\n{{ $json[\"text\"] }}"
+      },
+      "id": "telegram-notify",
+      "name": "Telegram Notify",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [900, 275],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credential-id",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "List Weekly Memory",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read Progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Weekly Memory": {
+      "main": [
+        [
+          {
+            "node": "Generate Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Progress": {
+      "main": [
+        [
+          {
+            "node": "Generate Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Review": {
+      "main": [
+        [
+          {
+            "node": "Save Review",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

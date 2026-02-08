@@ -80,20 +80,39 @@ music-sessions/
 
 ---
 
-## 4. CONTENT PIPELINE WORKFLOW
+## 4. CONTENT PIPELINE WORKFLOW ✅
 
 **Purpose**: Content ideas → research → drafting → scheduling
 
-**Trigger**: Manual or 2x weekly (cron: `0 10 * * 2,5`)
+**Trigger**: 2x weekly Tue/Thu/Sat (cron: `0 10 * * 2,4,6`)
+
+**File**: `n8n/workflows/content-pipeline.json`
 
 **Nodes**:
-1. **Trigger** - Manual or scheduled
-2. **Idea Pool** - Read from Notion "Content Ideas" database
-3. **Research** - Generate research brief (trends, competitors, hooks)
-4. **Drafting** - AI-assisted content creation
-5. **SEO Check** - Keyword optimization, headline scoring
-6. **Scheduling** - Queue for Buffer/Hootsuite/ nativo
-7. **Analytics** - Track performance after publish
+1. **Schedule Trigger** - 10 AM Tue/Thu/Sat
+2. **Read Ideas** - brain/04_research/content-ideas.md
+3. **Read Projects** - projects/active.md
+4. **AI Select Topic** - Choose best topic, format, hook
+5. **Create Draft** - Generate draft file
+6. **Telegram Notify** - Send content brief
+
+---
+
+## 5. WEEKLY REVIEW WORKFLOW ✅
+
+**Purpose**: Automated Sunday review and planning
+
+**Trigger**: Sunday 8 PM (cron: `0 20 * * 0`)
+
+**File**: `n8n/workflows/weekly-review.json`
+
+**Nodes**:
+1. **Schedule Trigger** - Sunday 8 PM
+2. **List Memory** - Read memory/ directory
+3. **Read Progress** - Read PROGRESS.md
+4. **AI Generate Review** - Shipped, stalled, priorities, constraints
+5. **Save Review** - Weekly review file
+6. **Telegram Notify** - Send summary
 
 ---
 
@@ -116,57 +135,56 @@ music-sessions/
 
 ---
 
-## 6. LOOP CLOSURE WORKFLOW
+## 6. LOOP CLOSURE WORKFLOW ✅
 
 **Purpose**: Clear open loops, organize tasks, prepare next day
 
-**Trigger**: Nightly 11:30 PM (cron: `30 23 * * *`)
+**Trigger**: Nightly 10 PM (cron: `0 22 * * *`)
+
+**File**: `n8n/workflows/loop-closure.json`
 
 **Nodes**:
-1. **Schedule Trigger** - 11:30 PM
-2. **Scan Sources** - BRAIN_DUMP.md, DAILY_BRIEF.md incomplete, emails
-3. **Loop Classification** - Goals / Actions / Ideas / Blockers
-4. **Task Generation** - Create Notion tasks for pending items
-5. **Prioritization** - Apply urgency/importance scoring
-6. **Tomorrow Prep** - Extract first action for tomorrow
-7. **Archive** - Close today's loop log
-8. **Night Flag** - Set system to "sleeping" mode
+1. **Schedule Trigger** - 10 PM nightly
+2. **AI Analyze Loops** - Analyze open loops from memory
+3. **AI Generate Report** - Classify (close/start/archive) + priority
+4. **Save Report** - LOOPS_YYYY_MM_DD.md
+5. **Telegram Notify** - Send loop summary
 
 ---
 
-## 7. OPPORTUNITY SNOOPER WORKFLOW
+## 7. OPPORTUNITY SNOOPER WORKFLOW ✅
 
 **Purpose**: Monitor keywords, score leads, alert on opportunities
 
-**Trigger**: Hourly (cron: `0 * * * *`)
-
-**Nodes**:
-1. **Schedule Trigger** - Every hour
-2. **Search APIs** - Twitter/X, Reddit, Indie Hackers, HN
-3. **Keyword Matching** - Check against 16-keyword list
-4. **Scoring** - Apply intent scoring (0-100)
-5. **Deduplication** - Filter already-known leads
-6. **Categorization** - HOT/WARM/COLD tags
-7. **CRM Update** - Add/update lead in Notion
-8. **Alert** - Telegram notification for HOT leads
-9. **Digest** - Hourly digest summary at :05
-
----
-
-## 8. AUTOPILOT HEALTH CHECK
-
-**Purpose**: Verify all systems operational, report anomalies
-
 **Trigger**: Every 6 hours (cron: `0 */6 * * *`)
+
+**File**: `n8n/workflows/opportunity-snooper.json`
 
 **Nodes**:
 1. **Schedule Trigger** - Every 6 hours
-2. **Script Health** - Verify scripts/scheduled tasks exist
-3. **Cron Check** - Verify cron jobs active
-4. **API Keys** - Test critical API connections
-5. **File Integrity** - Check required files exist
-6. **Report** - Generate health report
-7. **Alert** - Notify if any system degraded
+2. **AI Search Opportunities** - Search tracked keywords
+3. **AI Score** - Rate opportunities (0-100, HOT≥75)
+4. **AI Generate Report** - Categorize HOT/WARM/COLD
+5. **Save Report** - OPPORTUNITIES_YYYY_MM_DD.md
+6. **Telegram HOT Alert** - Immediate notification for HOT leads
+
+---
+
+## 8. HEALTH CHECK WORKFLOW ✅
+
+**Purpose**: Verify all systems operational, report anomalies
+
+**Trigger**: Every 4 hours (cron: `0 */4 * * *`)
+
+**File**: `n8n/workflows/health-check.json`
+
+**Nodes**:
+1. **Schedule Trigger** - Every 4 hours
+2. **System Health** - Node.js uptime & memory
+3. **Git Status** - Check repo changes
+4. **Activity Check** - Count recent file changes
+5. **AI Generate Summary** - System status + recommendations
+6. **Telegram Notify** - Send health report
 
 ---
 

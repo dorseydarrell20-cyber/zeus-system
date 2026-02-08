@@ -1,0 +1,147 @@
+{
+  "name": "Health Check Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "cron": {
+            "expression": "0 */4 * * *"
+          }
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 4 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "command": "=node -e \"console.log(JSON.stringify({ uptime: process.uptime(), memory: process.memoryUsage() }))\"",
+      },
+      "id": "check-system",
+      "name": "System Health",
+      "type": "n8n-nodes-base.exec",
+      "typeVersion": 1,
+      "position": [300, 200]
+    },
+    {
+      "parameters": {
+        "command": "=git status --porcelain"
+      },
+      "id": "check-git",
+      "name": "Git Status",
+      "type": "n8n-nodes-base.exec",
+      "typeVersion": 1,
+      "position": [300, 350]
+    },
+    {
+      "parameters": {
+        "command": "=wc -l PROGRESS.md memory/*.md 2>/dev/null | tail -1"
+      },
+      "id": "check-activity",
+      "name": "Activity Check",
+      "type": "n8n-nodes-base.exec",
+      "typeVersion": 1,
+      "position": [500, 200]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "prompt": "=Generate health summary:\n\nSystem:\n{{ $node[\"System Health\"].json }}\n\nGit:\n{{ $node[\"Git Status\"].json }}\n\nActivity:\n{{ $node[\"Activity Check\"].json }}\n\nFormat:\n## HEALTH CHECK - {{ $now.format('YYYY-MM-DD HH:mm') }}\n\n### ✅ System Status\n- Uptime: \n- Memory: \n\n### 📝 Recent Activity\n- \n\n### 🎯 Recommendations\n- ",
+        "options": {}
+      },
+      "id": "generate-summary",
+      "name": "Generate Summary",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [700, 275],
+      "credentials": {
+        "openAiApi": {
+          "id": "openai-credential-id",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "=�доров'я **Health Check**\n\n{{ $json[\"text\"] }}"
+      },
+      "id": "telegram-notify",
+      "name": "Telegram Notify",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [900, 275],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credential-id",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "System Health",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Git Status",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Activity Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "System Health": {
+      "main": [
+        [
+          {
+            "node": "Generate Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Git Status": {
+      "main": [
+        []
+      ]
+    },
+    "Activity Check": {
+      "main": [
+        [
+          {
+            "node": "Generate Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Summary": {
+      "main": [
+        [
+          {
+            "node": "Telegram Notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
