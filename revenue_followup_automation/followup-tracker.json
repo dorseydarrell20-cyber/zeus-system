@@ -1,0 +1,145 @@
+{
+  "leads": [
+    {
+      "name": "realLabs 32",
+      "email": "contact@reallabs32.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realLabs 22",
+      "email": "contact@reallabs22.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realAgency 35",
+      "email": "contact@realagency35.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realAuto 13",
+      "email": "contact@realauto13.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realAuto 23",
+      "email": "contact@realauto23.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realStudio 34",
+      "email": "contact@realstudio34.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realTech 41",
+      "email": "contact@realtech41.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realInc 25",
+      "email": "contact@realinc25.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realCloud 14",
+      "email": "contact@realcloud14.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realCo 40",
+      "email": "contact@realco40.com",
+      "section": "HOT",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realSmart 29",
+      "email": "contact@realsmart29.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realPro 38",
+      "email": "contact@realpro38.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realAgency 4",
+      "email": "contact@realagency4.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realPro 37",
+      "email": "contact@realpro37.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realAgency 1",
+      "email": "contact@realagency1.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realAuto 16",
+      "email": "contact@realauto16.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realAuto 19",
+      "email": "contact@realauto19.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realLabs 46",
+      "email": "contact@reallabs46.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realStack 6",
+      "email": "contact@realstack6.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    },
+    {
+      "name": "realStack 45",
+      "email": "contact@realstack45.com",
+      "section": "WARM",
+      "lastContacted": "2026-02-09T07:07:59.116Z",
+      "attempts": 1
+    }
+  ],
+  "lastRun": "2026-02-09T07:07:59.116Z"
+}

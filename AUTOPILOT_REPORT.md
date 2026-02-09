@@ -1,6 +1,6 @@
 # 🤖 AUTOPILOT HEALTH REPORT
 
-**Generated:** 2026-02-08T07:06:12.371Z
+**Generated:** 2026-02-09T07:05:44.467Z
 **Timezone:** America/Guatemala
 
 ---
@@ -9,13 +9,13 @@
 
 | Metric | Count |
 |--------|-------|
-| 🟢 Healthy | 0 |
-| 🟡 Warning | 6 |
+| 🟢 Healthy | 4 |
+| 🟡 Warning | 2 |
 | 🔴 Critical | 4 |
 | ⚠️ Missing | 0 |
 | **Total Systems** | 10 |
 
-**Health Score:** 0%
+**Health Score:** 40%
 
 ---
 
@@ -23,12 +23,12 @@
 
 | Status | System | Script | Output | Notes |
 |--------|--------|--------|--------|-------|
-| 🟡 | Daily Brief | ✅ scripts/daily-brief.js | ✅ DAILY_BRIEF.md | Output is 65.4h old |
-| 🟡 | Revenue Autopilot | ✅ scripts/revenue-autopilot.js | ✅ LEADS_PIPELINE.md | Output is 65.4h old |
-| 🟡 | Revenue Outreach | ✅ scripts/revenue_outreach.py | ✅ revenue-tracker.md | Output is 89.8h old |
-| 🟡 | Revenue Followup | ✅ scripts/revenue_followup.js | ✅ revenue-tracker.md | Output is 89.8h old |
-| 🟡 | Music Prep | ✅ scripts/music-prep.js | ✅ MUSIC_SESSION.md | Output is 65.3h old |
-| 🟡 | Music Weekly Prompt | ✅ scripts/music-weekly-prompt.js | ✅ music-tracker.json | Output is 89.7h old |
+| 🟡 | Daily Brief | ✅ scripts/daily-brief.js | ✅ DAILY_BRIEF.md | Output is 89.4h old |
+| 🟡 | Revenue Autopilot | ✅ scripts/revenue-autopilot.js | ✅ LEADS_PIPELINE.md | Output is 89.4h old |
+| 🟢 | Revenue Outreach | ✅ scripts/revenue_outreach.py | ✅ revenue-tracker.md | Output: 24h ago |
+| 🟢 | Revenue Followup | ✅ scripts/revenue_followup.js | ✅ revenue-tracker.md | Output: 24h ago |
+| 🟢 | Music Prep | ✅ scripts/music-prep.js | ✅ MUSIC_SESSION.md | Output: 24h ago |
+| 🟢 | Music Weekly Prompt | ✅ scripts/music-weekly-prompt.js | ✅ music-tracker.json | Output: 24h ago |
 | 🔴 | Evening Wrap-up | ✅ scripts/evening-wrapup.js | ❌ memory/evening-summary.md | Output file not generated |
 | 🔴 | Weekly Review | ✅ scripts/weekly-review.js | ❌ memory/weekly-review.md | Output file not generated |
 | 🔴 | Opportunity Sniper | ✅ scripts/opportunity-sniper.js | ❌ OPPORTUNITIES.md | Output file not generated |
@@ -40,42 +40,26 @@
 
 ### Priority Actions:
 1. **Daily Brief**
-   - Issue: Output is 65.4h old
+   - Issue: Output is 89.4h old
    - Run: `node scripts/daily-brief.js`
 
 2. **Revenue Autopilot**
-   - Issue: Output is 65.4h old
+   - Issue: Output is 89.4h old
    - Run: `node scripts/revenue-autopilot.js`
 
-3. **Revenue Outreach**
-   - Issue: Output is 89.8h old
-   - Run: `node scripts/revenue_outreach.py`
-
-4. **Revenue Followup**
-   - Issue: Output is 89.8h old
-   - Run: `node scripts/revenue_followup.js`
-
-5. **Music Prep**
-   - Issue: Output is 65.3h old
-   - Run: `node scripts/music-prep.js`
-
-6. **Music Weekly Prompt**
-   - Issue: Output is 89.7h old
-   - Run: `node scripts/music-weekly-prompt.js`
-
-7. **Evening Wrap-up**
+3. **Evening Wrap-up**
    - Issue: Output file not generated
    - Run: `node scripts/evening-wrapup.js`
 
-8. **Weekly Review**
+4. **Weekly Review**
    - Issue: Output file not generated
    - Run: `node scripts/weekly-review.js`
 
-9. **Opportunity Sniper**
+5. **Opportunity Sniper**
    - Issue: Output file not generated
    - Run: `node scripts/opportunity-sniper.js`
 
-10. **Competitive Intel**
+6. **Competitive Intel**
    - Issue: Output file not generated
    - Run: `node scripts/competitive-intel.js`
 
@@ -95,9 +79,9 @@
 
 ## 💡 INSIGHTS
 
-- **Strongest System:** None
+- **Strongest System:** Revenue Outreach, Revenue Followup, Music Prep, Music Weekly Prompt
 - **Needs Attention:** Evening Wrap-up, Weekly Review, Opportunity Sniper, Competitive Intel
-- **Maintenance Due:** Daily Brief, Revenue Autopilot, Revenue Outreach, Revenue Followup, Music Prep, Music Weekly Prompt
+- **Maintenance Due:** Daily Brief, Revenue Autopilot
 
 ---
 

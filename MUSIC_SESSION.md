@@ -178,3 +178,35 @@ Done is better than perfect. Release or archive, don't leave it in limbo.
 - 🎯 One new idea per session
 - 📁 Save to sessions/YYYY-MM/session-1-writing/
 - 🚫 Don't start mixing - that's for Building session
+
+---
+
+# 🎵 MUSIC SESSION #1 - Writing Session
+
+**Generated:** 2026-02-09
+**Type:** Writing 🎯 Session
+
+---
+
+## Goal
+**Create something new from scratch**
+
+### Focus Areas
+- [ ] Start with melody or beat
+- [ ] Capture raw idea (5-10 min)
+- [ ] Develop arrangement
+- [ ] Don't stop to edit - keep flowing
+
+### Time Allocation
+| Block | Duration | Focus |
+|-------|----------|-------|
+| Warm-up | 5 min | Play freely, find vibe |
+| Creation | 30 min | New idea, no editing |
+| Development | 20 min | Expand what works |
+| Capture | 5 min | Save/export properly |
+
+### Reminders
+- ✨ Done is better than perfect
+- 🎯 One new idea per session
+- 📁 Save to sessions/YYYY-MM/session-1-writing/
+- 🚫 Don't start mixing - that's for Building session
