@@ -1,0 +1,79 @@
+{
+  "transactions": [
+    {
+      "id": "2a9ffe71",
+      "description": "Rent payment",
+      "amount": 1200,
+      "type": "income",
+      "category": "Income",
+      "date": "2026-02-09T09:05:27.819Z",
+      "month": "2026-02"
+    },
+    {
+      "id": "9f8de5b2",
+      "description": "Grocery shopping",
+      "amount": 85.5,
+      "type": "income",
+      "category": "Income",
+      "date": "2026-02-09T09:05:28.257Z",
+      "month": "2026-02"
+    },
+    {
+      "id": "64b56cea",
+      "description": "Netflix subscription",
+      "amount": 15.99,
+      "type": "income",
+      "category": "Income",
+      "date": "2026-02-09T09:05:29.127Z",
+      "month": "2026-02"
+    },
+    {
+      "id": "8087b5c2",
+      "description": "Freelance payment",
+      "amount": 2500,
+      "type": "income",
+      "category": "Income",
+      "date": "2026-02-09T09:05:47.014Z",
+      "month": "2026-02"
+    },
+    {
+      "id": "23bffb06",
+      "description": "Rent payment",
+      "amount": 1200,
+      "type": "expense",
+      "category": "Housing",
+      "date": "2026-02-09T09:07:19.483Z",
+      "month": "2026-02"
+    },
+    {
+      "id": "f01ec87c",
+      "description": "Grocery shopping",
+      "amount": 85.5,
+      "type": "expense",
+      "category": "Food & Dining",
+      "date": "2026-02-09T09:07:19.916Z",
+      "month": "2026-02"
+    },
+    {
+      "id": "ee716ae4",
+      "description": "Netflix subscription",
+      "amount": 15.99,
+      "type": "expense",
+      "category": "Entertainment",
+      "date": "2026-02-09T09:07:20.347Z",
+      "month": "2026-02"
+    },
+    {
+      "id": "74c5cfef",
+      "description": "Freelance payment",
+      "amount": 2500,
+      "type": "income",
+      "category": "Income",
+      "date": "2026-02-09T09:07:20.781Z",
+      "month": "2026-02"
+    }
+  ],
+  "budgets": {},
+  "monthlyBudget": 2000,
+  "lastUpdated": "2026-02-09T09:07:20.783Z"
+}
