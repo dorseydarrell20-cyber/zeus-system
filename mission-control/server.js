@@ -240,7 +240,8 @@ app.get('/api/cfo', (req, res) => {
                 budgetUsedPercent,
                 avgDailyBurn,
                 runwayDays,
-                transactionCount: monthTransactions.length
+                transactionCount: monthTransactions.length,
+                recentTransactions: monthTransactions.slice(-10).reverse()
             });
         } else {
             res.json({
@@ -252,9 +253,48 @@ app.get('/api/cfo', (req, res) => {
                 budgetUsedPercent: 0,
                 avgDailyBurn: 0,
                 runwayDays: 0,
-                transactionCount: 0
+                transactionCount: 0,
+                recentTransactions: []
             });
         }
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// Add transaction to CFO data
+app.post('/api/cfo/transaction', (req, res) => {
+    try {
+        const { description, amount, type, category } = req.body;
+        
+        if (!description || !amount || !type) {
+            return res.status(400).json({ error: 'Missing required fields: description, amount, type' });
+        }
+
+        const cfoPath = path.join(process.cwd(), 'personal-cfo-data.json');
+        let data = { transactions: [], budgets: {}, monthlyBudget: 2000 };
+        
+        if (fs.existsSync(cfoPath)) {
+            data = JSON.parse(fs.readFileSync(cfoPath, 'utf-8'));
+        }
+
+        const now = new Date();
+        const transaction = {
+            id: Math.random().toString(36).substring(2, 10),
+            description,
+            amount: parseFloat(amount),
+            type, // 'income' or 'expense'
+            category: category || 'Uncategorized',
+            date: now.toISOString(),
+            month: now.toISOString().slice(0, 7)
+        };
+
+        data.transactions.push(transaction);
+        data.lastUpdated = now.toISOString();
+
+        fs.writeFileSync(cfoPath, JSON.stringify(data, null, 2));
+
+        res.json({ success: true, transaction });
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
