@@ -58,25 +58,25 @@ const REQUIRED_SYSTEMS = [
   {
     name: 'Evening Wrap-up',
     script: 'scripts/evening-wrapup.js',
-    expectedOutput: 'memory/evening-summary.md',
+    expectedOutput: 'EVENING_WRAPUP.md',
     required: false
   },
   {
     name: 'Weekly Review',
     script: 'scripts/weekly-review.js',
-    expectedOutput: 'memory/weekly-review.md',
+    expectedOutput: 'WEEKLY_REVIEW.md',
     required: false
   },
   {
     name: 'Opportunity Sniper',
     script: 'scripts/opportunity-sniper.js',
-    expectedOutput: 'OPPORTUNITIES.md',
+    expectedOutput: 'OPPORTUNITY_SNIPER.md',
     required: false
   },
   {
     name: 'Competitive Intel',
     script: 'scripts/competitive-intel.js',
-    expectedOutput: 'market-intel.md',
+    expectedOutput: 'COMPETITIVE_INTEL.md',
     required: false
   }
 ];

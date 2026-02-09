@@ -57,7 +57,7 @@ const COMPETITOR_DB = {
     category: 'All-in-one workspace',
     revenue: '$500M+ ARR',
     valuation: '$10B+',
-    funding: '$330M Series C`,
+    funding: '$330M Series C',
     growth: '40%+ YoY',
     pricing: '$8-25/user/month',
     moat: 'Network effects, data network, brand',
@@ -72,7 +72,7 @@ const COMPETITOR_DB = {
     category: 'Automation platform',
     revenue: '$200M+ ARR',
     valuation: '$5B+',
-    funding: '$150M Series B`,
+    funding: '$150M Series B',
     growth: '30%+ YoY',
     pricing: '$49-599/month',
     moat: 'App integrations (6K+ connectors)',
@@ -86,8 +86,8 @@ const COMPETITOR_DB = {
     type: 'direct',
     category: 'Database + Apps',
     revenue: '$250M+ ARR',
-    valuation: '$11B+`,
-    funding: '$450M Series D`,
+    valuation: '$11B+',
+    funding: '$450M Series D',
     growth: '35%+ YoY',
     pricing: '$20-45/user/month',
     moat: 'Rich UI, enterprise features, marketplace',
@@ -118,7 +118,7 @@ const COMPETITOR_DB = {
 function generateCompetitorMap(competitors) {
   const map = {
     direct: [],
-    indirect,
+    indirect: [],
     emerging: [],
     adjacent: []
   };
