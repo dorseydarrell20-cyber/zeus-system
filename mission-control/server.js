@@ -162,22 +162,22 @@ app.get('/api/cron-jobs', (req, res) => {
     }
 });
 
-// Briefs API - reads from second-brain/brain/03_journal/
+// Briefs API - reads from zeus/briefs/
 app.get('/api/briefs', (req, res) => {
     try {
-        const journalPath = path.join(process.cwd(), '..', 'second-brain', 'brain', '03_journal');
+        const briefsPath = 'C:/Users/Zeus2/zeus/briefs';
         const briefs = [];
         
-        if (fs.existsSync(journalPath)) {
-            const files = fs.readdirSync(journalPath).filter(f => f.endsWith('.md'));
+        if (fs.existsSync(briefsPath)) {
+            const files = fs.readdirSync(briefsPath).filter(f => f.endsWith('.md'));
             files.forEach(file => {
-                const filePath = path.join(journalPath, file);
+                const filePath = path.join(briefsPath, file);
                 const content = fs.readFileSync(filePath, 'utf-8');
-                const date = file.replace('.md', '');
+                const date = file.replace('DAILY_BRIEF_', '').replace('.md', '');
                 const preview = content.replace(/[#*`]/g, '').substring(0, 100);
                 briefs.push({
                     date,
-                    title: date,
+                    title: `Brief - ${date}`,
                     path: filePath,
                     preview: preview + '...'
                 });
@@ -193,14 +193,67 @@ app.get('/api/briefs', (req, res) => {
 app.get('/api/briefs/:date', (req, res) => {
     try {
         const { date } = req.params;
-        const journalPath = path.join(process.cwd(), '..', 'second-brain', 'brain', '03_journal');
-        const filePath = path.join(journalPath, `${date}.md`);
+        const briefsPath = 'C:/Users/Zeus2/zeus/briefs';
+        const filePath = path.join(briefsPath, `DAILY_BRIEF_${date}.md`);
         
         if (fs.existsSync(filePath)) {
             const content = fs.readFileSync(filePath, 'utf-8');
-            res.json({ date, title: date, content });
+            res.json({ date, title: `Brief - ${date}`, content });
         } else {
             res.status(404).json({ error: 'Brief not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// CFO API - Personal CFO data
+app.get('/api/cfo', (req, res) => {
+    try {
+        const cfoPath = path.join(process.cwd(), 'personal-cfo-data.json');
+        
+        if (fs.existsSync(cfoPath)) {
+            const data = JSON.parse(fs.readFileSync(cfoPath, 'utf-8'));
+            const currentMonth = new Date().toISOString().slice(0, 7);
+            const monthTransactions = data.transactions.filter(t => t.month === currentMonth);
+            
+            const totalIncome = monthTransactions
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            const totalExpenses = monthTransactions
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            const netCashFlow = totalIncome - totalExpenses;
+            const budgetRemaining = data.monthlyBudget - totalExpenses;
+            const budgetUsedPercent = (totalExpenses / data.monthlyBudget) * 100;
+            const avgDailyBurn = totalExpenses / Math.max(1, new Date().getDate());
+            const runwayDays = avgDailyBurn > 0 ? Math.floor(budgetRemaining / avgDailyBurn) : 999;
+            
+            res.json({
+                totalIncome,
+                totalExpenses,
+                netCashFlow,
+                budget: data.monthlyBudget,
+                budgetRemaining,
+                budgetUsedPercent,
+                avgDailyBurn,
+                runwayDays,
+                transactionCount: monthTransactions.length
+            });
+        } else {
+            res.json({
+                totalIncome: 0,
+                totalExpenses: 0,
+                netCashFlow: 0,
+                budget: 2000,
+                budgetRemaining: 2000,
+                budgetUsedPercent: 0,
+                avgDailyBurn: 0,
+                runwayDays: 0,
+                transactionCount: 0
+            });
         }
     } catch (error) {
         res.status(500).json({ error: error.message });

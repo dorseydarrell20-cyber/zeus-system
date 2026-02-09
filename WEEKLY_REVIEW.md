@@ -1,6 +1,6 @@
-# 📊 WEEKLY REVIEW - Feb 2 to Feb 6
+# 📊 WEEKLY REVIEW - Feb 9 to Feb 13
 
-**Generated:** 2/5/2026, 7:45:20 AM
+**Generated:** 2/9/2026, 3:01:15 AM
 
 ---
 
@@ -27,6 +27,9 @@
 - ✅ **Loop Closer** - Open Loop Management ✅
 - ✅ **Autopilot** - Master Automation Runner ✅
 - ✅ **Proactive Automation System** - Autonomous Goal Support ✅
+- ✅ **Claude Code Wrapper Script** (`scripts/claude-code-wrapper.js`)
+- ✅ **n8n Workflow Templates Documentation** (`n8n/WORKFLOW_TEMPLATES.md`)
+- ✅ **Importable n8n Workflows** (`n8n/workflows/`) - ALL 8 COMPLETE
 
 
 
@@ -38,8 +41,8 @@
 
 
 **Backlog items:**
-- Build Claude Code wrapper script
-- Create n8n workflow templates
+- - [x] ~~Build Claude Code wrapper script~~ ✅ Sprint 3
+- - [x] ~~Create n8n workflow templates~~ ✅ Sprint 3
 - Personal CFO (spending tracker)
 - Shadow You (avoidance loop detector)
 - Content workflow automation
@@ -58,7 +61,7 @@
 
 ## 🛡️ 1 CONSTRAINT TO REDUCE DRIFT
 
-One tab rule - close others before starting
+Close all tabs except current task
 
 ---
 
@@ -66,10 +69,10 @@ One tab rule - close others before starting
 
 | Metric | Value |
 |--------|-------|
-| Completed | 21 |
+| Completed | 24 |
 | In Progress | 0 |
 | Pending | 7 |
-| Completion Rate | 75% |
+| Completion Rate | 77% |
 
 ---
 

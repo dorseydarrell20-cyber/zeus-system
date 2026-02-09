@@ -1,4 +1,4 @@
-# 📋 DAILY BRIEF - Thursday, February 5, 2026
+# 📋 DAILY BRIEF - Monday, February 9, 2026
 
 ## 🌅 Morning Overview
 

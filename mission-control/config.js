@@ -2,25 +2,25 @@
 // ==========================================
 
 const CONFIG = {
-    // 💰 Show Me The Money GIF
-    // Rihanna - B*tch Better Have My Money
-    backgroundGif: 'bg-money.gif',
+    // 💰 B*tch Better Have My Money - Rihanna GIF
+    // Replace with any GIF URL you like
+    backgroundGif: 'https://media.giphy.com/media/MFsqcBSoOKPbjtmvWz/giphy.gif',
     
     // Opacity: 0.1 to 1.0 (lower = more transparent)
-    backgroundOpacity: 0.5,
+    backgroundOpacity: 0.4,
     
     // Blur amount for glassmorphism effect (0-20px)
-    glassBlur: 20,
+    glassBlur: 15,
     
     // Dark overlay gradient intensity (0-1)
-    overlayIntensity: 0.7
+    overlayIntensity: 0.75
 };
 
 // ==========================================
 // TO CHANGE THE BACKGROUND:
-// 1. Find an anime GIF you like (giphy.com, tenor.com)
+// 1. Find a GIF you like (giphy.com, tenor.com)
 // 2. Copy the direct GIF URL (ends in .gif)
-// 3. Paste it above in backgroundGif
+// 3. Update backgroundGif above
 // 4. Refresh the page
 // ==========================================
 
@@ -30,17 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function applyBackgroundConfig() {
-    const bgContainer = document.querySelector('.bg-container');
-    const bgGif = document.querySelector('.bg-gif');
+    const bgGif = document.getElementById('bgGif');
     const bgOverlay = document.querySelector('.bg-overlay');
     
-    if (bgGif) {
+    if (bgGif && CONFIG.backgroundGif) {
         bgGif.src = CONFIG.backgroundGif;
         bgGif.style.opacity = CONFIG.backgroundOpacity;
     }
     
     if (bgOverlay) {
-        // Dynamic overlay based on config
         const overlayColor = `rgba(13, 17, 23, ${CONFIG.overlayIntensity})`;
         bgOverlay.style.background = `linear-gradient(
             135deg,
@@ -52,7 +50,9 @@ function applyBackgroundConfig() {
     
     // Apply glassmorphism to panels
     document.querySelectorAll('.glass, .column, .header').forEach(el => {
-        el.style.backdropFilter = `blur(${CONFIG.glassBlur}px)`;
-        el.style.webkitBackdropFilter = `blur(${CONFIG.glassBlur}px)`;
+        if (CONFIG.glassBlur > 0) {
+            el.style.backdropFilter = `blur(${CONFIG.glassBlur}px)`;
+            el.style.webkitBackdropFilter = `blur(${CONFIG.glassBlur}px)`;
+        }
     });
 }

@@ -37,10 +37,47 @@
             background: var(--bg-primary);
             color: var(--text-primary);
             min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Container */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-gif {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100vw;
+            min-height: 100vh;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+        }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(13,17,23,0.7) 0%, rgba(22,27,34,0.6) 50%, rgba(13,17,23,0.7) 100%);
+            z-index: 1;
         }
 
         .header {
-            background: var(--bg-primary);
+            background: rgba(13, 17, 23, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border-color);
             padding: 12px 24px;
             display: flex;
@@ -147,11 +184,33 @@
         .main-container {
             display: flex;
             height: calc(100vh - 57px);
+            position: relative;
+            z-index: 10;
         }
 
         .sidebar {
             width: 240px;
-            background: var(--bg-secondary);
+            background: rgba(22, 27, 34, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-right: 1px solid var(--border-color);
+        }
+
+        .content {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            background: rgba(13, 17, 23, 0.4);
+        }
+
+        .contentArea {
+            background: rgba(22, 27, 34, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+        }
             border-right: 1px solid var(--border-color);
             padding: 16px 12px;
             display: flex;
@@ -756,6 +815,12 @@
     </style>
 </head>
 <body>
+    <!-- Background -->
+    <div class="bg-container">
+        <img class="bg-gif" id="bgGif" src="https://media.giphy.com/media/MFsqcBSoOKPbjtmvWz/giphy.gif" alt="Background">
+        <div class="bg-overlay"></div>
+    </div>
+
     <header class="header">
         <div class="header-left">
             <div class="logo">MC</div>
@@ -771,6 +836,9 @@
                 </button>
                 <button class="nav-link" onclick="switchView('leads')">
                     <i class="fas fa-funnel-dollar"></i> Leads
+                </button>
+                <button class="nav-link" onclick="switchView('cfo')">
+                    <i class="fas fa-wallet"></i> Budget
                 </button>
                 <button class="nav-link" onclick="switchView('music')">
                     <i class="fas fa-music"></i> Music
@@ -798,6 +866,10 @@
                 <div class="sidebar-item">
                     <i class="fas fa-fire"></i> Hot Leads
                     <span class="count hot" id="sidebarHotCount">0</span>
+                </div>
+                <div class="sidebar-item" onclick="switchView('cfo')">
+                    <i class="fas fa-dollar-sign"></i> Budget
+                    <span class="count" id="sidebarBudget">$2k</span>
                 </div>
                 <div class="sidebar-item">
                     <i class="fas fa-music"></i> Music Sessions
@@ -899,8 +971,9 @@
                 const leads = await parseLeads();
                 const cronJobs = await fetchCronJobs();
                 const musicSession = await fetchMusicSession();
+                const cfoData = await fetchCFOData();
                 
-                dashboardData = { tasks, leads, cronJobs, musicSession };
+                dashboardData = { tasks, leads, cronJobs, musicSession, cfoData };
                 renderCurrentView();
                 updateSidebarStats();
             } catch (error) {
@@ -911,9 +984,17 @@
 
         async function parseTasksFromBrief() {
             try {
-                const response = await fetch('DAILY_BRIEF.md');
+                const response = await fetch('/api/briefs');
                 if (!response.ok) return getMockTasks();
-                const text = await response.text();
+                const briefs = await response.json();
+                if (!briefs || briefs.length === 0) return getMockTasks();
+                
+                // Get the latest brief content
+                const latestBrief = briefs[0];
+                const briefRes = await fetch(`/api/briefs/${latestBrief.date}`);
+                if (!briefRes.ok) return getMockTasks();
+                const briefData = await briefRes.json();
+                const text = briefData.content;
                 
                 const tasks = [];
                 const lines = text.split('\n');
@@ -975,6 +1056,17 @@
             return { sessionNumber: 1, type: 'Finishing', completed: 0, total: 8, nextSession: 'Saturday 7:30 PM' };
         }
 
+        async function fetchCFOData() {
+            try {
+                const response = await fetch('/api/cfo');
+                if (!response.ok) return null;
+                return await response.json();
+            } catch (error) {
+                console.error('Failed to fetch CFO data:', error);
+                return null;
+            }
+        }
+
         function getMockTasks() {
             return [
                 { id: 't1', title: 'Write music today (at least 30 min)', priority: 'high', status: 'backlog', timebox: 'Quick Win' },
@@ -1010,6 +1102,11 @@
         function updateSidebarStats() {
             document.getElementById('sidebarTaskCount').textContent = dashboardData.tasks.length;
             document.getElementById('sidebarHotCount').textContent = dashboardData.leads.filter(l => l.status === 'hot').length;
+            if (dashboardData.cfoData) {
+                const budgetRemaining = dashboardData.cfoData.budgetRemaining;
+                document.getElementById('sidebarBudget').textContent = 
+                    budgetRemaining >= 0 ? `$${Math.round(budgetRemaining)}` : `-$${Math.abs(Math.round(budgetRemaining))}`;
+            }
             if (dashboardData.musicSession) {
                 document.getElementById('sidebarMusicCount').textContent = 
                     `${dashboardData.musicSession.completed}/${dashboardData.musicSession.total}`;
@@ -1036,6 +1133,7 @@
                 case 'dashboard': content.innerHTML = renderDashboard(); break;
                 case 'tasks': content.innerHTML = renderTasks(); break;
                 case 'leads': content.innerHTML = renderLeads(); break;
+                case 'cfo': content.innerHTML = renderCFO(); break;
                 case 'music': content.innerHTML = renderMusic(); break;
                 case 'automation': content.innerHTML = renderAutomation(); break;
             }
@@ -1047,6 +1145,8 @@
             const musicProgress = dashboardData.musicSession ? 
                 Math.round((dashboardData.musicSession.completed / dashboardData.musicSession.total) * 100) : 0;
             const nextJob = dashboardData.cronJobs[0]?.nextRun || '-';
+            const cfo = dashboardData.cfoData;
+            const budgetLeft = cfo ? `$${Math.round(cfo.budgetRemaining)}` : '$-';
 
             return `
                 <div class="view-header">
@@ -1071,8 +1171,8 @@
                         <div class="stat-label">Hot Leads</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-value pink">${musicProgress}%</div>
-                        <div class="stat-label">Music Progress</div>
+                        <div class="stat-value ${cfo && cfo.budgetRemaining >= 0 ? 'green' : 'red'}">${budgetLeft}</div>
+                        <div class="stat-label">Budget Left</div>
                     </div>
                     <div class="stat">
                         <div class="stat-value green">${nextJob}</div>
@@ -1089,13 +1189,13 @@
                         <i class="fas fa-envelope-open"></i>
                         <div class="quick-action-label">Send Outreach</div>
                     </div>
+                    <div class="quick-action" onclick="switchView('cfo')">
+                        <i class="fas fa-wallet"></i>
+                        <div class="quick-action-label">Budget</div>
+                    </div>
                     <div class="quick-action" onclick="switchView('music')">
                         <i class="fas fa-headphones"></i>
                         <div class="quick-action-label">Music Session</div>
-                    </div>
-                    <div class="quick-action" onclick="switchView('automation')">
-                        <i class="fas fa-sliders-h"></i>
-                        <div class="quick-action-label">Automation</div>
                     </div>
                 </div>
 
@@ -1276,6 +1376,111 @@
                             <div class="cron-next">Next: ${job.nextRun}</div>
                         </div>
                     `).join('')}
+                </div>
+            `;
+        }
+
+        function renderCFO() {
+            const cfo = dashboardData.cfoData;
+            if (!cfo) {
+                return `
+                    <div class="view-header">
+                        <div class="view-title">Budget & CFO</div>
+                    </div>
+                    <p style="color: var(--text-muted);">Unable to load CFO data. Run 'node scripts/personal-cfo.js --report' first.</p>
+                `;
+            }
+
+            const budgetStatus = cfo.budgetUsedPercent > 90 ? '🔴' : 
+                                 cfo.budgetUsedPercent > 75 ? '🟡' : '🟢';
+            const runwayStatus = cfo.runwayDays < 15 ? '🔴' : 
+                                 cfo.runwayDays < 30 ? '🟡' : '🟢';
+
+            return `
+                <div class="view-header">
+                    <div class="view-title">💰 Budget & CFO</div>
+                    <div class="view-actions">
+                        <button class="btn btn-secondary" onclick="window.open('CFO_REPORT.md', '_blank')">
+                            <i class="fas fa-file-alt"></i> Full Report
+                        </button>
+                        <button class="btn btn-primary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <div class="stat-value green">+$${cfo.totalIncome.toLocaleString()}</div>
+                        <div class="stat-label">Income</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value red">-$${cfo.totalExpenses.toLocaleString()}</div>
+                        <div class="stat-label">Expenses</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value ${cfo.netCashFlow >= 0 ? 'green' : 'red'}">$${cfo.netCashFlow.toLocaleString()}</div>
+                        <div class="stat-label">Net Cash Flow</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value ${cfo.budgetRemaining >= 500 ? 'green' : 'red'}">$${cfo.budgetRemaining.toLocaleString()}</div>
+                        <div class="stat-label">Budget Left</div>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat">
+                        <div class="stat-value blue">${cfo.budgetUsedPercent.toFixed(1)}%</div>
+                        <div class="stat-label">Budget Used ${budgetStatus}</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value yellow">$${cfo.avgDailyBurn.toFixed(0)}/day</div>
+                        <div class="stat-label">Daily Burn</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value ${cfo.runwayDays >= 30 ? 'green' : cfo.runwayDays >= 15 ? 'yellow' : 'red'}">${cfo.runwayDays} days</div>
+                        <div class="stat-label">Runway ${runwayStatus}</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value purple">${cfo.transactionCount}</div>
+                        <div class="stat-label">Transactions</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;">
+                    <div class="column">
+                        <div class="column-header">
+                            <div class="column-title">Income Sources</div>
+                        </div>
+                        <div class="column-content">
+                            <div style="padding: 12px; background: rgba(63, 185, 80, 0.1); border-radius: 6px; margin-bottom: 8px;">
+                                <div style="font-size: 12px; color: var(--text-muted);">Freelance / Revenue</div>
+                                <div style="font-size: 20px; font-weight: 700; color: var(--accent-green);">+$${cfo.totalIncome.toLocaleString()}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="column-header">
+                            <div class="column-title">Monthly Budget</div>
+                        </div>
+                        <div class="column-content">
+                            <div style="padding: 12px; background: var(--bg-tertiary); border-radius: 6px;">
+                                <div style="font-size: 12px; color: var(--text-muted);">Allocated Budget</div>
+                                <div style="font-size: 20px; font-weight: 700;">$${cfo.budget.toLocaleString()}</div>
+                                <div style="margin-top: 8px; height: 8px; background: var(--bg-primary); border-radius: 4px; overflow: hidden;">
+                                    <div style="width: ${Math.min(100, cfo.budgetUsedPercent)}%; height: 100%; background: ${cfo.budgetUsedPercent > 90 ? 'var(--accent-red)' : cfo.budgetUsedPercent > 75 ? 'var(--accent-yellow)' : 'var(--accent-green)'};"></div>
+                                </div>
+                                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">${cfo.budgetUsedPercent.toFixed(1)}% used</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 16px; background: var(--bg-secondary); border-radius: 8px; border: 1px solid var(--border-color);">
+                    <h4 style="font-size: 14px; margin-bottom: 12px;">💡 Quick Commands</h4>
+                    <code style="display: block; padding: 8px 12px; background: var(--bg-tertiary); border-radius: 4px; font-size: 12px; margin-bottom: 8px;">node scripts/personal-cfo.js --add "Netflix $15.99"</code>
+                    <code style="display: block; padding: 8px 12px; background: var(--bg-tertiary); border-radius: 4px; font-size: 12px; margin-bottom: 8px;">node scripts/personal-cfo.js --import transactions.csv</code>
+                    <code style="display: block; padding: 8px 12px; background: var(--bg-tertiary); border-radius: 4px; font-size: 12px;">node scripts/personal-cfo.js --report</code>
                 </div>
             `;
         }
