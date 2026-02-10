@@ -425,7 +425,7 @@ app.delete('/api/sync/state', (req, res) => {
 });
 
 // Start server
-.env.NOTconst PORT = processION_MCP_PORT || 3001;
+const PORT = process.env.NOTION_MCP_PORT || 3001;
 app.listen(PORT, () => {
     console.log(`
 🚀 Notion MCP Server (Night Shift Sprint 3)
