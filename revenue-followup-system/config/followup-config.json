@@ -1,0 +1,33 @@
+{
+    "intervals": [3, 7, 14],
+    "dryRun": true,
+    "leadDatabasePath": "./leads.json",
+    "maxFollowups": 3,
+    "notificationChannels": {
+        "email": {
+            "enabled": true,
+            "provider": "sendgrid"
+        },
+        "slack": {
+            "enabled": false,
+            "webhookUrl": null
+        }
+    },
+    "templates": {
+        "interval3": {
+            "name": "First Follow-up",
+            "daysAfter": 3,
+            "tone": "Friendly reminder"
+        },
+        "interval7": {
+            "name": "Second Follow-up",
+            "daysAfter": 7,
+            "tone": "Value reminder"
+        },
+        "interval14": {
+            "name": "Final Follow-up",
+            "daysAfter": 14,
+            "tone": "Closing the loop"
+        }
+    }
+}
