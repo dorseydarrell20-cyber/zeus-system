@@ -1,0 +1,16 @@
+{
+  "transactions": [
+    {
+      "id": "t3npmo7o",
+      "description": "Sprint 4 Test Transaction",
+      "amount": 39.02,
+      "type": "expense",
+      "category": "Testing",
+      "date": "2026-02-09T11:03:21.031Z",
+      "month": "2026-02"
+    }
+  ],
+  "budgets": {},
+  "monthlyBudget": 2000,
+  "lastUpdated": "2026-02-09T11:03:21.031Z"
+}

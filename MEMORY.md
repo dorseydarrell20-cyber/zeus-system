@@ -198,6 +198,18 @@ Every run must produce:
 - Build small PRs for automation improvements
 - Create templates/SOPs from repeated work
 
+## Known Issues & Workarounds
+
+### OpenClaw Webhook Configuration Blocked
+- **Issue**: Even at v2026.2.9, root-level "webhooks" key not recognized
+- **Error**: `Config validation failed: <root>: Unrecognized key: "webhooks"`
+- **Workaround**: 
+  1. Check OpenClaw docs for correct config path
+  2. OR switch to polling approach (server periodically calls OpenClaw API)
+- **Unified Command server**: Built and ready at `http://10.0.0.214:3737`
+  - Endpoint: `POST /api/webhook/openclaw`
+  - API Key: `openclaw-webhook-secret-2026`
+
 ## Communication Style
 - Direct + high-signal
 - Propose 2-3 options if ambiguous, recommend one

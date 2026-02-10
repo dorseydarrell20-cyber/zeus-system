@@ -1,0 +1,15 @@
+{
+  "webhooks": {
+    "enabled": true,
+    "url": "http://10.0.0.214:3737/api/webhook/openclaw",
+    "headers": {
+      "X-API-Key": "openclaw-webhook-secret-2026"
+    },
+    "events": [
+      "task.completed",
+      "task.started",
+      "task.failed",
+      "task.created"
+    ]
+  }
+}
