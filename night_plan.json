@@ -1,9 +1,10 @@
 {
   "night_plan": {
     "night_shift_1": {
-      "sprint": 1,
-      "phase": "planning",
+      "sprint": 2,
+      "phase": "building",
       "created": "2026-02-09T23:02:00-06:00",
+      "updated": "2026-02-10T01:13:00-06:00",
       "planned_by": "Zeus",
       "build_sequence": [
         {
@@ -13,13 +14,16 @@
           "type": "revenue_automation",
           "priority": 1,
           "timebox": "30min",
+          "actual_time": "~20min",
+          "status": "completed",
+          "commit": "9add8c9",
           "accept_criteria": [
             "Follow-up reminder logic implemented",
             "Configurable intervals (3/7/14 days)",
             "Dry-run mode for safety",
             "README with usage instructions"
           ],
-          "branch": "feature/revenue-followup-system",
+          "branch": "feature/night-shift-sprint-2",
           "dependencies": []
         },
         {
@@ -29,6 +33,7 @@
           "type": "notion_integration",
           "priority": 2,
           "timebox": "45min",
+          "status": "pending",
           "accept_criteria": [
             "MCP server configured for Notion API",
             "Task creation endpoint working",
@@ -45,6 +50,7 @@
           "type": "music_session",
           "priority": 3,
           "timebox": "15min",
+          "status": "pending",
           "accept_criteria": [
             "Weekly prompt generated",
             "Session prep checklist created",
@@ -60,6 +66,7 @@
           "type": "autopilot",
           "priority": 4,
           "timebox": "10min",
+          "status": "pending",
           "accept_criteria": [
             "All scripts running",
             "Logs accessible",
@@ -75,10 +82,15 @@
         "Dry-run modes enabled for all integrations",
         "Document before deploying"
       ],
+      "sprint_progress": {
+        "completed": 1,
+        "pending": 3,
+        "percentage": "25%"
+      },
       "next_actions": [
-        "Create feature/revenue-followup-system branch",
-        "Implement follow-up reminder system",
-        "PR for review"
+        "Implement Notion Task Sync MCP (sys-001)",
+        "Create music session prep prompt",
+        "Run autopilot health check"
       ]
     }
   }
