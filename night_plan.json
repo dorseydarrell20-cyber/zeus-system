@@ -34,7 +34,7 @@
           "priority": 2,
           "timebox": "45min",
           "status": "completed",
-          "commit": "pending",
+          "commit": "33d4fd2",
           "accept_criteria": [
             "MCP server configured for Notion API",
             "Task creation endpoint working",
