@@ -33,7 +33,8 @@
           "type": "notion_integration",
           "priority": 2,
           "timebox": "45min",
-          "status": "pending",
+          "status": "completed",
+          "commit": "pending",
           "accept_criteria": [
             "MCP server configured for Notion API",
             "Task creation endpoint working",
