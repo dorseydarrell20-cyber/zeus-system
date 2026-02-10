@@ -1,65 +1,85 @@
 {
-  "plan_id": "night_shift_1",
-  "sprint": 1,
-  "created": "2026-02-08T23:00:00-06:00",
-  "phase": "planning",
-  "build_sequence": [
-    {
-      "order": 1,
-      "task_id": "aut-001",
-      "name": "Autopilot Health Check",
-      "type": "autopilot",
-      "timebox": "10min",
-      "action": "Verify autopilot scripts running and healthy",
-      "outputs": ["autopilot_health_report.md"],
-      "ready": true,
-      "dependencies": []
-    },
-    {
-      "order": 2,
-      "task_id": "mus-001",
-      "name": "Music Session Prep",
-      "type": "music_session",
-      "timebox": "15min",
-      "action": "Generate weekly music session prompt and prep materials",
-      "outputs": ["music_weekly_prompt.md"],
-      "ready": true,
-      "dependencies": []
-    },
-    {
-      "order": 3,
-      "task_id": "rev-001",
-      "name": "Revenue Outreach Follow-up System",
-      "type": "revenue_automation",
-      "timebox": "30min",
-      "action": "Build automation for lead follow-up reminders",
-      "outputs": ["revenue_followup_automation/"],
-      "ready": true,
-      "dependencies": ["aut-001"]
-    },
-    {
-      "order": 4,
-      "task_id": "sys-001",
-      "name": "Notion Task Sync",
-      "type": "notion_integration",
-      "timebox": "45min",
-      "action": "Create MCP integration for Notion Tasks database sync",
-      "outputs": ["notion_task_sync/"],
-      "ready": true,
-      "dependencies": ["mus-001"]
+  "night_plan": {
+    "night_shift_1": {
+      "sprint": 1,
+      "phase": "planning",
+      "created": "2026-02-09T23:02:00-06:00",
+      "planned_by": "Zeus",
+      "build_sequence": [
+        {
+          "order": 1,
+          "task_id": "rev-001",
+          "name": "Revenue Outreach Follow-up System",
+          "type": "revenue_automation",
+          "priority": 1,
+          "timebox": "30min",
+          "accept_criteria": [
+            "Follow-up reminder logic implemented",
+            "Configurable intervals (3/7/14 days)",
+            "Dry-run mode for safety",
+            "README with usage instructions"
+          ],
+          "branch": "feature/revenue-followup-system",
+          "dependencies": []
+        },
+        {
+          "order": 2,
+          "task_id": "sys-001",
+          "name": "Notion Task Sync MCP",
+          "type": "notion_integration",
+          "priority": 2,
+          "timebox": "45min",
+          "accept_criteria": [
+            "MCP server configured for Notion API",
+            "Task creation endpoint working",
+            "Dry-run safety checks",
+            "Integration documentation"
+          ],
+          "branch": "feature/notion-task-sync",
+          "dependencies": ["rev-001"]
+        },
+        {
+          "order": 3,
+          "task_id": "mus-001",
+          "name": "Music Session Prep",
+          "type": "music_session",
+          "priority": 3,
+          "timebox": "15min",
+          "accept_criteria": [
+            "Weekly prompt generated",
+            "Session prep checklist created",
+            "Saved to appropriate location"
+          ],
+          "branch": "feature/music-session-prep",
+          "dependencies": []
+        },
+        {
+          "order": 4,
+          "task_id": "aut-001",
+          "name": "Autopilot Health Check",
+          "type": "autopilot",
+          "priority": 4,
+          "timebox": "10min",
+          "accept_criteria": [
+            "All scripts running",
+            "Logs accessible",
+            "Health report generated"
+          ],
+          "branch": "feature/autopilot-healthcheck",
+          "dependencies": []
+        }
+      ],
+      "total_estimated_time": "100min",
+      "constraints": [
+        "PR flow only - no direct pushes",
+        "Dry-run modes enabled for all integrations",
+        "Document before deploying"
+      ],
+      "next_actions": [
+        "Create feature/revenue-followup-system branch",
+        "Implement follow-up reminder system",
+        "PR for review"
+      ]
     }
-  ],
-  "total_estimated_time": "100min",
-  "constraints": [
-    "All work in feature branches",
-    "Create PRs for review - no direct pushes",
-    "Max timebox per task - stop and flag if exceeded",
-    "Document progress in nightly_build_log.md"
-  ],
-  "success_criteria": [
-    "All 4 tasks completed or timeboxed",
-    "At least 2 PRs created",
-    "Health check completed and verified",
-    "Build log updated"
-  ]
+  }
 }
