@@ -1,0 +1,14 @@
+{
+  "name": "openclaw-adapter",
+  "version": "1.0.0",
+  "description": "Polling adapter for OpenClaw - polls OpenClaw API and forwards events to Unified Command",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "express": "^4.18.0"
+  }
+}
