@@ -1,110 +1,80 @@
 {
-  "night_plan": {
-    "night_shift_1": {
-      "sprint": 2,
-      "phase": "building",
-      "created": "2026-02-09T23:02:00-06:00",
-      "updated": "2026-02-10T01:13:00-06:00",
-      "planned_by": "Zeus",
-      "build_sequence": [
-        {
-          "order": 1,
-          "task_id": "rev-001",
-          "name": "Revenue Outreach Follow-up System",
-          "type": "revenue_automation",
-          "priority": 1,
-          "timebox": "30min",
-          "actual_time": "~20min",
-          "status": "completed",
-          "commit": "9add8c9",
-          "accept_criteria": [
-            "Follow-up reminder logic implemented",
-            "Configurable intervals (3/7/14 days)",
-            "Dry-run mode for safety",
-            "README with usage instructions"
-          ],
-          "branch": "feature/night-shift-sprint-2",
-          "dependencies": []
-        },
-        {
-          "order": 2,
-          "task_id": "sys-001",
-          "name": "Notion Task Sync MCP",
-          "type": "notion_integration",
-          "priority": 2,
-          "timebox": "45min",
-          "actual_time": "~40min",
-          "status": "completed",
-          "commit": "33d4fd2",
-          "accept_criteria": [
-            "MCP server configured for Notion API",
-            "Task creation endpoint working",
-            "Dry-run safety checks",
-            "Integration documentation"
-          ],
-          "branch": "feature/notion-task-sync",
-          "dependencies": ["rev-001"]
-        },
-        {
-          "order": 3,
-          "task_id": "mus-001",
-          "name": "Music Session Prep",
-          "type": "music_session",
-          "priority": 3,
-          "timebox": "15min",
-          "status": "pending",
-          "accept_criteria": [
-            "Weekly prompt generated",
-            "Session prep checklist created",
-            "Saved to appropriate location"
-          ],
-          "branch": "feature/music-session-prep",
-          "dependencies": []
-        },
-        {
-          "order": 4,
-          "task_id": "aut-001",
-          "name": "Autopilot Health Check",
-          "type": "autopilot",
-          "priority": 4,
-          "timebox": "10min",
-          "status": "pending",
-          "accept_criteria": [
-            "All scripts running",
-            "Logs accessible",
-            "Health report generated"
-          ],
-          "branch": "feature/autopilot-healthcheck",
-          "dependencies": []
-        }
-      ],
-      "sprint_4_complete": {
-        "completed_at": "2026-02-10T05:02:00.000Z",
-        "tasks_polished": [
-          "Syntax error fixed in notion-mcp-server.js (line 244)",
-          "Test suite validated",
-          "README documentation complete",
-          "Dashboard updated with build status"
+  "night_plan_1": {
+    "created": "2026-02-10T23:05:00-06:00",
+    "sprint": 1,
+    "status": "planned",
+    "execution_order": [
+      {
+        "step": 1,
+        "task_id": "aut-001",
+        "name": "Autopilot Health Check",
+        "duration": "10min",
+        "action": "Verify autopilot scripts running on 10.0.0.214 and 10.0.0.67",
+        "checkpoints": [
+          "Check PM2 process status for all automation services",
+          "Verify webhook endpoints responding",
+          "Review yesterday's error logs",
+          "Confirm disk space > 20%"
+        ]
+      },
+      {
+        "step": 2,
+        "task_id": "rev-001",
+        "name": "Revenue Outreach Follow-up System",
+        "duration": "30min",
+        "action": "Build automated follow-up reminder system",
+        "checkpoints": [
+          "Read LEADS_PIPELINE.md for current lead status",
+          "Create n8n workflow for follow-up reminders (7-day, 14-day cadence)",
+          "Add webhook to trigger when lead status = 'contacted'",
+          "Test dry-run mode before activation",
+          "PR for review"
         ],
-        "total_builds_this_night": 3,
-        "next_session": "Feb 10, 2026 at 11:00 PM"
+        "deliverable": "n8n workflow JSON + README.md"
       },
-      "total_estimated_time": "100min",
-      "constraints": [
-        "PR flow only - no direct pushes",
-        "Dry-run modes enabled for all integrations",
-        "Document before deploying"
-      ],
-      "sprint_progress": {
-        "completed": 1,
-        "pending": 3,
-        "percentage": "25%"
+      {
+        "step": 3,
+        "task_id": "sys-001",
+        "name": "Notion Task Sync",
+        "duration": "45min",
+        "action": "Create MCP integration for Notion Tasks database",
+        "checkpoints": [
+          "Read NOTION_TASKS.md for API requirements",
+          "Set up Notion API integration token",
+          "Create MCP server wrapper for task CRUD operations",
+          "Implement auto-sync trigger (every 30min or on change)",
+          "Test with sample task creation",
+          "PR for review"
+        ],
+        "deliverable": "MCP server + config + test script"
       },
-      "next_actions": [
-        "Implement Notion Task Sync MCP (sys-001)",
-        "Create music session prep prompt",
-        "Run autopilot health check"
-      ]
-    }
+      {
+        "step": 4,
+        "task_id": "mus-001",
+        "name": "Music Session Prep",
+        "duration": "15min",
+        "action": "Generate weekly music session materials",
+        "checkpoints": [
+          "Read MUSIC_SESSION.md for current prompts",
+          "Create this week's session theme",
+          "Generate DAW template suggestions",
+          "Add to signal-inbox for Thursday reminder"
+        ],
+        "deliverable": "music_session_2026-02-13.md"
+      }
+    ],
+    "total_estimated_time": "100min",
+    "constraints": [
+      "All work in branches - NO direct pushes",
+      "PR required for merge",
+      "Test in dry-run mode before commit",
+      "Stop at 90min mark if not complete - flag for next session"
+    ],
+    "success_criteria": [
+      "All 4 tasks have PR created",
+      "Autopilot health verified",
+      "No breaking changes deployed",
+      "Session logged in SHIP_LOG.md"
+    ]
   }
 }
