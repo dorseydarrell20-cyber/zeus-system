@@ -1,0 +1,193 @@
+{
+  "name": "Revenue Follow-up System",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "execute",
+        "command": "=echo \"Triggered at $(date)\""
+      },
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [100, 200],
+      "notesInFlow": true,
+      "notes": "Webhook endpoint for lead status updates"
+    },
+    {
+      "parameters": {
+        "resource": "spreadsheet",
+        "operation": "read",
+        "filePath": "={{ $json.leads_file || 'LEADS_PIPELINE.md' }}"
+      },
+      "name": "Read Leads Pipeline",
+      "type": "n8n-nodes-base.readSpreadsheet",
+      "typeVersion": 1,
+      "position": [300, 200],
+      "notes": "Parse leads from markdown pipeline"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "operation": "equalTo",
+              "value2": "contacted"
+            }
+          ],
+          "dateTime": [
+            {
+              "value1": "={{ $json.last_contacted_at }}",
+              "operation": "olderThanTime",
+              "unit": "days",
+              "amount": 7
+            }
+          ]
+        }
+      },
+      "name": "Check 7-day Follow-up",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [500, 200],
+      "notes": "Filter leads needing 7-day follow-up"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "operation": "equalTo",
+              "value2": "contacted"
+            }
+          ],
+          "dateTime": [
+            {
+              "value1": "={{ $json.last_contacted_at }}",
+              "operation": "olderThanTime",
+              "unit": "days",
+              "amount": 14
+            }
+          ]
+        }
+      },
+      "name": "Check 14-day Follow-up",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [500, 400],
+      "notes": "Filter leads needing 14-day follow-up"
+    },
+    {
+      "parameters": {
+        "to": "={{ $json.email }}",
+        "subject": "Following up - AI automation for {{ $json.company }}",
+        "options": {}
+      },
+      "name": "Send 7-day Follow-up",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [700, 100],
+      "notes": "Send 7-day follow-up email"
+    },
+    {
+      "parameters": {
+        "to": "={{ $json.email }}",
+        "subject": "Still thinking about AI automation for {{ $json.company }}",
+        "options": {}
+      },
+      "name": "Send 14-day Follow-up",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [700, 400],
+      "notes": "Send 14-day follow-up email"
+    },
+    {
+      "parameters": {
+        "webhookUrl": "http://10.0.0.214:3737/api/webhook/notion",
+        "httpMethod": "POST",
+        "options": {}
+      },
+      "name": "Notify Unified Command",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [900, 200],
+      "notes": "Log follow-up sent to Unified Command"
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Leads Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Leads Pipeline": {
+      "main": [
+        [
+          {
+            "node": "Check 7-day Follow-up",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check 14-day Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check 7-day Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Send 7-day Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check 14-day Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Send 14-day Follow-up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send 7-day Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Notify Unified Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send 14-day Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Notify Unified Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

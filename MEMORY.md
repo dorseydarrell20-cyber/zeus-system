@@ -203,12 +203,22 @@ Every run must produce:
 ### OpenClaw Webhook Configuration Blocked
 - **Issue**: Even at v2026.2.9, root-level "webhooks" key not recognized
 - **Error**: `Config validation failed: <root>: Unrecognized key: "webhooks"`
-- **Workaround**: 
-  1. Check OpenClaw docs for correct config path
-  2. OR switch to polling approach (server periodically calls OpenClaw API)
-- **Unified Command server**: Built and ready at `http://10.0.0.214:3737`
+- **Workaround**: Polling approach - server periodically calls OpenClaw API
+- **Solution**: Built OpenClaw Polling Adapter with:
+  - Webhook callback (POSTs to Unified Command server)
+  - Dry-run mode for safe testing
+  - Disk persistence (state survives restarts)
+  - Health check endpoint
+- **Unified Command server**: `http://10.0.0.214:3737`
   - Endpoint: `POST /api/webhook/openclaw`
   - API Key: `openclaw-webhook-secret-2026`
+  - Status: Functional, stores events in memory
+
+### Test Isolation Learning
+- Shared state files pollute test results
+- Solution: Use per-test temp directories (`tmp_path` fixture)
+- Windows doesn't support signal handlers in asyncio
+- Solution: Mock `_running` flag for testing polling behavior
 
 ## Communication Style
 - Direct + high-signal
@@ -245,6 +255,37 @@ Generate report covering:
 - **Current priorities**: What I believe your focus areas are
 - **Potentially outdated**: What may no longer apply
 - **Reinforcements**: What needs to be re-confirmed or strengthened
+
+---
+
+## Pending Tasks (from 2026-02-11 - Sprint 2 Progress)
+
+### Immediate ✅ COMPLETED THIS SPRINT
+1. ✅ Create file-based adapter source code (openclaw-adapter/src/index.js)
+2. ✅ Add health check endpoint for monitoring
+3. ✅ Create PM2 ecosystem config (ecosystem.config.js)
+4. ✅ Document architecture (ARCHITECTURE.md)
+5. ✅ Document deployment steps (DEPLOYMENT.md)
+6. ✅ Commit to feature/night-shift-sprint-2 branch
+
+### Next (Requires Manual SSH)
+7. Deploy to 10.0.0.67 (clone, npm install, PM2 start)
+8. Test health endpoint from remote
+9. Verify event forwarding to Unified Command
+
+### Short-term
+3. Wire Zeus to process session_update events (track sessions, flag long-running, surface stats)
+4. Add OpenClaw panel to dashboard
+5. Hook Hades into session events (review/summarize completed sessions)
+
+### Hardening
+6. Add webhook API key to Unified Command .env (proper secret)
+7. Telegram notifications for new OpenClaw sessions
+8. Health endpoint monitoring (uptime check)
+
+### Longer-term
+9. Supabase backend for persistent event/session storage
+10. Multi-machine dashboard (10.0.0.214 + 10.0.0.67)
 
 ---
 

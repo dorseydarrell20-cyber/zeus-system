@@ -1,0 +1,24 @@
+{
+  "name": "notion-tasks",
+  "version": "1.0.0",
+  "description": "MCP server for Notion Tasks CRUD operations",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "sync": "node sync.js",
+    "test": "node test.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@notionhq/client": "^2.2.0",
+    "dotenv": "^16.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "keywords": ["mcp", "notion", "tasks", "automation"],
+  "author": "Zeus",
+  "license": "MIT"
+}
