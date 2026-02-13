@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      --accent: #a855f7;
+      --accent-glow: rgba(168, 85, 247, 0.4);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --text: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.6);
+    }
+    
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #0f0f1a 100%);
+      min-height: 100vh;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent) 0%, #7c3aed 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    
+    .logo h1 {
+      font-size: 28px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .uptime {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    
+    .uptime-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    
+    .stat-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--glass-shadow);
+    }
+    
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+    
+    .stat-icon.events { background: rgba(59, 130, 246, 0.2); }
+    .stat-icon.sessions { background: rgba(168, 85, 247, 0.2); }
+    .stat-icon.tasks { background: rgba(34, 197, 94, 0.2); }
+    .stat-icon.long-running { background: rgba(245, 158, 11, 0.2); }
+    
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Panels */
+    .panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    
+    .panel-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .panel-content {
+      padding: 24px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    
+    .panel-content::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .panel-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    .panel-content::-webkit-scrollbar-thumb {
+      background: var(--glass-border);
+      border-radius: 3px;
+    }
+    
+    /* Event Stream */
+    .event-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.02);
+      transition: background 0.2s;
+    }
+    
+    .event-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .event-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    
+    .event-icon.task { background: rgba(34, 197, 94, 0.2); }
+    .event-icon.session { background: rgba(168, 85, 247, 0.2); }
+    .event-icon.system { background: rgba(59, 130, 246, 0.2); }
+    
+    .event-details {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .event-type {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    
+    .event-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    .event-time {
+      color: var(--text-muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    
+    /* Task List */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+    }
+    
+    .task-status {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    
+    .task-status.active { background: var(--success); box-shadow: 0 0 10px var(--success); }
+    .task-status.long-running { background: var(--warning); box-shadow: 0 0 10px var(--warning); }
+    .task-status.completed { background: var(--accent); }
+    
+    .task-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .task-id {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .task-duration {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    
+    .long-running-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--warning);
+    }
+    
+    /* Health Panel */
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    
+    .health-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+    }
+    
+    .health-status {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    
+    .health-status.ok { background: rgba(34, 197, 94, 0.2); }
+    .health-status.warning { background: rgba(245, 158, 11, 0.2); }
+    .health-status.error { background: rgba(239, 68, 68, 0.2); }
+    
+    .health-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    
+    .health-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    /* Loading State */
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      color: var(--text-muted);
+    }
+    
+    .loading::after {
+      content: '';
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--glass-border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      margin-left: 12px;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+    }
+    
+    /* Refresh Button */
+    .refresh-btn {
+      padding: 8px 16px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .refresh-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .refresh-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">⚡</div>
+        <h1>OpenClaw Dashboard</h1>
+      </div>
+      <div class="uptime">
+        <div class="uptime-dot"></div>
+        <span>Server Uptime: <strong id="uptime">--</strong></span>
+      </div>
+    </header>
+    
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon events">📊</div>
+        <div class="stat-value" id="total-events">0</div>
+        <div class="stat-label">Total Events</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon sessions">🔗</div>
+        <div class="stat-value" id="active-sessions">0</div>
+        <div class="stat-label">Active Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon tasks">✓</div>
+        <div class="stat-value" id="completed-tasks">0</div>
+        <div class="stat-label">Completed Tasks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon long-running">⚠</div>
+        <div class="stat-value" id="long-running">0</div>
+        <div class="stat-label">Long-Running Tasks</div>
+      </div>
+    </div>
+    
+    <!-- Main Grid -->
+    <div class="main-grid">
+      <!-- Event Stream -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📜 Event Stream</div>
+          <button class="refresh-btn" onclick="refreshData()">Refresh</button>
+        </div>
+        <div class="panel-content" id="events-container">
+          <div class="loading">Loading events...</div>
+        </div>
+      </div>
+      
+      <!-- Right Column -->
+      <div>
+        <!-- Active Tasks -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <div class="panel-title">📋 Active Tasks</div>
+            <button class="refresh-btn" onclick="refreshData()">Refresh</button>
+          </div>
+          <div class="panel-content" id="tasks-container">
+            <div class="loading">Loading tasks...</div>
+          </div>
+        </div>
+        
+        <!-- OpenClaw Live Status -->
+        <div class="panel" style="margin-bottom: 24px;">
+          <div class="panel-header">
+            <div class="panel-title">🔷 OpenClaw Live</div>
+            <button class="refresh-btn" onclick="refreshOpenClaw()">Refresh</button>
+          </div>
+          <div class="panel-content" id="openclaw-container">
+            <div class="loading">Connecting to OpenClaw...</div>
+          </div>
+        </div>
+        
+        <!-- Health Status -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">💚 Health Status</div>
+          </div>
+          <div class="panel-content">
+            <div class="health-grid">
+              <div class="health-item">
+                <div class="health-status ok" id="health-gateway">●</div>
+                <div>
+                  <div class="health-label">Gateway</div>
+                  <div class="health-value" id="health-gateway-status">Checking...</div>
+                </div>
+              </div>
+              <div class="health-item">
+                <div class="health-status ok" id="health-adapter">●</div>
+                <div>
+                  <div class="health-label">Adapter</div>
+                  <div class="health-value" id="health-adapter-status">Checking...</div>
+                </div>
+              </div>
+              <div class="health-item">
+                <div class="health-status ok" id="health-server">●</div>
+                <div>
+                  <div class="health-label">Unified Command</div>
+                  <div class="health-value" id="health-server-status">Checking...</div>
+                </div>
+              </div>
+              <div class="health-item">
+                <div class="health-status ok" id="health-uptime">●</div>
+                <div>
+                  <div class="health-label">Last Updated</div>
+                  <div class="health-value" id="last-updated">--</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    const API_BASE = window.location.origin;
+    const EVENT_ICONS = {
+      'task.started': '▶',
+      'task.completed': '✓',
+      'task.status_changed': '↻',
+      'session.start': '🔗',
+      'session.update': '🔄',
+      'system': '⚙'
+    };
+    
+    function formatTime(isoString) {
+      const date = new Date(isoString);
+      return date.toLocaleTimeString();
+    }
+    
+    function formatDuration(ms) {
+      if (!ms) return '--';
+      const seconds = Math.floor(ms / 1000);
+      const minutes = Math.floor(seconds / 60);
+      const hours = Math.floor(minutes / 60);
+      
+      if (hours > 0) return `${hours}h ${minutes % 60}m`;
+      if (minutes > 0) return `${minutes}m ${seconds % 60}s`;
+      return `${seconds}s`;
+    }
+    
+    async function fetchStats() {
+      try {
+        const response = await fetch(`${API_BASE}/api/stats`);
+        return await response.json();
+      } catch (error) {
+        console.error('Failed to fetch stats:', error);
+        return null;
+      }
+    }
+    
+    async function fetchEvents() {
+      try {
+        const response = await fetch(`${API_BASE}/api/events?limit=20`);
+        return await response.json();
+      } catch (error) {
+        console.error('Failed to fetch events:', error);
+        return [];
+      }
+    }
+    
+    async function fetchTasks() {
+      try {
+        const response = await fetch(`${API_BASE}/api/tasks`);
+        return await response.json();
+      } catch (error) {
+        console.error('Failed to fetch tasks:', error);
+        return { active: [], completed: [] };
+      }
+    }
+    
+    async function fetchOpenClawStatus() {
+      try {
+        const response = await fetch(`${API_BASE}/api/openclaw/status`);
+        if (response.ok) {
+          return await response.json();
+        }
+        return null;
+      } catch (error) {
+        console.error('Failed to fetch OpenClaw status:', error);
+        return null;
+      }
+    }
+    
+    async function fetchOpenClawSessions() {
+      try {
+        const response = await fetch(`${API_BASE}/api/openclaw/sessions`);
+        if (response.ok) {
+          return await response.json();
+        }
+        return [];
+      } catch (error) {
+        console.error('Failed to fetch OpenClaw sessions:', error);
+        return [];
+      }
+    }
+    
+    async function fetchOpenClawTasks() {
+      try {
+        const response = await fetch(`${API_BASE}/api/openclaw/tasks`);
+        if (response.ok) {
+          return await response.json();
+        }
+        return [];
+      } catch (error) {
+        console.error('Failed to fetch OpenClaw tasks:', error);
+        return [];
+      }
+    }
+    
+    async function checkHealth() {
+      const endpoints = [
+        { id: 'gateway', url: 'http://10.0.0.214:3737/health' },
+        { id: 'adapter', url: 'http://127.0.0.1:3737/health' },
+        { id: 'server', url: `${API_BASE}/health` }
+      ];
+      
+      for (const endpoint of endpoints) {
+        const el = document.getElementById(`health-${endpoint.id}`);
+        const statusEl = document.getElementById(`health-${endpoint.id}-status`);
+        
+        try {
+          const response = await fetch(endpoint.url, { mode: 'cors' });
+          if (response.ok) {
+            el.className = 'health-status ok';
+            statusEl.textContent = 'Healthy';
+          } else {
+            el.className = 'health-status warning';
+            statusEl.textContent = 'Degraded';
+          }
+        } catch (error) {
+          el.className = 'health-status error';
+          statusEl.textContent = 'Offline';
+        }
+      }
+    }
+    
+    function renderEvents(events) {
+      const container = document.getElementById('events-container');
+      
+      if (!events || events.length === 0) {
+        container.innerHTML = '<div class="empty-state">No events yet</div>';
+        return;
+      }
+      
+      container.innerHTML = events.slice().reverse().map(event => {
+        const iconType = event.event.startsWith('task') ? 'task' : 
+                        event.event.startsWith('session') ? 'session' : 'system';
+        return `
+          <div class="event-item">
+            <div class="event-icon ${iconType}">${EVENT_ICONS[event.event] || '📌'}</div>
+            <div class="event-details">
+              <div class="event-type">${event.event}</div>
+              <div class="event-meta">
+                <span>${event.data?.taskId || event.data?.sessionId || '—'}</span>
+              </div>
+            </div>
+            <div class="event-time">${formatTime(event.timestamp)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderTasks(tasksData) {
+      const container = document.getElementById('tasks-container');
+      const tasks = tasksData.active || [];
+      
+      if (tasks.length === 0) {
+        container.innerHTML = '<div class="empty-state">No active tasks</div>';
+        return;
+      }
+      
+      container.innerHTML = tasks.slice(0, 10).map(task => {
+        const isLongRunning = task.data?.longRunning;
+        const duration = task.data?.durationMs || task.data?.duration;
+        return `
+          <div class="task-item">
+            <div class="task-status ${isLongRunning ? 'long-running' : 'active'}"></div>
+            <div class="task-info">
+              <div class="task-id">${task.data?.taskId || task.data?.id || 'Unknown Task'}</div>
+              <div class="task-duration">Duration: ${formatDuration(duration)}</div>
+            </div>
+            ${isLongRunning ? '<span class="long-running-badge">⚠ Long-Running</span>' : ''}
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderOpenClaw(status, sessions, tasks) {
+      const container = document.getElementById('openclaw-container');
+      
+      if (!status) {
+        container.innerHTML = '<div class="empty-state">OpenClaw unreachable</div>';
+        return;
+      }
+      
+      const sessionCount = Array.isArray(sessions) ? sessions.length : 0;
+      const taskCount = Array.isArray(tasks) ? tasks.length : 0;
+      
+      container.innerHTML = `
+        <div class="openclaw-grid">
+          <div class="openclaw-stat">
+            <div class="openclaw-value">${status.model || 'N/A'}</div>
+            <div class="openclaw-label">Model</div>
+          </div>
+          <div class="openclaw-stat">
+            <div class="openclaw-value">${sessionCount}</div>
+            <div class="openclaw-label">Sessions</div>
+          </div>
+          <div class="openclaw-stat">
+            <div class="openclaw-value">${taskCount}</div>
+            <div class="openclaw-label">Tasks</div>
+          </div>
+          <div class="openclaw-stat">
+            <div class="openclaw-value">${status.channel || 'N/A'}</div>
+            <div class="openclaw-label">Channel</div>
+          </div>
+        </div>
+        <div class="openclaw-timestamp">Last sync: ${new Date().toLocaleTimeString()}</div>
+      `;
+    }
+    
+    function renderStats(stats) {
+      if (!stats) return;
+      
+      document.getElementById('total-events').textContent = stats.summary?.totalEvents || 0;
+      document.getElementById('active-sessions').textContent = stats.summary?.activeSessions || 0;
+      document.getElementById('completed-tasks').textContent = stats.summary?.completedTasks || 0;
+      document.getElementById('long-running').textContent = stats.summary?.longRunningTasks || 0;
+      
+      if (stats.timestamps?.uptimeSeconds) {
+        const hours = Math.floor(stats.timestamps.uptimeSeconds / 3600);
+        const minutes = Math.floor((stats.timestamps.uptimeSeconds % 3600) / 60);
+        const seconds = stats.timestamps.uptimeSeconds % 60;
+        document.getElementById('uptime').textContent = 
+          `${hours}h ${minutes}m ${seconds}s`;
+      }
+      
+      document.getElementById('last-updated').textContent = new Date().toLocaleTimeString();
+    }
+    
+    async function refreshData() {
+      const [stats, events, tasks] = await Promise.all([
+        fetchStats(),
+        fetchEvents(),
+        fetchTasks()
+      ]);
+      
+      renderStats(stats);
+      renderEvents(events);
+      renderTasks(tasks);
+      checkHealth();
+    }
+    
+    // Initial load
+    refreshData();
+    
+    // Auto-refresh every 5 seconds
+    setInterval(refreshData, 5000);
+  </script>
+</body>
+</html>
