@@ -44,6 +44,9 @@
 - ❌ Don't make it feel "corporate" or "enterprise"
 - ❌ Don't repeat the same layout across tools
 - ❌ Don't over-animate (keep it purposeful)
+- ❌ Don't build UI-only systems (agents need API)
+- ❌ Don't skip events table (it's the flight recorder)
+- ❌ Don't create lock-in (export/import is requirement)
 
 ## Darrell Taste Hooks (What Works)
 | Pattern | Example |
@@ -54,11 +57,15 @@
 | Spinner animations | Processing states |
 | Hover lift effects | Cards lift slightly on hover |
 | **Image Reveal Effects** | Left-to-right wipe with purple glow edge |
+| **Dual-surface design** | UI for human + API for agents |
+| **Events as flight recorder** | Audit log for everything |
+| **Local-first** | Export/import no lock-in |
 
 ## Newly Acquired Techniques
 | Technique | Source | When to Use |
 |-----------|--------|-------------|
 | WebGL Image Reveal | Deeo Studio YouTube (2026-02-04) | Hero sections, portfolio pieces, dramatic reveals |
+| Personal OS primitives | Darrell PRD (2026-02-12) | Artifact/Task/Signal system with dual-surface |
 
 ## Reference Links (Gold Standards)
 - `signal-inbox/index.html` - Vibrant, animated, action-oriented
