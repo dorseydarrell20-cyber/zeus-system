@@ -314,6 +314,41 @@
       color: var(--warning);
     }
     
+    /* OpenClaw Panel */
+    .openclaw-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    .openclaw-stat {
+      padding: 12px;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .openclaw-value {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .openclaw-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .openclaw-timestamp {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    
     /* Health Panel */
     .health-grid {
       display: grid;
@@ -764,11 +799,23 @@
       checkHealth();
     }
     
+    async function refreshOpenClaw() {
+      const [status, sessions, tasks] = await Promise.all([
+        fetchOpenClawStatus(),
+        fetchOpenClawSessions(),
+        fetchOpenClawTasks()
+      ]);
+      
+      renderOpenClaw(status, sessions, tasks);
+    }
+    
     // Initial load
     refreshData();
+    refreshOpenClaw();
     
     // Auto-refresh every 5 seconds
     setInterval(refreshData, 5000);
+    setInterval(refreshOpenClaw, 10000);
   </script>
 </body>
 </html>

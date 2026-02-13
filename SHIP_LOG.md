@@ -1,5 +1,86 @@
 # Ship Log
 
+**Night Shift Sprint 3** | 2026-02-13
+
+---
+
+## ✅ Delivered
+
+| Task | Deliverable | Status |
+|------|------------|--------|
+| srv-001 | unified-command/server.js | ✅ Complete |
+| ui-001 | unified-command/dashboard.html | ✅ Complete |
+| tst-001 | openclaw-adapter/test/ | ✅ Complete |
+| tst-002 | unified-command/test/ | ✅ Complete |
+
+---
+
+## Artifacts
+
+### Unified Command Server
+- `unified-command/server.js` - Enhanced with:
+  - Session event processing with timestamp tracking
+  - Long-running task detection (>30 min flag)
+  - `/api/stats` endpoint for session statistics
+  - Proper logging with DEBUG/INFO/WARN/ERROR levels
+  - `/api/log-level` endpoint for runtime control
+
+### OpenClaw Dashboard
+- `unified-command/dashboard.html` - Glassmorphism UI featuring:
+  - Dark mode with glassmorphism design
+  - Real-time active sessions display
+  - Task monitoring with long-running detection badges
+  - Event stream with live updates (5s refresh)
+  - Health status panel (gateway, adapter, server)
+  - Uptime display
+
+### Test Suite
+- `openclaw-adapter/test/adapter.test.js` - Adapter behavior tests
+- `openclaw-adapter/test/README.md` - Test documentation
+- `unified-command/test/server.test.js` - Server endpoint tests
+- `unified-command/test/runner.js` - Test runner
+
+---
+
+## 🚀 To Review
+
+### PR #XX: Night Shift Sprint 3 - Dashboard & Enhancements
+- [ ] Review Unified Command server enhancements
+- [ ] Test `/api/stats` endpoint functionality
+- [ ] Verify long-running task detection
+- [ ] Test dashboard UI and real-time updates
+- [ ] Run adapter test suite (`node openclaw-adapter/test/adapter.test.js`)
+- [ ] Run server test suite (`node unified-command/test/runner.js`)
+
+---
+
+## 📈 Metrics
+
+| Metric | Value |
+|--------|-------|
+| Time Elapsed | ~90 min |
+| Tasks Completed | 4/4 |
+| Files Created | 6 |
+| Lines Added | ~1,500 |
+
+---
+
+## Next Session
+
+### Priority Items
+1. Deploy dashboard to production server
+2. Configure log rotation for unified command
+3. Add WebSocket support for real-time dashboard updates
+4. Implement task timeout alerts
+
+### Night Shift Sprint 4
+- OpenClaw v2 API integration
+- Multi-tenant session support
+- Advanced analytics dashboard
+- Slack/Discord notifications
+
+---
+
 **Night Shift Sprint 1** | 2026-02-11
 
 ---
