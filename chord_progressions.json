@@ -1,0 +1,112 @@
+{
+  "version": "1.0.0",
+  "description": "Starter chord progressions for weekly music sessions",
+  "tempo_range": "70-140 BPM",
+  "themes": [
+    {
+      "name": "Neon Nights",
+      "key": "D minor",
+      "scale": "D harmonic minor",
+      "tempo": "100-120",
+      "progressions": [
+        {
+          "name": "Cyberpunk Drive",
+          "pattern": ["Dm", "Bb", "C", "Am"],
+          "description": "Driving, intense, perfect for synth leads"
+        },
+        {
+          "name": "Midnight Run",
+          "pattern": ["Dm", "F", "C", "G"],
+          "description": "Uplifting minor progression with dominant flavor"
+        },
+        {
+          "name": "Electric Dreams",
+          "pattern": ["Dm", "Am7", "Bb", "C"],
+          "description": "Smooth jazz-influenced electronic feel"
+        }
+      ]
+    },
+    {
+      "name": "Midnight Train",
+      "key": "C major",
+      "scale": "C major / C minor",
+      "tempo": "70-85",
+      "progressions": [
+        {
+          "name": "Lo-Fi Sunday",
+          "pattern": ["C", "Am", "Dm", "G"],
+          "description": "Classic hip-hop foundation"
+        },
+        {
+          "name": "Jazz Cafe",
+          "pattern": ["Dm7", "G13", "Cmaj7", "Am7"],
+          "description": "Smooth jazz chords with extensions"
+        },
+        {
+          "name": "Chill Wave",
+          "pattern": ["C", "Fmaj7", "Em7", "Am7"],
+          "description": "Dreamy, open feel for sampling"
+        }
+      ]
+    },
+    {
+      "name": "Electric Storm",
+      "key": "A minor",
+      "scale": "A minor (natural)",
+      "tempo": "125-138",
+      "progressions": [
+        {
+          "name": "Peak Time",
+          "pattern": ["Am", "F", "C", "G"],
+          "description": "Big room energy, simple but effective"
+        },
+        {
+          "name": "Progressive Journey",
+          "pattern": ["Am", "Em", "F", "C"],
+          "description": "Building tension and release"
+        },
+        {
+          "name": "Techno Pulse",
+          "pattern": ["Am", "Dm", "Em", "F"],
+          "description": "Repetitive, hypnotic techno feel"
+        }
+      ]
+    },
+    {
+      "name": "Desert Wind",
+      "key": "E Phrygian",
+      "scale": "E Phrygian",
+      "tempo": "90-110",
+      "progressions": [
+        {
+          "name": "Sahara",
+          "pattern": ["E Phrygian", "D", "C", "E Phrygian"],
+          "description": "Exotic, cinematic, expansive"
+        },
+        {
+          "name": "Nomad",
+          "pattern": ["E Phrygian", "B7", "E Phrygian", "A7"],
+          "description": "Middle Eastern flavor with dominant tension"
+        },
+        {
+          "name": "Oasis",
+          "pattern": ["Em7", "Am7", "B7sus", "B7"],
+          "description": "Lush, dreamy resolution"
+        }
+      ]
+    }
+  ],
+  "tips": {
+    "extensions": "Add 7ths, 9ths, and suspended chords for depth",
+    "inversions": "Use bass inversions to keep movement smooth",
+    "voicings": "Spread voicings create wider stereo image",
+    "passing": "Insert passing chords between changes for flow"
+  },
+  "example_progression_usage": {
+    "context": "Neon Nights - Cyberpunk Drive",
+    "chord": "Dm",
+    "voicing_recommendation": "Open voicing: D-F-A, octave A below, F above",
+    "texture": "Layer with saw synth, slight detune, low-pass filter",
+    "rhythm": "Eighth notes with syncopated accents on 2 and 4"
+  }
+}

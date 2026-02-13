@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://Zeus2.io/schemas/revenue-leads.json",
+  "title": "Revenue Lead Tracking",
+  "description": "Structure for tracking outreach leads and follow-ups",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "enum": ["1.0.0"],
+      "default": "1.0.0"
+    },
+    "leads": {
+      "type": "array",
+      "description": "Array of leads being tracked",
+      "items": {
+        "$ref": "#/$defs/Lead"
+      },
+      "default": []
+    }
+  },
+  "$defs": {
+    "Lead": {
+      "type": "object",
+      "required": ["id", "name", "email", "status", "createdAt", "followUps"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the lead"
+        },
+        "name": {
+          "type": "string",
+          "description": "Contact name or company"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Primary contact email"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["cold_outreach", "referral", "website", "linkedin", "twitter", "other"],
+          "default": "cold_outreach"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "interested", "proposal", "negotiation", "closed_won", "closed_lost"],
+          "default": "new"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "default": "medium"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the lead was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the lead was last updated"
+        },
+        "followUps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FollowUp"
+          },
+          "description": "Follow-up schedule for this lead"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Notes and call history"
+        },
+        "value": {
+          "type": "number",
+          "description": "Estimated deal value in USD"
+        }
+      }
+    },
+    "FollowUp": {
+      "type": "object",
+      "required": ["id", "dueAt", "type", "status"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique follow-up identifier"
+        },
+        "dueAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this follow-up is due"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["email", "call", "meeting", "proposal", "check_in"],
+          "description": "Type of follow-up action"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "completed", "skipped", "missed"],
+          "default": "pending"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the follow-up was completed"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Notes about this follow-up"
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "version": "1.0.0",
+      "leads": [
+        {
+          "id": "lead-001",
+          "name": "Acme Corp",
+          "email": "contact@acme.com",
+          "source": "linkedin",
+          "status": "contacted",
+          "priority": "high",
+          "createdAt": "2026-02-10T10:00:00Z",
+          "updatedAt": "2026-02-11T14:30:00Z",
+          "followUps": [
+            {
+              "id": "fu-001",
+              "dueAt": "2026-02-15T09:00:00Z",
+              "type": "proposal",
+              "status": "pending"
+            }
+          ],
+          "notes": [
+            "Initial outreach sent via LinkedIn",
+            "CEO expressed interest in AI automation"
+          ],
+          "value": 2500
+        }
+      ]
+    }
+  ]
+}
