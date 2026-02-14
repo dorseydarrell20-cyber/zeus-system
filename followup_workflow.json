@@ -1,0 +1,225 @@
+{
+  "name": "Revenue Follow-up Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "rules": {
+            "values": [
+              {
+                "logicalOperator": "and",
+                "operation": {
+                  "type": "dateTime",
+                  "value": {
+                    "type": "fixed",
+                    "hour": 9
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Load leads from file or API\nconst fs = require('fs');\nconst leadsData = fs.readFileSync('./data/leads_pipeline.json', 'utf8');\nconst leads = JSON.parse(leadsData).leads;\n\n// Import follow-up logic\nconst { processFollowups, FOLLOWUP_RULES } = require('./followup_logic.js');\n\n// Process leads for follow-ups\nconst result = processFollowups(leads);\n\nreturn result.tasks.map(task => ({\n  json: task\n}));"
+      },
+      "name": "Process Follow-ups",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [300, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "values": [
+            {
+              "operation": {
+                "type": "string",
+                "value": "equalTo"
+              },
+              "value": "",
+              "propertyValue": {
+                "property": "priority"
+              }
+            }
+          ]
+        }
+      },
+      "name": "Filter High Priority",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [500, 200]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "resource": "email",
+        "to": "={{ $json.email }}",
+        "subject": "Following up on your AI automation needs",
+        "body": "={{ 'Hi ' + $json.contact + ',\\n\\nFollowing up on my message about automating ' + $json.company + '\\'s workflow.\\n\\nI understand you\\'re busy - just wanted to share that I have availability for new clients this month.\\n\\nBest,\\nDarrell' }}",
+        "options": {}
+      },
+      "name": "Send Email - HOT",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [700, 100],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-account",
+          "name": "Gmail Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "resource": "email",
+        "to": "={{ $json.email }}",
+        "subject": "Quick question about your automation goals",
+        "body": "={{ 'Hi ' + $json.contact + ',\\n\\nFollowing up on my message about AI automation for ' + $json.company + '.\\n\\nWould you be open to a 15-minute call to discuss how I can help?\\n\\nBest,\\nDarrell' }}",
+        "options": {}
+      },
+      "name": "Send Email - WARM",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [700, 300],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-account",
+          "name": "Gmail Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "resource": "task",
+        "properties": {
+          "title": "={{ 'Follow-up: ' + $json.company }}",
+          "dueDate": "={{ new Date(Date.now() + $json.due_in_days * 86400000).toISOString() }}",
+          "notes": "={{ 'Tier: ' + $json.tier + ', Template: ' + $json.template + ', Reason: ' + $json.reason }}"
+        }
+      },
+      "name": "Create Notion Task",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 1,
+      "position": [900, 200],
+      "credentials": {
+        "notionApi": {
+          "id": "notion-account",
+          "name": "Notion Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "// Update lead follow-up status\nconst fs = require('fs');\nconst leadsFile = './data/leads_pipeline.json';\nconst leadsData = JSON.parse(fs.readFileSync(leadsFile, 'utf8'));\n\nconst updatedLead = $input.first().json;\nconst leadIndex = leadsData.leads.findIndex(l => l.id === updatedLead.lead_id);\n\nif (leadIndex >= 0) {\n  if (!leadsData.leads[leadIndex].outreach_history) {\n    leadsData.leads[leadIndex].outreach_history = [];\n  }\n  \n  leadsData.leads[leadIndex].outreach_history.push({\n    date: new Date().toISOString(),\n    channel: 'email',\n    template: updatedLead.template,\n    status: 'sent'\n  });\n  \n  leadsData.leads[leadIndex].followup_due = new Date(Date.now() + updatedLead.due_in_days * 86400000).toISOString();\n  \n  fs.writeFileSync(leadsFile, JSON.stringify(leadsData, null, 2));\n}\n\nreturn updatedLead;"
+      },
+      "name": "Update Lead Status",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1100, 200]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Generate summary report\nconst results = $input.all();\n\nconst summary = {\n  date: new Date().toISOString(),\n  total_followups_sent: results.length,\n  by_tier: {},\n  templates_used: {}\n};\n\nfor (const item of results) {\n  const json = item.json;\n  summary.by_tier[json.tier] = (summary.by_tier[json.tier] || 0) + 1;\n  summary.templates_used[json.template] = (summary.templates_used[json.template] || 0) + 1;\n}\n\nreturn {\n  json: summary\n};"
+      },
+      "name": "Generate Report",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [1300, 200]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Process Follow-ups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Follow-ups": {
+      "main": [
+        [
+          {
+            "node": "Filter High Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High Priority": {
+      "main": [
+        [
+          {
+            "node": "Send Email - HOT",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Email - WARM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email - HOT": {
+      "main": [
+        [
+          {
+            "node": "Create Notion Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email - WARM": {
+      "main": [
+        [
+          {
+            "node": "Create Notion Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Notion Task": {
+      "main": [
+        [
+          {
+            "node": "Update Lead Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Lead Status": {
+      "main": [
+        [
+          {
+            "node": "Generate Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "notion-schema.json",
+  "title": "Notion Tasks Database Schema",
+  "description": "Schema for task objects in Notion integration",
+  "type": "object",
+  "required": ["id", "title", "priority", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique task identifier (e.g., task-YYYYMMDD-XXXX)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Task title/name"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["urgent", "high", "medium", "low"],
+      "description": "Task priority level"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["not_started", "in_progress", "waiting", "done", "archived"],
+      "default": "not_started",
+      "description": "Task status"
+    },
+    "timebox": {
+      "type": "string",
+      "description": "Time allocation label (e.g., ⚡ Quick Win, 🔥 Deep Work)"
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    },
+    "due": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Due date/time"
+    },
+    "estimate": {
+      "type": "string",
+      "description": "Time estimate (e.g., '5-30 min')"
+    },
+    "dod": {
+      "type": "string",
+      "description": "Definition of Done checklist"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional notes"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Task tags for categorization"
+    },
+    "assignee": {
+      "type": "string",
+      "description": "Task assignee"
+    },
+    "related_projects": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Related project IDs"
+    }
+  }
+}

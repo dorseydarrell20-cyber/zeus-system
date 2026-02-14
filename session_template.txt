@@ -1,0 +1,90 @@
+# Music Session Template
+**Type:** Writing | Building | Finishing | Practice
+**Scheduled:** YYYY-MM-DD
+**Duration:** 60 minutes
+
+---
+
+## 🎯 SESSION GOAL
+
+**Primary Objective:**
+[Describe what you want to accomplish]
+
+### Focus Areas
+- [ ] 
+- [ ] 
+- [ ] 
+
+---
+
+## ⏱️ TIME ALLOCATION
+
+| Block | Duration | Focus |
+|-------|----------|-------|
+| Warm-up | 5 min | Play freely, find vibe |
+| Main | 45 min | [Session type work] |
+| Wrap-up | 10 min | Save, note, plan next |
+
+---
+
+## 🎨 SOUND PALETTE
+
+### Synth Ideas
+- 
+- 
+
+### Drum Patterns
+- 
+- 
+
+### Textures
+- 
+- 
+
+---
+
+## 📁 SESSION CHECKLIST
+
+### Before Starting
+- [ ] DAW open and ready
+- [ ] Phone on Do Not Disturb
+- [ ] Water nearby
+- [ ] Session type selected
+
+### During Session
+- [ ] Start immediately (no warm-up internet)
+- [ ] Use timer
+- [ ] Record everything
+- [ ] No editing during creation
+
+### After Session
+- [ ] Save/export properly
+- [ ] Note what worked
+- [ ] Plan next session
+
+---
+
+## 📊 WEEKLY TRACKER
+
+| Session | Date | Type | Completed |
+|---------|------|------|-----------|
+| #1 | | Writing | ⬜ |
+| #2 | | Building | ⬜ |
+| #3 | | Finishing | ⬜ |
+| #4 | | Practice | ⬜ |
+
+**Goal:** 1 session/week (non-negotiable)
+
+---
+
+## 💡 QUICK REFERENCE
+
+### Today's Technique
+[Technique to focus on]
+
+### Inspiration
+[Song/artist to reference]
+
+---
+
+*Template for automated music sessions*

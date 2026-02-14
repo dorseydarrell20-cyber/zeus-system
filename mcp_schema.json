@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mcp-schema.json",
+  "title": "MCP Notion Integration Schema",
+  "description": "Schema for MCP server → Notion API integration",
+  "type": "object",
+  "components": {
+    "schemas": {
+      "CreateTaskRequest": {
+        "type": "object",
+        "required": ["title", "priority"],
+        "properties": {
+          "title": { "type": "string", "maxLength": 200 },
+          "priority": { "type": "string", "enum": ["urgent", "high", "medium", "low"] },
+          "status": { "type": "string", "enum": ["not_started", "in_progress", "done"], "default": "not_started" },
+          "timebox": { "type": "string" },
+          "estimate": { "type": "string" },
+          "due": { "type": "string", "format": "date-time" },
+          "notes": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "TaskResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "task": { "$ref": "#/components/schemas/NotionTask" },
+          "error": { "type": "string" }
+        }
+      },
+      "NotionTask": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "priority": { "type": "string" },
+          "status": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "webhooks": {
+      "taskCreated": {
+        "type": "object",
+        "properties": {
+          "event": { "type": "string", "enum": ["task.created"] },
+          "timestamp": { "type": "string", "format": "date-time" },
+          "data": { "$ref": "#/components/schemas/NotionTask" }
+        }
+      }
+    }
+  }
+}

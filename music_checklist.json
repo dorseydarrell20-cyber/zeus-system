@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "description": "Weekly music output tracking checklist",
+  "tracking": {
+    "goal_per_week": 1,
+    "session_types": ["writing", "building", "finishing", "practice"]
+  },
+  "current_week": {
+    "start_date": "2026-02-14",
+    "sessions_completed": 0,
+    "total_minutes": 0
+  },
+  "weekly_checklist": {
+    "writing": {
+      "label": "Writing Session",
+      "completed": false,
+      "date_completed": null,
+      "duration_minutes": null,
+      "notes": "",
+      "deliverable": "New idea captured in sessions/YYYY-MM/"
+    },
+    "building": {
+      "label": "Building Session", 
+      "completed": false,
+      "date_completed": null,
+      "duration_minutes": null,
+      "notes": "",
+      "deliverable": "Arrangement developed in sessions/YYYY-MM/"
+    },
+    "finishing": {
+      "label": "Finishing Session",
+      "completed": false,
+      "date_completed": null,
+      "duration_minutes": null,
+      "notes": "",
+      "deliverable": "Export/Mix ready in sessions/YYYY-MM/"
+    },
+    "practice": {
+      "label": "Practice Session",
+      "completed": false,
+      "date_completed": null,
+      "duration_minutes": null,
+      "notes": "",
+      "deliverable": "Technique learned and applied"
+    }
+  },
+  "monthly_goal": {
+    "sessions_target": 4,
+    "sessions_actual": 0,
+    "sessions_remaining": 4
+  },
+  "rules": [
+    "Minimum 30 minutes per session",
+    "No new projects during finishing sessions",
+    "Save to sessions/YYYY-MM/ before ending",
+    "Note what worked/didn't work"
+  ]
+}

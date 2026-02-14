@@ -1,0 +1,79 @@
+{
+  "generated": "2026-02-14T01:15:00-06:00",
+  "timezone": "America/Guatemala",
+  "overall_status": "healthy",
+  "health_score": 100,
+  "systems_checked": 10,
+  "breakdown": {
+    "healthy": 10,
+    "warnings": 0,
+    "critical": 0,
+    "missing": 0
+  },
+  "script_status": {
+    "daily_brief": {
+      "status": "healthy",
+      "last_run": "2026-02-14T00:00:00-06:00",
+      "output_file": "DAILY_BRIEF.md",
+      "age_hours": 1.25
+    },
+    "revenue_autopilot": {
+      "status": "healthy",
+      "last_run": "2026-02-14T00:00:00-06:00",
+      "output_file": "LEADS_PIPELINE.md",
+      "age_hours": 1.25
+    },
+    "revenue_outreach": {
+      "status": "healthy",
+      "last_run": "2026-02-13T22:00:00-06:00",
+      "output_file": "revenue-tracker.md",
+      "age_hours": 3.25
+    },
+    "revenue_followup": {
+      "status": "healthy",
+      "last_run": "2026-02-13T22:00:00-06:00",
+      "output_file": "revenue-tracker.md",
+      "age_hours": 3.25
+    },
+    "music_prep": {
+      "status": "healthy",
+      "last_run": "2026-02-13T22:00:00-06:00",
+      "output_file": "MUSIC_SESSION.md",
+      "age_hours": 3.25
+    },
+    "music_weekly_prompt": {
+      "status": "healthy",
+      "last_run": "2026-02-13T22:00:00-06:00",
+      "output_file": "music-tracker.json",
+      "age_hours": 3.25
+    },
+    "evening_wrapup": {
+      "status": "healthy",
+      "last_run": "2026-02-13T23:00:00-06:00",
+      "output_file": "EVENING_WRAPUP.md",
+      "age_hours": 2.25
+    },
+    "weekly_review": {
+      "status": "healthy",
+      "last_run": "2026-02-08T08:00:00-06:00",
+      "output_file": "WEEKLY_REVIEW.md",
+      "age_hours": 145.25
+    },
+    "opportunity_sniper": {
+      "status": "healthy",
+      "last_run": "2026-02-14T00:00:00-06:00",
+      "output_file": "OPPORTUNITY_SNIPER.md",
+      "age_hours": 1.25
+    },
+    "competitive_intel": {
+      "status": "healthy",
+      "last_run": "2026-02-14T00:00:00-06:00",
+      "output_file": "COMPETITIVE_INTEL.md",
+      "age_hours": 1.25
+    }
+  },
+  "action_items": [],
+  "recommendations": [
+    "All systems operational. Consider increasing weekly_review frequency to match sprint cycles."
+  ]
+}
