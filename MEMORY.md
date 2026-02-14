@@ -200,19 +200,23 @@ Every run must produce:
 
 ## Known Issues & Workarounds
 
-### OpenClaw Webhook Configuration Blocked
+### OpenClaw Webhook Configuration Blocked ✅ RESOLVED
 - **Issue**: Even at v2026.2.9, root-level "webhooks" key not recognized
 - **Error**: `Config validation failed: <root>: Unrecognized key: "webhooks"`
-- **Workaround**: Polling approach - server periodically calls OpenClaw API
-- **Solution**: Built OpenClaw Polling Adapter with:
-  - Webhook callback (POSTs to Unified Command server)
-  - Dry-run mode for safe testing
-  - Disk persistence (state survives restarts)
-  - Health check endpoint
-- **Unified Command server**: `http://10.0.0.214:3737`
-  - Endpoint: `POST /api/webhook/openclaw`
+- **Solution**: Built OpenClaw Polling Adapter (polling vs webhooks)
+- **Location**: `openclaw-adapter/`
+- **Features**:
+  - Polls OpenClaw API every 5s (configurable)
+  - Forwards session.update, task.started, task.status_changed, task.completed
+  - Health check endpoint: `GET /health`
+  - Status endpoint: `GET /status`
+  - PM2-ready with ecosystem.config.js
+  - Full test suite (9 tests, all passing)
+- **Config**:
+  - OPENCLAW_URL: `http://10.0.0.214:3737`
+  - UNIFIED_CMD_URL: `http://127.0.0.1:4747`
   - API Key: `openclaw-webhook-secret-2026`
-  - Status: Functional, stores events in memory
+- **Status**: Code complete, tests passing, awaiting deployment
 
 ### Test Isolation Learning
 - Shared state files pollute test results
@@ -258,20 +262,17 @@ Generate report covering:
 
 ---
 
-## Pending Tasks (from 2026-02-11 - Sprint 2 Progress)
+## Pending Tasks
 
-### Immediate ✅ COMPLETED THIS SPRINT
-1. ✅ Create file-based adapter source code (openclaw-adapter/src/index.js)
-2. ✅ Add health check endpoint for monitoring
-3. ✅ Create PM2 ecosystem config (ecosystem.config.js)
-4. ✅ Document architecture (ARCHITECTURE.md)
-5. ✅ Document deployment steps (DEPLOYMENT.md)
-6. ✅ Commit to feature/night-shift-sprint-2 branch
+### Sprint 3 Progress (2026-02-14)
+1. ✅ Full test suite created and passing (9 tests)
+2. ✅ All code committed to feature/night-shift-sprint-3
+3. ✅ Adapter ready for deployment
 
 ### Next (Requires Manual SSH)
-7. Deploy to 10.0.0.67 (clone, npm install, PM2 start)
-8. Test health endpoint from remote
-9. Verify event forwarding to Unified Command
+1. Deploy to 10.0.0.67 (clone, npm install, PM2 start)
+2. Test health endpoint from remote
+3. Verify event forwarding to Unified Command
 
 ### Short-term
 3. Wire Zeus to process session_update events (track sessions, flag long-running, surface stats)
