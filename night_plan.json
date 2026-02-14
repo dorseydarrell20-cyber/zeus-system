@@ -1,80 +1,133 @@
 {
   "night_plan_1": {
-    "created": "2026-02-10T23:05:00-06:00",
+    "created": "2026-02-13T23:02:00-06:00",
     "sprint": 1,
-    "status": "planned",
-    "execution_order": [
+    "status": "planning",
+    "total_estimated_time": "100min",
+    "phases": [
       {
-        "step": 1,
-        "task_id": "aut-001",
-        "name": "Autopilot Health Check",
-        "duration": "10min",
-        "action": "Verify autopilot scripts running on 10.0.0.214 and 10.0.0.67",
-        "checkpoints": [
-          "Check PM2 process status for all automation services",
-          "Verify webhook endpoints responding",
-          "Review yesterday's error logs",
-          "Confirm disk space > 20%"
+        "name": "Revenue Automation",
+        "id": "rev-001",
+        "priority": 1,
+        "time_budget": "30min",
+        "tasks": [
+          {
+            "step": 1,
+            "action": "Read LEADS_PIPELINE.md to understand current lead structure",
+            "deliverable": "lead_schema.json"
+          },
+          {
+            "step": 2,
+            "action": "Design follow-up reminder logic (days since last contact, status-based)",
+            "deliverable": "followup_logic.js"
+          },
+          {
+            "step": 3,
+            "action": "Create n8n workflow for automated follow-up reminders",
+            "deliverable": "followup_workflow.json"
+          },
+          {
+            "step": 4,
+            "action": "Test with mock lead data (dry-run mode)",
+            "deliverable": "test_output.txt"
+          },
+          {
+            "step": 5,
+            "action": "Document integration points and create PR",
+            "deliverable": "PR description + README.md"
+          }
         ]
       },
       {
-        "step": 2,
-        "task_id": "rev-001",
-        "name": "Revenue Outreach Follow-up System",
-        "duration": "30min",
-        "action": "Build automated follow-up reminder system",
-        "checkpoints": [
-          "Read LEADS_PIPELINE.md for current lead status",
-          "Create n8n workflow for follow-up reminders (7-day, 14-day cadence)",
-          "Add webhook to trigger when lead status = 'contacted'",
-          "Test dry-run mode before activation",
-          "PR for review"
-        ],
-        "deliverable": "n8n workflow JSON + README.md"
+        "name": "Notion Integration",
+        "id": "sys-001",
+        "priority": 2,
+        "time_budget": "45min",
+        "tasks": [
+          {
+            "step": 1,
+            "action": "Read NOTION_TASKS.md for current task structure",
+            "deliverable": "notion_schema.json"
+          },
+          {
+            "step": 2,
+            "action": "Design MCP integration schema (incoming webhook → Notion API)",
+            "deliverable": "mcp_schema.json"
+          },
+          {
+            "step": 3,
+            "action": "Create MCP server wrapper for Notion Task creation",
+            "deliverable": "notion_mcp_server.js"
+          },
+          {
+            "step": 4,
+            "action": "Write unit tests for task creation flow",
+            "deliverable": "test_notion_mcp.js"
+          },
+          {
+            "step": 5,
+            "action": "Document API credentials handling and create PR",
+            "deliverable": "PR description + CONFIG_EXAMPLE.md"
+          }
+        ]
       },
       {
-        "step": 3,
-        "task_id": "sys-001",
-        "name": "Notion Task Sync",
-        "duration": "45min",
-        "action": "Create MCP integration for Notion Tasks database",
-        "checkpoints": [
-          "Read NOTION_TASKS.md for API requirements",
-          "Set up Notion API integration token",
-          "Create MCP server wrapper for task CRUD operations",
-          "Implement auto-sync trigger (every 30min or on change)",
-          "Test with sample task creation",
-          "PR for review"
-        ],
-        "deliverable": "MCP server + config + test script"
-      },
-      {
-        "step": 4,
-        "task_id": "mus-001",
         "name": "Music Session Prep",
-        "duration": "15min",
-        "action": "Generate weekly music session materials",
-        "checkpoints": [
-          "Read MUSIC_SESSION.md for current prompts",
-          "Create this week's session theme",
-          "Generate DAW template suggestions",
-          "Add to signal-inbox for Thursday reminder"
-        ],
-        "deliverable": "music_session_2026-02-13.md"
+        "id": "mus-001",
+        "priority": 3,
+        "time_budget": "15min",
+        "tasks": [
+          {
+            "step": 1,
+            "action": "Read MUSIC_SESSION.md for session template",
+            "deliverable": "session_template.txt"
+          },
+          {
+            "step": 2,
+            "action": "Generate this week's session prompts (Write/Build/Finish)",
+            "deliverable": "weekly_prompts.md"
+          },
+          {
+            "step": 3,
+            "action": "Create checklist for tracking weekly music output",
+            "deliverable": "music_checklist.json"
+          }
+        ]
+      },
+      {
+        "name": "Autopilot Health Check",
+        "id": "aut-001",
+        "priority": 4,
+        "time_budget": "10min",
+        "tasks": [
+          {
+            "step": 1,
+            "action": "Read AUTOPILOT_REPORT.md for current status",
+            "deliverable": "health_summary.json"
+          },
+          {
+            "step": 2,
+            "action": "Verify scripts are running (process checks)",
+            "deliverable": "script_status.md"
+          },
+          {
+            "step": 3,
+            "action": "Log any issues found and create follow-up ticket if needed",
+            "deliverable": "health_issues.md or ticket_created.md"
+          }
+        ]
       }
     ],
-    "total_estimated_time": "100min",
     "constraints": [
-      "All work in branches - NO direct pushes",
-      "PR required for merge",
-      "Test in dry-run mode before commit",
-      "Stop at 90min mark if not complete - flag for next session"
+      "All work in feature branches (no direct pushes)",
+      "Test before PR creation",
+      "Timebox each phase - move to next if not complete",
+      "Document everything for future reference"
     ],
-    "success_criteria": [
-      "All 4 tasks have PR created",
-      "Autopilot health verified",
-      "No breaking changes deployed",
-      "Session logged in SHIP_LOG.md"
-    ]
+    "git_strategy": {
+      "branch": "feature/night-shift-sprint-1",
+      "commit_message": "Night Shift Sprint 1 - Build Plan",
+      "files_to_add": ["night_plan.json"]
+    }
   }
 }
