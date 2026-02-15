@@ -1,133 +1,122 @@
 {
-  "night_plan_1": {
-    "created": "2026-02-13T23:02:00-06:00",
+  "night_shift_1": {
+    "created": "2026-02-07T23:02:00-06:00",
+    "planned": "2026-02-14T23:02:00-06:00",
     "sprint": 1,
-    "status": "planning",
-    "total_estimated_time": "100min",
-    "phases": [
+    "phase": "planning",
+    "build_plan": [
       {
-        "name": "Revenue Automation",
-        "id": "rev-001",
+        "item_id": "rev-001",
+        "name": "Revenue Outreach Follow-up System",
         "priority": 1,
-        "time_budget": "30min",
+        "status": "planned",
         "tasks": [
           {
             "step": 1,
-            "action": "Read LEADS_PIPELINE.md to understand current lead structure",
-            "deliverable": "lead_schema.json"
+            "action": "Read LEADS_PIPELINE.md for current lead status",
+            "duration": "5min"
           },
           {
             "step": 2,
-            "action": "Design follow-up reminder logic (days since last contact, status-based)",
-            "deliverable": "followup_logic.js"
+            "action": "Design follow-up reminder logic (interval-based)",
+            "duration": "10min"
           },
           {
             "step": 3,
-            "action": "Create n8n workflow for automated follow-up reminders",
-            "deliverable": "followup_workflow.json"
+            "action": "Build follow-up automation script",
+            "duration": "15min"
           },
           {
             "step": 4,
-            "action": "Test with mock lead data (dry-run mode)",
-            "deliverable": "test_output.txt"
-          },
-          {
-            "step": 5,
-            "action": "Document integration points and create PR",
-            "deliverable": "PR description + README.md"
+            "action": "Create PR with documentation",
+            "duration": "5min"
           }
-        ]
+        ],
+        "total_estimated": "35min"
       },
       {
-        "name": "Notion Integration",
-        "id": "sys-001",
+        "item_id": "sys-001",
+        "name": "Notion Task Sync",
         "priority": 2,
-        "time_budget": "45min",
+        "status": "planned",
         "tasks": [
           {
             "step": 1,
-            "action": "Read NOTION_TASKS.md for current task structure",
-            "deliverable": "notion_schema.json"
+            "action": "Read NOTION_TASKS.md for API requirements",
+            "duration": "5min"
           },
           {
             "step": 2,
-            "action": "Design MCP integration schema (incoming webhook → Notion API)",
-            "deliverable": "mcp_schema.json"
+            "action": "Design MCP integration schema",
+            "duration": "15min"
           },
           {
             "step": 3,
-            "action": "Create MCP server wrapper for Notion Task creation",
-            "deliverable": "notion_mcp_server.js"
+            "action": "Implement MCP server for Notion Tasks",
+            "duration": "20min"
           },
           {
             "step": 4,
-            "action": "Write unit tests for task creation flow",
-            "deliverable": "test_notion_mcp.js"
-          },
-          {
-            "step": 5,
-            "action": "Document API credentials handling and create PR",
-            "deliverable": "PR description + CONFIG_EXAMPLE.md"
+            "action": "Create PR with integration docs",
+            "duration": "5min"
           }
-        ]
+        ],
+        "total_estimated": "45min"
       },
       {
+        "item_id": "mus-001",
         "name": "Music Session Prep",
-        "id": "mus-001",
         "priority": 3,
-        "time_budget": "15min",
+        "status": "planned",
         "tasks": [
           {
             "step": 1,
-            "action": "Read MUSIC_SESSION.md for session template",
-            "deliverable": "session_template.txt"
+            "action": "Read MUSIC_SESSION.md for session structure",
+            "duration": "5min"
           },
           {
             "step": 2,
-            "action": "Generate this week's session prompts (Write/Build/Finish)",
-            "deliverable": "weekly_prompts.md"
-          },
-          {
-            "step": 3,
-            "action": "Create checklist for tracking weekly music output",
-            "deliverable": "music_checklist.json"
+            "action": "Generate session prompt and prep checklist",
+            "duration": "10min"
           }
-        ]
+        ],
+        "total_estimated": "15min"
       },
       {
+        "item_id": "aut-001",
         "name": "Autopilot Health Check",
-        "id": "aut-001",
         "priority": 4,
-        "time_budget": "10min",
+        "status": "planned",
         "tasks": [
           {
             "step": 1,
-            "action": "Read AUTOPILOT_REPORT.md for current status",
-            "deliverable": "health_summary.json"
+            "action": "Read AUTOPILOT_REPORT.md for script inventory",
+            "duration": "3min"
           },
           {
             "step": 2,
-            "action": "Verify scripts are running (process checks)",
-            "deliverable": "script_status.md"
+            "action": "Run health check on all autopilot scripts",
+            "duration": "5min"
           },
           {
             "step": 3,
-            "action": "Log any issues found and create follow-up ticket if needed",
-            "deliverable": "health_issues.md or ticket_created.md"
+            "action": "Document health status and any issues",
+            "duration": "2min"
           }
-        ]
+        ],
+        "total_estimated": "10min"
       }
     ],
+    "total_sprint_time": "105min",
     "constraints": [
-      "All work in feature branches (no direct pushes)",
-      "Test before PR creation",
-      "Timebox each phase - move to next if not complete",
-      "Document everything for future reference"
+      "Small PRs only - mergeable in <100 lines per PR",
+      "No breaking changes to production systems",
+      "Dry-run mode first for automation scripts"
     ],
-    "git_strategy": {
-      "branch": "feature/night-shift-sprint-1",
-      "commit_message": "Night Shift Sprint 1 - Build Plan",
-      "files_to_add": ["night_plan.json"]
+    "delivery": {
+      "night_plan": "night_plan.json",
+      "queue_status": "night_queue.json",
+      "commit_message": "Night Shift Sprint 1 - Build plan commit"
     }
   }
 }
