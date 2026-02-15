@@ -264,14 +264,24 @@ Generate report covering:
 
 ## Pending Tasks
 
-### Sprint 3 Progress (2026-02-14)
-1. ✅ Full test suite created and passing (9 tests)
-2. ✅ All code committed to feature/night-shift-sprint-3
-3. ✅ Adapter ready for deployment
+### Sprint 4 Complete (2026-02-15)
+1. ✅ Final test suite run - 9/9 PASSED
+2. ✅ README.md created with quick start guide
+3. ✅ Documentation complete (README, ARCHITECTURE.md, DEPLOYMENT.md)
+4. ✅ Git commit: a9ebf63 "docs: Update SHIP_LOG.md with Sprint 4 final polish"
 
-### Next (Requires Manual SSH)
-1. Deploy to 10.0.0.67 (clone, npm install, PM2 start)
-2. Test health endpoint from remote
+### Awaiting Deployment (Manual SSH Required)
+1. Deploy to 10.0.0.67:
+   ```bash
+   ssh root@10.0.0.67
+   cd /home/zeus/clawd/openclaw-adapter
+   git pull
+   npm install
+   pm2 start ecosystem.config.js
+   pm2 save
+   curl http://10.0.0.67:3737/health
+   ```
+2. Test health endpoint from remote (10.0.0.214)
 3. Verify event forwarding to Unified Command
 
 ### Short-term
