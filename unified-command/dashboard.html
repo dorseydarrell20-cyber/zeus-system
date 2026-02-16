@@ -440,7 +440,64 @@
     .refresh-btn:active {
       transform: scale(0.98);
     }
+    
+    /* Toast Notifications */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 16px 24px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      animation: slideIn 0.3s ease;
+      max-width: 400px;
+    }
+    
+    .toast-warning {
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    
+    .toast-error {
+      border-color: var(--error);
+      background: rgba(239, 68, 68, 0.1);
+    }
+    
+    .toast strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    
+    .toast p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes flash {
+      0%, 100% { background: var(--glass-bg); }
+      50% { background: rgba(168, 85, 247, 0.2); }
+    }
+    
+    .event-item.new {
+      animation: flash 0.5s ease;
+    }
   </style>
+  <script src="/socket.io/socket.io.js"></script>
 </head>
 <body>
   <div class="container">
@@ -451,6 +508,7 @@
         <h1>OpenClaw Dashboard</h1>
       </div>
       <div class="uptime">
+        <span id="ws-status" style="display:none; margin-right: 12px;">🟢 Live</span>
         <div class="uptime-dot"></div>
         <span>Server Uptime: <strong id="uptime">--</strong></span>
       </div>
@@ -569,6 +627,101 @@
       'session.update': '🔄',
       'system': '⚙'
     };
+    
+    // WebSocket connection
+    let socket = null;
+    let wsConnected = false;
+    let pendingEvents = [];
+    let pendingStats = null;
+    
+    function connectWebSocket() {
+      const wsUrl = API_BASE.replace('http', 'ws');
+      socket = io(wsUrl);
+      
+      socket.on('connect', () => {
+        console.log('WebSocket connected');
+        wsConnected = true;
+        document.getElementById('ws-status').style.display = 'inline';
+        // Process any pending events
+        pendingEvents.forEach(event => handleServerEvent(event));
+        pendingEvents = [];
+      });
+      
+      socket.on('disconnect', () => {
+        console.log('WebSocket disconnected');
+        wsConnected = false;
+        document.getElementById('ws-status').style.display = 'none';
+      });
+      
+      socket.on('event', (data) => {
+        handleServerEvent(data);
+      });
+      
+      socket.on('long_running', (data) => {
+        showAlert('Long-Running Task', `Task ${data.taskId} running for ${data.formatted}`, 'warning');
+      });
+      
+      socket.on('timeout_alert', (data) => {
+        showAlert('Timeout Alert', `Task ${data.taskId} timed out after ${data.formatted}`, 'error');
+      });
+      
+      socket.on('connected', (data) => {
+        console.log('WebSocket handshake complete:', data);
+      });
+    }
+    
+    function handleServerEvent(eventData) {
+      // Update events display
+      const eventsContainer = document.getElementById('events-container');
+      const eventItem = document.createElement('div');
+      eventItem.className = 'event-item new';
+      eventItem.innerHTML = `
+        <div class="event-icon ${eventData.event.startsWith('task') ? 'task' : 
+                          eventData.event.startsWith('session') ? 'session' : 'system'}">
+          ${EVENT_ICONS[eventData.event] || '📌'}
+        </div>
+        <div class="event-details">
+          <div class="event-type">${eventData.event}</div>
+          <div class="event-meta">
+            <span>${eventData.data?.taskId || eventData.data?.sessionId || '—'}</span>
+          </div>
+        </div>
+        <div class="event-time">${formatTime(eventData.timestamp)}</div>
+      `;
+      
+      eventsContainer.insertBefore(eventItem, eventsContainer.firstChild);
+      
+      // Keep only last 20 events in DOM
+      while (eventsContainer.children.length > 20) {
+        eventsContainer.removeChild(eventsContainer.lastChild);
+      }
+      
+      // Flash effect
+      eventItem.style.animation = 'flash 0.5s ease';
+      setTimeout(() => eventItem.classList.remove('new'), 500);
+      
+      // Update stats if available
+      if (pendingStats) {
+        renderStats(pendingStats);
+        pendingStats = null;
+      }
+    }
+    
+    function showAlert(title, message, type = 'info') {
+      // Create toast notification
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `
+        <strong>${title}</strong>
+        <p>${message}</p>
+      `;
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 5000);
+    }
     
     function formatTime(isoString) {
       const date = new Date(isoString);
@@ -810,12 +963,14 @@
     }
     
     // Initial load
+    connectWebSocket();
     refreshData();
     refreshOpenClaw();
     
-    // Auto-refresh every 5 seconds
-    setInterval(refreshData, 5000);
-    setInterval(refreshOpenClaw, 10000);
+    // Polling fallback (slower when WebSocket connected)
+    const pollingInterval = wsConnected ? 30000 : 5000;
+    setInterval(refreshData, pollingInterval);
+    setInterval(refreshOpenClaw, wsConnected ? 60000 : 10000);
   </script>
 </body>
 </html>

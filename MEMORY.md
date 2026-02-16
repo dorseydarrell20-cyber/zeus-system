@@ -570,3 +570,47 @@ What Was Learned/Built:
 What Was Logged:
 - [Files created, Skill Cards, etc.]
 ```
+
+---
+
+## Key Learnings (Feb 2026)
+
+### Action Gap Pattern Identified
+- **Problem**: Darrell repeatedly scans opportunities (4+ days) without taking action
+- **Evidence**: Opportunity scans run daily, zero outreach messages sent
+- **Impact**: Revenue goals blocked by inaction, not lack of tools
+- **Pattern**: Research → Scan → Repeat (loop) instead of Research → Act → Iterate
+- **Rule**: When scanning, MUST include "send X messages today" action item
+
+### Animation Portfolio Demo
+- **Build**: Style Transfer Engine with 6 presets (anime, oil_painting, sketch, cyberpunk, watercolor, pixel_art)
+- **Purpose**: Feb 28 instructor meeting (Boondocks post-production person)
+- **Status**: Demo-ready, needs demonstration practice
+- **Files**: `animation-portfolio-demo/` + `background-generator-ai/`
+
+### 48 Laws of Power Integration Request
+- **Request**: Create Personal OS routine for book integration
+- **Features wanted**:
+  - Book notes linked to personal applications
+  - Weekly "Power Review" reflection prompts
+  - Signal triggers based on laws read
+  - Manifestation tracking (anime character → real life)
+- **Notion integration**: Link chapters to tasks, set revisit signals
+
+### Night Shift Track Record
+- **Sprints**: 32/32 complete (100%)
+- **Duration**: 7 nights (Feb 7-15)
+- **Key builds**: Animation demo, OpenClaw adapter, Cost tracker, Notion MCP, Revenue system
+- **Pattern**: Builds complete, deployment/action pending
+
+### User Preferences Confirmed
+- Glassmorphism UI with purple accents
+- Dark mode preferred
+- Concise, high-signal communication
+- Direct feedback on patterns ("action gap")
+
+### What NOT to Repeat
+- Don't scan opportunities without acting on them
+- Don't build demos without demonstrating them
+- Don't create templates without using them
+

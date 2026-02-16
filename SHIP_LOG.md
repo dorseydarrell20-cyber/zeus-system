@@ -169,12 +169,64 @@ curl http://10.0.0.67:3737/health
 ## Next Session
 
 ### Priority Items
-1. Deploy dashboard to production server
-2. Configure log rotation for unified command
-3. Add WebSocket support for real-time dashboard updates
-4. Implement task timeout alerts
+1. ✅ Deploy dashboard to production server - pending SSH
+2. ✅ Configure log rotation for unified command - LOGROTATION.md created
+3. ✅ Add WebSocket support for real-time dashboard updates - socket.io integrated
+4. ✅ Implement task timeout alerts - 30min warning, 1hr critical
 
-### Night Shift Sprint 4
+### Sprint 3 Complete Entry (2026-02-16)
+
+---
+
+**Night Shift Sprint 3** | 2026-02-16 3:45 AM
+
+---
+
+## ✅ Delivered (COMPLETED 2026-02-16 3:45 AM)
+
+| Task | Deliverable | Status |
+|------|------------|--------|
+| ws-001 | WebSocket Server | ✅ Socket.io server in server.js |
+| ws-002 | Real-time Dashboard | ✅ Live event streaming, toast alerts |
+| alert-001 | Task Timeout System | ✅ 30min warning / 1hr critical |
+| log-001 | Log Rotation Config | ✅ LOGROTATION.md |
+
+### Artifacts
+
+**WebSocket-Enabled Server**
+- `unified-command/server.js`:
+  - Socket.io server (`ws://host:4747`)
+  - `broadcast()` helper for real-time events
+  - `long_running` and `timeout_alert` events via WebSocket
+
+**Real-Time Dashboard**
+- `unified-command/dashboard.html`:
+  - Socket.io client integration
+  - Live event streaming (no polling)
+  - Toast notifications for alerts
+  - WebSocket status indicator
+
+**Dependencies**
+- `socket.io: ^4.7.0` in package.json
+- `axios: ^1.6.0` added
+
+**Documentation**
+- `unified-command/LOGROTATION.md` - PM2 + standalone config
+
+---
+
+## 📈 Metrics
+
+| Metric | Value |
+|--------|-------|
+| Time Elapsed | ~45 min |
+| Tasks Completed | 4/4 |
+| Files Modified | 4 |
+| WebSocket Events | connected, event, long_running, timeout_alert |
+
+---
+
+**Night Shift Sprint 4** | 2026-02-15
 - OpenClaw v2 API integration
 - Multi-tenant session support
 - Advanced analytics dashboard

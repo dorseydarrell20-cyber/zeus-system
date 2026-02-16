@@ -1,11 +1,54 @@
 // Unified Command - OpenClaw Webhook Handler (Enhanced)
-// Enhanced with session event processing, long-running task detection, and stats
+// Enhanced with session event processing, long-running task detection, WebSocket real-time updates, and stats
 
 const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
 const app = express();
 const PORT = 4747;
 const HOST = '0.0.0.0';
 const API_KEY = '98857be0b45ffd85e33a155e3279f9b20c8c4902f2465693';
+
+// Create HTTP server and WebSocket server
+const server = http.createServer(app);
+const wss = new Server(server, {
+  cors: { origin: '*', methods: ['GET', 'POST'] }
+});
+
+// WebSocket clients registry
+const wsClients = new Set();
+
+// WebSocket broadcast helper
+function broadcast(event, data) {
+  const payload = JSON.stringify({ event, data, timestamp: new Date().toISOString() });
+  wsClients.forEach(client => {
+    if (client.readyState === 1) { // OPEN
+      client.send(payload);
+    }
+  });
+}
+
+// WebSocket connection handler
+wss.on('connection', (socket) => {
+  wsClients.add(socket);
+  logger.info('WebSocket client connected', { totalClients: wsClients.size });
+  
+  // Send initial state
+  socket.send(JSON.stringify({
+    event: 'connected',
+    data: { totalEvents: sessionEvents.length, activeSessions: activeSessions.size },
+    timestamp: new Date().toISOString()
+  }));
+  
+  socket.on('close', () => {
+    wsClients.delete(socket);
+    logger.info('WebSocket client disconnected', { totalClients: wsClients.size });
+  });
+  
+  socket.on('error', (err) => {
+    logger.error('WebSocket error', { message: err.message });
+  });
+});
 
 // Logging utilities
 const LOG_LEVELS = { DEBUG: 0, INFO: 1, WARN: 2, ERROR: 3 };
@@ -33,6 +76,10 @@ const logger = {
 // Session event storage with timestamp tracking
 const sessionEvents = [];
 const LONG_RUNNING_THRESHOLD_MS = 30 * 60 * 1000; // 30 minutes
+const TIMEOUT_ALERT_THRESHOLD_MS = 60 * 60 * 1000; // 1 hour - alert on timeout
+
+// Timeout alerts registry
+const timeoutAlerts = new Set();
 
 // Track sessions with timestamps
 const activeSessions = new Map();
@@ -119,6 +166,9 @@ app.post('/api/webhook/openclaw', authenticate, async (req, res) => {
   if (sessionEvents.length > 1000) {
     sessionEvents.shift();
   }
+  
+  // Broadcast event to WebSocket clients
+  broadcast('event', sessionInfo);
   
   res.json({ status: 'received', event, timestamp });
 });
@@ -219,12 +269,13 @@ app.post('/api/log-level', authenticate, (req, res) => {
 // ============= SERVER START =============
 const serverStartTime = Date.now();
 
-app.listen(PORT, HOST, () => {
+server.listen(PORT, HOST, () => {
   logger.info(`🚀 Unified Command Webhook Server`, { port: PORT, host: HOST });
   logger.info(`   Webhook: POST /api/webhook/openclaw`);
   logger.info(`   Stats: GET /api/stats`);
   logger.info(`   Events: GET /api/events`);
   logger.info(`   Health: GET /health`);
+  logger.info(`   WebSocket: ws://${HOST}:${PORT}`);
   logger.info(`   API Key: X-API-Key header required`);
 });
 
@@ -241,6 +292,50 @@ function formatDuration(ms) {
   }
   return `${seconds}s`;
 }
+
+// ============= TIMEOUT ALERT SYSTEM =============
+
+// Check for timeout conditions every 5 minutes
+setInterval(() => {
+  const now = Date.now();
+  
+  activeSessions.forEach((session, id) => {
+    if (session.event === 'task.started' && session.data?.startedAt) {
+      const duration = now - new Date(session.data.startedAt).getTime();
+      const taskId = session.data.taskId || session.data.id || id;
+      
+      // Check for timeout threshold (1 hour)
+      if (duration > TIMEOUT_ALERT_THRESHOLD_MS) {
+        const alertKey = `timeout:${taskId}`;
+        if (!timeoutAlerts.has(alertKey)) {
+          timeoutAlerts.add(alertKey);
+          logger.warn('Task timeout alert', { taskId, durationMs: duration, formatted: formatDuration(duration) });
+          broadcast('timeout_alert', {
+            taskId,
+            startedAt: session.data.startedAt,
+            durationMs: duration,
+            formatted: formatDuration(duration)
+          });
+        }
+      }
+      
+      // Check for long-running threshold (30 min)
+      if (duration > LONG_RUNNING_THRESHOLD_MS && duration <= TIMEOUT_ALERT_THRESHOLD_MS) {
+        const alertKey = `longrunning:${taskId}`;
+        if (!timeoutAlerts.has(alertKey)) {
+          timeoutAlerts.add(alertKey);
+          logger.info('Long-running task', { taskId, durationMs: duration, formatted: formatDuration(duration) });
+          broadcast('long_running', {
+            taskId,
+            startedAt: session.data.startedAt,
+            durationMs: duration,
+            formatted: formatDuration(duration)
+          });
+        }
+      }
+    }
+  });
+}, 5 * 60 * 1000); // Every 5 minutes
 
 // ============= OPENCLAW PROXY ENDPOINTS =============
 
