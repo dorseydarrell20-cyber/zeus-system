@@ -1,122 +1,84 @@
 {
-  "night_shift_1": {
-    "created": "2026-02-07T23:02:00-06:00",
-    "planned": "2026-02-14T23:02:00-06:00",
-    "sprint": 1,
-    "phase": "planning",
-    "build_plan": [
-      {
-        "item_id": "rev-001",
-        "name": "Revenue Outreach Follow-up System",
-        "priority": 1,
-        "status": "planned",
-        "tasks": [
-          {
-            "step": 1,
-            "action": "Read LEADS_PIPELINE.md for current lead status",
-            "duration": "5min"
-          },
-          {
-            "step": 2,
-            "action": "Design follow-up reminder logic (interval-based)",
-            "duration": "10min"
-          },
-          {
-            "step": 3,
-            "action": "Build follow-up automation script",
-            "duration": "15min"
-          },
-          {
-            "step": 4,
-            "action": "Create PR with documentation",
-            "duration": "5min"
-          }
-        ],
-        "total_estimated": "35min"
-      },
-      {
-        "item_id": "sys-001",
-        "name": "Notion Task Sync",
-        "priority": 2,
-        "status": "planned",
-        "tasks": [
-          {
-            "step": 1,
-            "action": "Read NOTION_TASKS.md for API requirements",
-            "duration": "5min"
-          },
-          {
-            "step": 2,
-            "action": "Design MCP integration schema",
-            "duration": "15min"
-          },
-          {
-            "step": 3,
-            "action": "Implement MCP server for Notion Tasks",
-            "duration": "20min"
-          },
-          {
-            "step": 4,
-            "action": "Create PR with integration docs",
-            "duration": "5min"
-          }
-        ],
-        "total_estimated": "45min"
-      },
-      {
-        "item_id": "mus-001",
-        "name": "Music Session Prep",
-        "priority": 3,
-        "status": "planned",
-        "tasks": [
-          {
-            "step": 1,
-            "action": "Read MUSIC_SESSION.md for session structure",
-            "duration": "5min"
-          },
-          {
-            "step": 2,
-            "action": "Generate session prompt and prep checklist",
-            "duration": "10min"
-          }
-        ],
-        "total_estimated": "15min"
-      },
-      {
-        "item_id": "aut-001",
-        "name": "Autopilot Health Check",
-        "priority": 4,
-        "status": "planned",
-        "tasks": [
-          {
-            "step": 1,
-            "action": "Read AUTOPILOT_REPORT.md for script inventory",
-            "duration": "3min"
-          },
-          {
-            "step": 2,
-            "action": "Run health check on all autopilot scripts",
-            "duration": "5min"
-          },
-          {
-            "step": 3,
-            "action": "Document health status and any issues",
-            "duration": "2min"
-          }
-        ],
-        "total_estimated": "10min"
-      }
-    ],
-    "total_sprint_time": "105min",
-    "constraints": [
-      "Small PRs only - mergeable in <100 lines per PR",
-      "No breaking changes to production systems",
-      "Dry-run mode first for automation scripts"
-    ],
-    "delivery": {
-      "night_plan": "night_plan.json",
-      "queue_status": "night_queue.json",
-      "commit_message": "Night Shift Sprint 1 - Build plan commit"
+  "sprint": 1,
+  "phase": "planning",
+  "created": "2026-02-15T23:01:00-06:00",
+  "items": [
+    {
+      "id": "rev-001",
+      "type": "revenue_automation",
+      "name": "Revenue Outreach Follow-up System",
+      "priority": 1,
+      "status": "planned",
+      "action": "Build follow-up reminder automation for leads pipeline",
+      "steps": [
+        "Read LEADS_PIPELINE.md for current state",
+        "Design follow-up logic (days since last contact, status triggers)",
+        "Create notification system (Telegram/Notion)",
+        "Build dry-run mode for safety",
+        "Create PR with tests"
+      ],
+      "estimated_time": "30min",
+      "branch": "feature/revenue-followup-system"
+    },
+    {
+      "id": "sys-001",
+      "type": "notion_integration",
+      "name": "Notion Task Sync",
+      "priority": 2,
+      "status": "planned",
+      "action": "Build MCP integration for auto-syncing tasks",
+      "steps": [
+        "Review NOTION_TASKS.md requirements",
+        "Design MCP schema for task creation",
+        "Implement sync with dry-run option",
+        "Add error handling and logging",
+        "Create PR with documentation"
+      ],
+      "estimated_time": "45min",
+      "branch": "feature/notion-task-sync"
+    },
+    {
+      "id": "mus-001",
+      "type": "music_session",
+      "name": "Music Session Prep",
+      "priority": 3,
+      "status": "planned",
+      "action": "Generate weekly music session materials",
+      "steps": [
+        "Read MUSIC_SESSION.md for template",
+        "Generate current week prompts",
+        "Create session checklist",
+        "Save to music_workspace/"
+      ],
+      "estimated_time": "15min",
+      "branch": "feature/music-session-prep"
+    },
+    {
+      "id": "aut-001",
+      "type": "autopilot",
+      "name": "Autopilot Health Check",
+      "priority": 4,
+      "status": "planned",
+      "action": "Verify autopilot scripts health",
+      "steps": [
+        "Check AUTOPILOT_REPORT.md for current status",
+        "Run health verification scripts",
+        "Log results and flag any issues",
+        "Create report in reports/"
+      ],
+      "estimated_time": "10min",
+      "branch": "chore/autopilot-healthcheck"
     }
-  }
+  ],
+  "total_estimated_time": "100min",
+  "constraints": [
+    "Branch-only workflow - no direct pushes",
+    "All PRs must include tests",
+    "Dry-run mode for data modifications"
+  ],
+  "goals": [
+    "Establish Night Shift baseline workflow",
+    "Prioritize revenue automation (P1)",
+    "Ship small, shippable increments"
+  ]
 }
