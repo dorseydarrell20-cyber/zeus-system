@@ -1,84 +1,114 @@
 {
-  "sprint": 1,
-  "phase": "planning",
-  "created": "2026-02-15T23:01:00-06:00",
-  "items": [
-    {
-      "id": "rev-001",
-      "type": "revenue_automation",
-      "name": "Revenue Outreach Follow-up System",
-      "priority": 1,
-      "status": "planned",
-      "action": "Build follow-up reminder automation for leads pipeline",
-      "steps": [
-        "Read LEADS_PIPELINE.md for current state",
-        "Design follow-up logic (days since last contact, status triggers)",
-        "Create notification system (Telegram/Notion)",
-        "Build dry-run mode for safety",
-        "Create PR with tests"
-      ],
-      "estimated_time": "30min",
-      "branch": "feature/revenue-followup-system"
+  "night_shift_1": {
+    "created": "2026-02-07T23:02:00-06:00",
+    "planned": "2026-02-16T23:03:00-06:00",
+    "sprint": 1,
+    "phase": "planning",
+    "build_order": [
+      {
+        "order": 1,
+        "id": "rev-001",
+        "name": "Revenue Outreach Follow-up System",
+        "type": "revenue_automation",
+        "priority": 1,
+        "description": "Automate follow-up reminders for leads in outreach queue",
+        "source": "LEADS_PIPELINE.md",
+        "estimated_time": "30min",
+        "branch": "feature/revenue-followup-system",
+        "outputs": [
+          "scripts/followup-reminder.js",
+          "README.md"
+        ],
+        "acceptance_criteria": [
+          "Reads leads from LEADS_PIPELINE.md",
+          "Calculates days since last contact",
+          "Flags leads needing follow-up (>7 days)",
+          "Generates reminder output",
+          "PR-ready with tests"
+        ]
+      },
+      {
+        "order": 2,
+        "id": "sys-001",
+        "name": "Notion Task Sync",
+        "type": "notion_integration",
+        "priority": 2,
+        "description": "Create MCP integration for auto-syncing tasks to Notion Tasks database",
+        "source": "NOTION_TASKS.md",
+        "estimated_time": "45min",
+        "branch": "feature/notion-task-sync",
+        "outputs": [
+          "notion-mcp-task-sync.js",
+          "config-example.json",
+          "README.md"
+        ],
+        "acceptance_criteria": [
+          "Reads local task format",
+          "Maps to Notion Task schema",
+          "Dry-run mode for safety",
+          "Rate-limit handling",
+          "PR-ready"
+        ]
+      },
+      {
+        "order": 3,
+        "id": "mus-001",
+        "name": "Music Session Prep",
+        "type": "music_session",
+        "priority": 3,
+        "description": "Generate weekly music session prompt and prep materials",
+        "source": "MUSIC_SESSION.md",
+        "estimated_time": "15min",
+        "branch": "feature/music-session-prep",
+        "outputs": [
+          "scripts/music-weekly-prompt.js",
+          "MUSIC_SESSION_ACTIVE.md"
+        ],
+        "acceptance_criteria": [
+          "Generates fresh prompts based on goals",
+          "Creates session checklist",
+          "Sets up tracking doc",
+          "Ready for Sunday session"
+        ]
+      },
+      {
+        "order": 4,
+        "id": "aut-001",
+        "name": "Autopilot Health Check",
+        "type": "autopilot",
+        "priority": 4,
+        "description": "Verify autopilot scripts are running and healthy",
+        "source": "AUTOPILOT_REPORT.md",
+        "estimated_time": "10min",
+        "outputs": [
+          "AUTOPILOT_HEALTH_REPORT.md"
+        ],
+        "acceptance_criteria": [
+          "Checks running processes",
+          "Verifies log file freshness",
+          "Reports status: HEALTHY/AT-RISK/FAILED",
+          "No code changes needed - reporting only"
+        ]
+      }
+    ],
+    "total_estimated_time": "100min",
+    "git_strategy": {
+      "commit_strategy": "per-feature-branch",
+      "merge_strategy": "PR for review (no direct merge)",
+      "commit_message_format": "feat(night-shift): Add {feature_name} [{id}]"
     },
-    {
-      "id": "sys-001",
-      "type": "notion_integration",
-      "name": "Notion Task Sync",
-      "priority": 2,
-      "status": "planned",
-      "action": "Build MCP integration for auto-syncing tasks",
-      "steps": [
-        "Review NOTION_TASKS.md requirements",
-        "Design MCP schema for task creation",
-        "Implement sync with dry-run option",
-        "Add error handling and logging",
-        "Create PR with documentation"
-      ],
-      "estimated_time": "45min",
-      "branch": "feature/notion-task-sync"
-    },
-    {
-      "id": "mus-001",
-      "type": "music_session",
-      "name": "Music Session Prep",
-      "priority": 3,
-      "status": "planned",
-      "action": "Generate weekly music session materials",
-      "steps": [
-        "Read MUSIC_SESSION.md for template",
-        "Generate current week prompts",
-        "Create session checklist",
-        "Save to music_workspace/"
-      ],
-      "estimated_time": "15min",
-      "branch": "feature/music-session-prep"
-    },
-    {
-      "id": "aut-001",
-      "type": "autopilot",
-      "name": "Autopilot Health Check",
-      "priority": 4,
-      "status": "planned",
-      "action": "Verify autopilot scripts health",
-      "steps": [
-        "Check AUTOPILOT_REPORT.md for current status",
-        "Run health verification scripts",
-        "Log results and flag any issues",
-        "Create report in reports/"
-      ],
-      "estimated_time": "10min",
-      "branch": "chore/autopilot-healthcheck"
-    }
-  ],
-  "total_estimated_time": "100min",
-  "constraints": [
-    "Branch-only workflow - no direct pushes",
-    "All PRs must include tests",
-    "Dry-run mode for data modifications"
-  ],
-  "goals": [
-    "Establish Night Shift baseline workflow",
-    "Prioritize revenue automation (P1)",
-    "Ship small, shippable increments"
-  ]
+    "constraints": [
+      "All code changes via PR branches",
+      "No production deployments",
+      "Keep builds small and shippable",
+      "Revenue automation first priority"
+    ],
+    "next_actions": [
+      "Create branch for rev-001",
+      "Implement follow-up reminder system",
+      "Write tests for rev-001",
+      "Create PR for rev-001",
+      "Proceed to sys-001"
+    ]
+  }
 }
