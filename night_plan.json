@@ -1,114 +1,92 @@
 {
-  "night_shift_1": {
-    "created": "2026-02-07T23:02:00-06:00",
-    "planned": "2026-02-16T23:03:00-06:00",
+  "night_shift_1_plan": {
+    "created": "2026-02-17T23:05:00-06:00",
     "sprint": 1,
-    "phase": "planning",
-    "build_order": [
+    "phase": "execution",
+    "total_estimated_time": "100min",
+    "items": [
       {
-        "order": 1,
         "id": "rev-001",
-        "name": "Revenue Outreach Follow-up System",
         "type": "revenue_automation",
+        "name": "Revenue Outreach Follow-up System",
         "priority": 1,
+        "status": "pending",
         "description": "Automate follow-up reminders for leads in outreach queue",
         "source": "LEADS_PIPELINE.md",
         "estimated_time": "30min",
-        "branch": "feature/revenue-followup-system",
-        "outputs": [
-          "scripts/followup-reminder.js",
-          "README.md"
-        ],
-        "acceptance_criteria": [
-          "Reads leads from LEADS_PIPELINE.md",
-          "Calculates days since last contact",
-          "Flags leads needing follow-up (>7 days)",
-          "Generates reminder output",
-          "PR-ready with tests"
+        "tasks": [
+          "Read LEADS_PIPELINE.md to understand lead structure",
+          "Create follow-up reminder script",
+          "Add unit tests for reminder logic",
+          "Create PR with changes"
         ]
       },
       {
-        "order": 2,
         "id": "sys-001",
-        "name": "Notion Task Sync",
         "type": "notion_integration",
+        "name": "Notion Task Sync",
         "priority": 2,
+        "status": "pending",
         "description": "Create MCP integration for auto-syncing tasks to Notion Tasks database",
         "source": "NOTION_TASKS.md",
         "estimated_time": "45min",
-        "branch": "feature/notion-task-sync",
-        "outputs": [
-          "notion-mcp-task-sync.js",
-          "config-example.json",
-          "README.md"
-        ],
-        "acceptance_criteria": [
-          "Reads local task format",
-          "Maps to Notion Task schema",
-          "Dry-run mode for safety",
-          "Rate-limit handling",
-          "PR-ready"
+        "tasks": [
+          "Review NOTION_TASKS.md requirements",
+          "Design MCP tool schema for task creation",
+          "Implement MCP server integration",
+          "Test with sample tasks",
+          "Create PR with changes"
         ]
       },
       {
-        "order": 3,
         "id": "mus-001",
-        "name": "Music Session Prep",
         "type": "music_session",
+        "name": "Music Session Prep",
         "priority": 3,
+        "status": "pending",
         "description": "Generate weekly music session prompt and prep materials",
         "source": "MUSIC_SESSION.md",
         "estimated_time": "15min",
-        "branch": "feature/music-session-prep",
-        "outputs": [
-          "scripts/music-weekly-prompt.js",
-          "MUSIC_SESSION_ACTIVE.md"
-        ],
-        "acceptance_criteria": [
-          "Generates fresh prompts based on goals",
-          "Creates session checklist",
-          "Sets up tracking doc",
-          "Ready for Sunday session"
+        "tasks": [
+          "Review MUSIC_SESSION.md",
+          "Generate session prompts for week",
+          "Update session tracker",
+          "Create PR if changes needed"
         ]
       },
       {
-        "order": 4,
         "id": "aut-001",
-        "name": "Autopilot Health Check",
         "type": "autopilot",
+        "name": "Autopilot Health Check",
         "priority": 4,
+        "status": "pending",
         "description": "Verify autopilot scripts are running and healthy",
         "source": "AUTOPILOT_REPORT.md",
         "estimated_time": "10min",
-        "outputs": [
-          "AUTOPILOT_HEALTH_REPORT.md"
-        ],
-        "acceptance_criteria": [
-          "Checks running processes",
-          "Verifies log file freshness",
-          "Reports status: HEALTHY/AT-RISK/FAILED",
-          "No code changes needed - reporting only"
+        "tasks": [
+          "Run health check scripts",
+          "Verify running processes",
+          "Update AUTOPILOT_REPORT.md with status",
+          "Create PR with health report"
         ]
       }
     ],
-    "total_estimated_time": "100min",
-    "git_strategy": {
-      "commit_strategy": "per-feature-branch",
-      "merge_strategy": "PR for review (no direct merge)",
-      "commit_message_format": "feat(night-shift): Add {feature_name} [{id}]"
-    },
-    "constraints": [
-      "All code changes via PR branches",
-      "No production deployments",
-      "Keep builds small and shippable",
-      "Revenue automation first priority"
+    "execution_order": [
+      "aut-001",
+      "rev-001",
+      "sys-001",
+      "mus-001"
     ],
-    "next_actions": [
-      "Create branch for rev-001",
-      "Implement follow-up reminder system",
-      "Write tests for rev-001",
-      "Create PR for rev-001",
-      "Proceed to sys-001"
+    "guidance": [
+      "Start with quick wins (autopilot health check) to build momentum",
+      "Revenue automation is highest ROI - prioritize if time permits",
+      "Keep each item in its own PR for clean review",
+      "Document any blockers in PR descriptions"
+    ],
+    "notes": [
+      "First Night Shift execution cycle",
+      "Estimated 100min total - adjust based on energy",
+      "Each PR must include verification steps"
     ]
   }
 }
