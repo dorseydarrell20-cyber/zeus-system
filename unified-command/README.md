@@ -8,7 +8,27 @@ OPENCLAW_URL=http://10.0.0.67:3737
 OPENCLAW_WEBHOOK_KEY=openclaw-webhook-secret-2026
 SERVER_PORT=3737
 SERVER_HOST=0.0.0.0
+
+# Zeus/Hades Integrations
+UNIFIED_COMMAND_API_KEY=zeus-internal-key-2026-change-me
+HADES_SUMMARY_DIR=./session-summaries
 ```
+
+## Integrations
+
+### Zeus Client
+Real-time event processing for the main agent.
+```bash
+node integrations/zeus-client.js
+```
+
+### Hades Integration
+Session summaries and alerting.
+```bash
+node integrations/hades-integration.js
+```
+
+See [integrations/README.md](integrations/README.md) for full documentation.
 
 ## OpenClaw Webhook Configuration
 
