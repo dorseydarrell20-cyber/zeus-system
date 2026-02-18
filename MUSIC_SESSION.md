@@ -1,9 +1,9 @@
-# Music Session — Feb 14, 2026
+# Music Session — Feb 16, 2026
 
 ## 🎯 Focus
 
-**Drill:** Freestyle Practice  
-**Creation:** Write 8 bars (your verse for "The Time I Did Way Too Many Shrooms...")
+**Drill:** Flow Patterns  
+**Creation:** Write 8 bars (verse for your anime rap character)
 
 ---
 
@@ -11,19 +11,19 @@
 
 - [ ] Warm up voice (5 min hums, lip trills)
 - [ ] Review yesterday's freestyle (if recorded)
-- [ ] Pick 1 technique to focus on today:
-  - [ ] Punching (get the hook first)
-  - [ ] Multis (double/triple entendres)
-  - [ ] Storytelling (start in middle)
-  - [ ] Flow switches (change rhythm)
+- [ ] Pick 1 flow technique to focus on:
+  - [ ] triplet flow
+  - [ ] off-beat emphasis
+  - [ ] internal rhyme stacking
+  - [ ] pause-and-resume
 
 ---
 
-## 🎤 Drill: 3-Round Freestyle
+## 🎤 Drill: Flow Patterns
 
-**Round 1 (5 min):** Free warm-up — no judgment, just flow
+**Round 1 (5 min):** Warm-up freestyle — no structure, just flow
 
-**Round 2 (10 min):** Pick a beat, freestyle with ONE technique focus
+**Round 2 (10 min):** Pick ONE flow technique, practice it on a simple beat
 
 **Round 3 (10 min):** Record yourself — this is your take
 
@@ -34,7 +34,7 @@
 **Concept:** Your rapper character in the anime — he's "always dope," manifesting reality through the animation
 
 **Prompt:**
-> Write 8 bars where you (as the anime character) describe transforming your life through art. Reference: becoming the character you draw, the power of visualization, black culture roots + cosmic/psychedic energy.
+> Write 8 bars where you (as the anime character) describe transforming your life through art. Reference: becoming the character you draw, the power of visualization, black culture roots + cosmic/psychedelic energy.
 
 **Structure:**
 - Line 1-2: Set the scene (you're in the anime now)
@@ -74,7 +74,7 @@ ___
 | Tue | — | — | — |
 | Wed | — | — | — |
 | Thu | — | — | — |
-| Fri | Freestyle | — | King Los session |
+| Fri | — | — | — |
 | Sat | — | — | — |
 | Sun | — | — | — |
 
@@ -82,4 +82,4 @@ ___
 
 ---
 
-*Generated: Feb 14, 2026 | Guardrail triggered*
+*Generated: Feb 16, 2026 | Guardrail triggered*
