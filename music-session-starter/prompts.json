@@ -1,0 +1,170 @@
+{
+  "prompts": [
+    {
+      "id": "challenge-1",
+      "type": "challenge",
+      "text": "Create a 4-bar loop in 5 minutes. Go.",
+      "difficulty": "easy",
+      "tags": ["speed", "loop"]
+    },
+    {
+      "id": "constraint-1",
+      "type": "constraint",
+      "text": "Use only 3 sounds. No more.",
+      "difficulty": "medium",
+      "tags": ["limitation", "creativity"]
+    },
+    {
+      "id": "sample-1",
+      "type": "theme",
+      "text": "Sample a sound from your environment (fan, rain, traffic, AC).",
+      "difficulty": "easy",
+      "tags": ["sampling", "field-recording"]
+    },
+    {
+      "id": "slice-1",
+      "type": "technique",
+      "text": "Record a live performance, then slice and rearrange it into something new.",
+      "difficulty": "medium",
+      "tags": ["technique", "live"]
+    },
+    {
+      "id": "mood-1",
+      "type": "mood",
+      "text": "Create a soundscape that represents: ANXIETY",
+      "difficulty": "hard",
+      "tags": ["emotion", "atmosphere"]
+    },
+    {
+      "id": "bpm-1",
+      "type": "bpm",
+      "text": "Pick a random BPM (60-180), lock to it for 10 minutes.",
+      "difficulty": "easy",
+      "tags": ["rhythm", "tempo"]
+    },
+    {
+      "id": "genre-1",
+      "type": "genre",
+      "text": "Make something in a genre you NEVER make. Dubstep? Polka? Drill? Go.",
+      "difficulty": "hard",
+      "tags": ["genre", "challenge"]
+    },
+    {
+      "id": "scale-1",
+      "type": "technique",
+      "text": "Pick a random scale from your synth, write a melody in it.",
+      "difficulty": "easy",
+      "tags": ["theory", "melody"]
+    },
+    {
+      "id": "layer-1",
+      "type": "structure",
+      "text": "Write the bassline first. Everything else reacts to it.",
+      "difficulty": "medium",
+      "tags": ["arrangement", "foundation"]
+    },
+    {
+      "id": "rhythm-1",
+      "type": "time",
+      "text": "Use a 5/4 or 7/8 time signature. Make it groove.",
+      "difficulty": "hard",
+      "tags": ["polyrhythm", "time-signature"]
+    },
+    {
+      "id": "collab-1",
+      "type": "collab",
+      "text": "Analyze a reference track. Note: BPM, key, structure, effects.",
+      "difficulty": "easy",
+      "tags": ["learning", "analysis"]
+    },
+    {
+      "id": "vocal-1",
+      "type": "experiment",
+      "text": "Hum a melody. Record it. Turn it into something usable.",
+      "difficulty": "medium",
+      "tags": ["vocal", "melody"]
+    },
+    {
+      "id": "effect-1",
+      "type": "sound-design",
+      "text": "Create one unique sound from scratch. Name it. Save it.",
+      "difficulty": "medium",
+      "tags": ["synthesis", "preset"]
+    },
+    {
+      "id": "chord-1",
+      "type": "theory",
+      "text": "Find a chord progression you like. Transpose it to a different key.",
+      "difficulty": "easy",
+      "tags": ["theory", "chords"]
+    },
+    {
+      "id": "mix-1",
+      "type": "mixing",
+      "text": "Take an old project. Spend 10 minutes ONLY on the kick drum.",
+      "difficulty": "medium",
+      "tags": ["mixing", "focus"]
+    },
+    {
+      "id": "arrange-1",
+      "type": "arrangement",
+      "text": "Take a 16-bar loop. Arrange it into a full song structure.",
+      "difficulty": "medium",
+      "tags": ["arrangement", "structure"]
+    },
+    {
+      "id": "hardware-1",
+      "type": "hardware",
+      "text": "Use ONLY your mouse. No keyboard, no MIDI controller.",
+      "difficulty": "hard",
+      "tags": ["limitation", "precision"]
+    },
+    {
+      "id": "melody-1",
+      "type": "melody",
+      "text": "Copy a melody from a non-EDM song. Make it yours.",
+      "difficulty": "medium",
+      "tags": ["melody", "interpolation"]
+    },
+    {
+      "id": "layering-1",
+      "type": "texture",
+      "text": "Layer 5 different kicks. Make one super kick.",
+      "difficulty": "medium",
+      "tags": ["layering", "sound-design"]
+    },
+    {
+      "id": "arp-1",
+      "type": "pattern",
+      "text": "Create an arpeggio pattern. Add one note every 8 bars.",
+      "difficulty": "easy",
+      "tags": ["arp", "pattern"]
+    }
+  ],
+  "sessionTypes": {
+    "beat": {
+      "name": "Beat/Sample",
+      "tempo": "80-100 BPM",
+      "description": "Create a simple loop or sample",
+      "examples": ["Drum pattern", "Melodic loop", "Bass line", "Textural pad"]
+    },
+    "composition": {
+      "name": "Full Composition",
+      "tempo": "Any",
+      "description": "Write a complete song structure",
+      "examples": ["Verse-Chorus", "Ambient piece", "ADSR exercise", "Chord progression"]
+    },
+    "experiment": {
+      "name": "Sound Design",
+      "tempo": "N/A",
+      "description": "Explore new sounds or techniques",
+      "examples": ["Synth patch", "Effect chain", "Granular", "Resampling"]
+    },
+    "collab": {
+      "name": "Collab Prep",
+      "tempo": "Reference track",
+      "description": "Prepare for collaboration",
+      "examples": ["Reference analysis", "Stem organization", "Mix template", "BPM match"]
+    }
+  }
+}
