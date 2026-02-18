@@ -15,8 +15,11 @@
   "best_streak": 1,
   "nextSession": {
     "number": 1,
-    "type": "Writing",
-    "reason": "Starting fresh - begin with creation",
-    "generatedAt": "2026-02-09T07:06:01.936Z"
-  }
+    "type": "Flow Drill",
+    "focus": "Internal rhymes",
+    "creation": "Write 8 bars dense with internal rhymes",
+    "generatedAt": "2026-02-18T07:07:49.477Z"
+  },
+  "weeklyTarget": 3,
+  "weeklyProgress": 0
 }
