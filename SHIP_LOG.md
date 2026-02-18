@@ -1,5 +1,62 @@
 # Ship Log
 
+**Night Shift Sprint 3 Continuation** | 2026-02-18 3:45 AM
+**Status**: ✅ COMPLETE - Zeus/Hades Integrations Built
+
+## ✅ Deliverables
+
+| Task | Deliverable | Status |
+|------|------------|--------|
+| int-001 | integrations/zeus-client.js | ✅ WebSocket client for real-time events |
+| int-002 | integrations/hades-integration.js | ✅ Session summaries & alerting |
+| int-003 | integrations/README.md | ✅ Full documentation |
+| sec-001 | .env configuration | ✅ API keys & Hades config |
+| dep-001 | package.json | ✅ socket.io-client added |
+
+### Artifacts
+
+**Zeus Client** (`integrations/zeus-client.js`)
+- WebSocket connection with polling fallback
+- Event emission (task.completed, long_running, timeout_alert)
+- Session statistics tracking
+- CLI and programmatic APIs
+
+**Hades Integration** (`integrations/hades-integration.js`)
+- Task completion tracking with significance scoring
+- Daily digest generation
+- Timeout alert detection
+- Summary storage and pruning
+
+### Configuration Added (.env)
+```bash
+UNIFIED_COMMAND_API_KEY=zeus-internal-key-2026-change-me
+HADES_SUMMARY_DIR=./session-summaries
+HADES_MAX_SUMMARIES=100
+HADES_ALERT_THRESHOLD_MS=3600000
+ZEUS_POLL_INTERVAL_MS=5000
+```
+
+---
+
+## 📈 Metrics
+
+| Metric | Value |
+|--------|-------|
+| Time Elapsed | ~45 min |
+| Tasks Completed | 5/5 |
+| Files Created | 3 |
+| Lines Added | ~1,200 |
+| Commit | 95b2427 |
+
+---
+
+## Git Commit
+```
+95b2427 feat(night-shift): Add Zeus/Hades integrations for session events
+```
+
+---
+
 **Night Shift Sprint 4 - Final Polish** | 2026-02-16 5:01 AM
 **Status**: ✅ COMPLETE - All Tests Pass, Docs Ready, Deployment Pending SSH
 
