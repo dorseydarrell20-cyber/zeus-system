@@ -15,7 +15,7 @@ A personal AI agent ecosystem that:
 
 ```bash
 # Clone the repo
-git clone https://github.com/darrell/zeus-system.git
+git clone https://github.com/dorseydarrell20-cyber/zeus-system.git
 cd zeus-system
 
 # Install dependencies
@@ -69,7 +69,7 @@ Zeus (Orchestrator)
 This repo is designed for handoff. Clone and continue:
 
 ```bash
-git clone https://github.com/darrell/zeus-system.git
+git clone https://github.com/dorseydarrell20-cyber/zeus-system.git
 npm install
 node zeus/server.js
 ```
