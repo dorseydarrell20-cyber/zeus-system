@@ -1,0 +1,170 @@
+/* Mission Control - Shared Styles */
+
+/* Background System */
+.mc-bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.mc-bg-gif {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100vw;
+    min-height: 100vh;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+.mc-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(13,17,23,0.7) 0%, rgba(22,27,34,0.6) 50%, rgba(13,17,23,0.7) 100%);
+    z-index: 1;
+}
+
+/* Layout */
+.mc-layout {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+}
+
+.mc-sidebar {
+    width: 220px;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(48, 54, 61, 0.6);
+    padding: 16px 0;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+}
+
+.mc-content {
+    flex: 1;
+    padding: 24px 32px;
+    min-height: 100vh;
+    max-width: 1400px;
+}
+
+/* Sidebar Sections */
+.mc-sidebar-section {
+    padding: 0 12px;
+    margin-bottom: 20px;
+}
+
+.mc-sidebar-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6e7681;
+    padding: 0 12px;
+    margin-bottom: 8px;
+}
+
+.mc-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #8b949e;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 13px;
+}
+
+.mc-sidebar-item:hover {
+    background: rgba(48, 54, 61, 0.5);
+    color: #e6edf3;
+}
+
+.mc-sidebar-item.active {
+    background: rgba(88, 166, 255, 0.15);
+    color: #58a6ff;
+}
+
+.mc-sidebar-item i {
+    font-size: 14px;
+    width: 18px;
+    text-align: center;
+}
+
+.mc-sidebar-item .count {
+    margin-left: auto;
+    font-size: 11px;
+    color: #6e7681;
+}
+
+.mc-sidebar-item .count.hot {
+    color: #f85149;
+}
+
+/* Common UI Elements */
+.mc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(48, 54, 61, 0.6);
+}
+
+.mc-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #e6edf3;
+}
+
+.mc-btn {
+    background: #238636;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mc-btn:hover {
+    background: #2ea043;
+}
+
+.mc-card {
+    background: rgba(22, 27, 34, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(48, 54, 61, 0.6);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.mc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+/* Status Colors */
+.mc-status-active { color: #3fb950; }
+.mc-status-idle { color: #8b949e; }
+.mc-status-busy { color: #d29922; }
+.mc-status-error { color: #f85149; }

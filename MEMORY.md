@@ -672,3 +672,136 @@ What Was Logged:
 ### Git Commit
 - `872f9de` - feat(night-shift): Add Music Session Starter build
 
+---
+
+## Feb 18 Updates — Architecture v2.0 + OpenClaw Major Update
+
+### OpenClaw v2026.2.9 Major Features Released
+- **1M token context window** — Full project retention across sessions
+- **Sub-agent spawning** — Nested agent hierarchies
+- **iOS share extension** — Mobile workflow integration
+- **Slack/Telegram streaming** — Real-time reply feeling
+- **Nested sub-agents** — Agents spawn agents spawn workers
+- **Hugging Face support** — Open-source model integration
+- **Crash recovery** — Messages survive agent crashes
+
+### Multi-Agent Architecture v2.0 Designed
+```
+ZEUS (Orchestrator, 1M context)
+  → PLANNER (Strategy, roadmaps)
+  → BUILDER (Code, prototypes)
+  → OPERATOR (Scheduling, daily ops)
+  → SPECIALISTS (Per-project workers)
+```
+
+**Files Created:**
+- `zeus/architecture/AGENT_ARCHITECTURE_v2.md`
+- `zeus/agents/zeus.json` — Orchestrator definition
+- `zeus/agents/planner.json` — Strategy sub-agent
+- `zeus/agents/builder.json` — Implementation sub-agent
+- `zeus/agents/operator.json` — Scheduling sub-agent
+- `zeus/agents/COMMUNICATION_PROTOCOL.md` — Message passing rules
+- `zeus/agents/TEST_WORKFLOW.md` — Validation tests
+
+### Path A Decision: Learning Phase
+- **Decision**: 2-3 month learning phase before selling consulting
+- **Reasoning**: Still learning Claude Code/VS Code tools, not ready to sell services he doesn't fully understand
+- **Approach**: Build first, sell later
+- **Goal**: Finish 3 complete projects he understands deeply
+
+### Contingency Plan for Claude Code Budget
+- **Trigger**: If $200/mo plan → $100/mo plan
+- **OpenClaw handles**: Simple scripts, scheduling, reminders, coordination
+- **Claude Code reserved for**: Complex debugging, architecture, large builds
+- **Strategy**: Batch Claude Code work into focused sessions
+
+### Personal Brand Strategy Defined
+- **Angle**: Musician building tech (unique intersection)
+- **Content**: Learning journey, not generic AI tips
+- **Format**: Show process, document failures, people engage with struggle
+- **Target**: 1 short/week to start
+
+### Schedule Defined (Build Phase)
+| Time | Focus |
+|------|-------|
+| 7-9 AM | Deep Work (code, content) |
+| 9-12 PM | Outreach/Sales |
+| 12-2 PM | Learning (Claude Code, VS Code) |
+| 2-5 PM | Build personal projects |
+| 5-7 PM | Animation Class |
+| 7-9 PM | Gym + Music |
+| 9-10 PM | Review, tomorrow plan |
+
+### Memory System Enhancement Proposed
+- **Quick capture tags**: #remember, #decision, #habit
+- **Auto-extract triggers**: Key decisions, preferences, constraints
+- **Weekly memory review**: Sunday distill to MEMORY.md
+- **Memory daemon**: Passive capture without manual prompts
+
+### Notion Integration Status
+- **Uses**: Existing Tasks database (not new one)
+- **Required**: API key + DB ID from Darrell
+- **Properties**: Name, Status, Priority, Agent, Due Date
+- **Integration method**: Share database via Connections menu
+
+### Deferred Items
+- iOS Share setup (later phase)
+- Night Shift becomes child of Builder agent
+- Full nested workflow testing (Phase 2)
+
+### Key Priorities This Week
+1. Define AI consulting offer (pitch framework incomplete)
+2. Finish 1 project he understands deeply
+3. Post 1 piece of content
+4. Use Notion daily for task management
+
+---
+
+## 🔐 Credentials & Access Points
+
+### Mission Control
+| Property | Value |
+|----------|-------|
+| URL | http://10.0.0.67:8080 |
+| Username | admin |
+| Password | zeus2026 |
+
+### OpenClaw Gateway
+| Property | Value |
+|----------|-------|
+| Local URL | 127.0.0.1:18789 |
+| API Token | 267cf4f95eea50de76ddfd25f2a4f0acc21b8de378a1d944 |
+| Mode | loopback-only (local only) |
+
+### OpenClaw Polling Adapter (for remote access)
+| Property | Value |
+|----------|-------|
+| Port | 3737 |
+| Host | 0.0.0.0 (accepts LAN connections) |
+| Config | C:\Users\Zeus2\clawd\openclaw-adapter\.env |
+
+### Notion Integration
+| Property | Value |
+|----------|-------|
+| API Key | ***REMOVED*** |
+| Database ID | 2bcf8bc07f2380149d1cd92bb303f57f |
+
+### Second Brain
+| Property | Value |
+|----------|-------|
+| Index Location | C:\Users\Zeus2\zeus\data\second-brain\index.json |
+| CLI | node zeus/scripts/second-brain/brain.js index |
+
+---
+
+## 🌙 Night Shift Streak
+- **Current**: 37/37 ✅
+- **Last Build**: Auto-Outreach Enforcement System (Python)
+- **Pattern**: 4 sprints per night, ~4 hours total
+
+## 🧠 Second Brain Stats
+- **Files Indexed**: 328
+- **Words**: 211,568
+- **Tags**: 1,285
+- **Sources**: memory, briefs, logs, docs, architecture, agents, builds
+

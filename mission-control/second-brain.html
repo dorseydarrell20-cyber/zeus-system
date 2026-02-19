@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 Second Brain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="mc-shared.css">
+    <style>
+        .search-container { max-width: 800px; margin: 0 auto 24px; }
+        .search-box {
+            background: rgba(22, 27, 34, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .search-icon { color: var(--text-muted); font-size: 18px; }
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+        }
+        .kbd {
+            background: rgba(48, 54, 61, 0.6);
+            border: 1px solid rgba(48, 54, 61, 0.8);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .filters { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: var(--accent-blue); color: var(--text-primary); }
+        .filter-btn.active { background: var(--accent-blue); border-color: var(--accent-blue); color: white; }
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .quick-link {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            border-radius: 10px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quick-link:hover { border-color: var(--accent-blue); background: rgba(48, 54, 61, 0.4); }
+        .quick-link i { font-size: 18px; color: var(--accent-blue); }
+        .quick-link span { font-size: 13px; color: var(--text-primary); }
+        .result-card {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .result-card:hover { border-color: var(--accent-blue); transform: translateX(4px); }
+        .result-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+        .result-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+        .result-type {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(48, 54, 61, 0.6);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+        .result-type.memory { background: rgba(88, 166, 255, 0.2); color: var(--accent-blue); }
+        .result-type.brief { background: rgba(163, 113, 247, 0.2); color: var(--accent-purple); }
+        .result-type.log { background: rgba(63, 185, 80, 0.2); color: var(--accent-green); }
+        .result-type.doc { background: rgba(210, 153, 34, 0.2); color: var(--accent-orange); }
+        .result-preview { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 8px; }
+        .result-footer { display: flex; gap: 12px; font-size: 11px; color: var(--text-muted); }
+        .result-tags { display: flex; gap: 6px; }
+        .tag { background: rgba(48, 54, 61, 0.6); padding: 2px 8px; border-radius: 4px; font-size: 10px; color: var(--text-secondary); }
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+        .loading { text-align: center; padding: 40px; color: var(--text-muted); }
+        .highlight { background: rgba(88, 166, 255, 0.3); color: var(--accent-blue); padding: 0 2px; border-radius: 2px; }
+    </style>
+</head>
+<body>
+    <div class="mc-bg-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnh5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTN3JmNsPXJlc3Vyc2l0eT03aG9zdD02NDY0NjM2OTkmY2lkPXI3MjY2MzY5OSZpcD1ob3N0JmNvbW1hcmtlcnM9anBlZ3ImY3Q9cw/NdKj4W44KOOXC/giphy.gif" class="mc-bg-gif" alt="Background">
+        <div class="mc-bg-overlay"></div>
+    </div>
+
+    <div class="mc-layout">
+        <aside class="mc-sidebar">
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">ZEUS SYSTEM</div>
+                <div class="mc-sidebar-item" onclick="location.href='index.html'">
+                    <i class="fas fa-rocket"></i> Dashboard
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-code"></i> Builds
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-history"></i> Activity
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-tasks"></i> Jobs Queue
+                </div>
+            </div>
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">DARRELL</div>
+                <div class="mc-sidebar-item" onclick="location.href='personal.html'">
+                    <i class="fas fa-user"></i> Personal Tasks
+                </div>
+            </div>
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">SYSTEM</div>
+                <div class="mc-sidebar-item" onclick="location.href='agents.html'">
+                    <i class="fas fa-robot"></i> Agents
+                </div>
+                <div class="mc-sidebar-item active">
+                    <i class="fas fa-brain"></i> Second Brain
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-sync-alt"></i> Sync Now
+                </div>
+            </div>
+        </aside>
+
+        <main class="mc-content">
+            <div class="mc-header">
+                <h1 class="mc-title">🧠 Second Brain</h1>
+            </div>
+
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search memories, briefs, logs, docs..." autofocus>
+                    <span class="kbd">⌘K</span>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" data-type="">All</button>
+                    <button class="filter-btn" data-type="memory">Memory</button>
+                    <button class="filter-btn" data-type="brief">Brief</button>
+                    <button class="filter-btn" data-type="log">Log</button>
+                    <button class="filter-btn" data-type="doc">Doc</button>
+                    <button class="filter-btn" data-type="agent">Agent</button>
+                    <button class="filter-btn" data-type="build">Build</button>
+                </div>
+            </div>
+
+            <div class="quick-links">
+                <div class="quick-link" onclick="searchQuery('pitch')"><i class="fas fa-bullseye"></i><span>AI Consulting</span></div>
+                <div class="quick-link" onclick="searchQuery('revenue')"><i class="fas fa-dollar-sign"></i><span>Revenue</span></div>
+                <div class="quick-link" onclick="searchQuery('schedule')"><i class="fas fa-clock"></i><span>Schedule</span></div>
+                <div class="quick-link" onclick="searchQuery('music')"><i class="fas fa-music"></i><span>Music</span></div>
+                <div class="quick-link" onclick="searchQuery('Notion')"><i class="fas fa-database"></i><span>Notion</span></div>
+                <div class="quick-link" onclick="searchQuery('Claude')"><i class="fas fa-code"></i><span>Claude</span></div>
+            </div>
+
+            <div class="results-grid" id="resultsGrid">
+                <div class="loading">Loading...</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentFilter = '';
+        let searchTimeout = null;
+
+        async function loadRecent() {
+            const grid = document.getElementById('resultsGrid');
+            grid.innerHTML = '<div class="loading">Loading...</div>';
+            try {
+                const res = await fetch('/api/brain/recent?limit=10');
+                const data = await res.json();
+                if (data.success && data.results.length > 0) {
+                    renderResults(data.results, '');
+                } else {
+                    grid.innerHTML = '<div class="empty-state"><i class="fas fa-brain"></i><p>No content indexed yet</p></div>';
+                }
+            } catch (e) {
+                grid.innerHTML = `<div class="empty-state">Error: ${e.message}</div>`;
+            }
+        }
+
+        async function search(query) {
+            if (!query.trim()) { loadRecent(); return; }
+            const grid = document.getElementById('resultsGrid');
+            grid.innerHTML = '<div class="loading">Searching...</div>';
+            try {
+                const res = await fetch(`/api/brain/search?q=${encodeURIComponent(query)}&type=${currentFilter}`);
+                const data = await res.json();
+                if (data.success) {
+                    document.querySelector('.mc-title').textContent = `🔍 ${data.total} Results for "${query}"`;
+                    renderResults(data.results, query);
+                }
+            } catch (e) {
+                grid.innerHTML = `<div class="empty-state">Error: ${e.message}</div>`;
+            }
+        }
+
+        function renderResults(results, highlight) {
+            const grid = document.getElementById('resultsGrid');
+            if (results.length === 0) {
+                grid.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>No results found</p></div>';
+                return;
+            }
+            grid.innerHTML = results.map(r => {
+                let title = r.title || 'Untitled';
+                let preview = r.preview || '';
+                if (highlight) {
+                    const regex = new RegExp(`(${highlight})`, 'gi');
+                    title = title.replace(regex, '<span class="highlight">$1</span>');
+                    preview = preview.replace(regex, '<span class="highlight">$1</span>');
+                }
+                return `
+                    <div class="result-card">
+                        <div class="result-header">
+                            <span class="result-title">${title}</span>
+                            <span class="result-type ${r.type}">${r.type}</span>
+                        </div>
+                        <div class="result-preview">${preview}</div>
+                        <div class="result-footer">
+                            <span>${r.date || 'No date'}</span>
+                            <span>${r.wordCount?.toLocaleString() || 0} words</span>
+                            <div class="result-tags">${(r.tags || []).slice(0, 3).map(t => `<span class="tag">#${t}</span>`).join('')}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function searchQuery(q) {
+            document.getElementById('searchInput').value = q;
+            document.getElementById('searchInput').focus();
+            search(q);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => search(e.target.value), 300);
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.type;
+                search(document.getElementById('searchInput').value);
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+        });
+
+        loadRecent();
+    </script>
+</body>
+</html>

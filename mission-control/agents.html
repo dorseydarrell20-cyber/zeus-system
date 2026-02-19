@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Agents</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="mc-shared.css">
+    <style>
+        .agent-card {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .agent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .agent-name { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+        .agent-role { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+        .agent-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .agent-status.active { background: rgba(63, 185, 80, 0.2); color: var(--accent-green); }
+        .agent-status.busy { background: rgba(210, 153, 34, 0.2); color: var(--accent-yellow); }
+        .agent-status.idle { background: rgba(139, 148, 158, 0.2); color: var(--text-secondary); }
+        .agent-task {
+            background: rgba(13, 17, 23, 0.6);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .agent-task-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+        .agent-task-value { font-size: 14px; color: var(--text-primary); }
+        .agent-stats { display: flex; gap: 10px; }
+        .agent-stat {
+            flex: 1;
+            background: rgba(13, 17, 23, 0.4);
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+        }
+        .agent-stat-num { font-size: 20px; font-weight: 700; color: var(--accent-blue); }
+        .agent-stat-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+        .agent-footer { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(48, 54, 61, 0.4); font-size: 11px; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <div class="mc-bg-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnh5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTN3JmNsPXJlc3Vyc2l0eT03aG9zdD02NDY0NjM2OTkmY2lkPXI3MjY2MzY5OSZpcD1ob3N0JmNvbW1hcmtlcnM9anBlZ3ImY3Q9cw/NdKj4W44KOOXC/giphy.gif" class="mc-bg-gif" alt="Background">
+        <div class="mc-bg-overlay"></div>
+    </div>
+
+    <div class="mc-layout">
+        <aside class="mc-sidebar">
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">ZEUS SYSTEM</div>
+                <div class="mc-sidebar-item active" onclick="location.href='index.html'">
+                    <i class="fas fa-rocket"></i> Dashboard
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-code"></i> Builds
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-history"></i> Activity
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-tasks"></i> Jobs Queue
+                </div>
+            </div>
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">DARRELL</div>
+                <div class="mc-sidebar-item" onclick="location.href='personal.html'">
+                    <i class="fas fa-user"></i> Personal Tasks
+                </div>
+            </div>
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">SYSTEM</div>
+                <div class="mc-sidebar-item active">
+                    <i class="fas fa-robot"></i> Agents
+                </div>
+                <div class="mc-sidebar-item" onclick="location.href='second-brain.html'">
+                    <i class="fas fa-brain"></i> Second Brain
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-sync-alt"></i> Sync Now
+                </div>
+            </div>
+        </aside>
+
+        <main class="mc-content">
+            <div class="mc-header">
+                <h1 class="mc-title">🤖 Agent Control Center</h1>
+                <button class="mc-btn" onclick="fetchAgents()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <div class="dash-stats" style="margin-bottom: 24px;">
+                <div class="dash-stat">
+                    <div class="val" id="totalAgents">5</div>
+                    <div class="lbl">Total Agents</div>
+                </div>
+                <div class="dash-stat">
+                    <div class="val" id="activeAgents">0</div>
+                    <div class="lbl">Active</div>
+                </div>
+                <div class="dash-stat">
+                    <div class="val" id="idleAgents">5</div>
+                    <div class="lbl">Idle</div>
+                </div>
+            </div>
+
+            <div id="agentsGrid">
+                <div class="loading">Loading agents...</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function fetchAgents() {
+            try {
+                const res = await fetch('/api/agents');
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('totalAgents').textContent = data.stats.total;
+                    document.getElementById('activeAgents').textContent = data.stats.active;
+                    document.getElementById('idleAgents').textContent = data.stats.idle;
+                    renderAgents(data.agents);
+                }
+            } catch (e) {
+                document.getElementById('agentsGrid').innerHTML = '<div class="error-msg">Error: ' + e.message + '</div>';
+            }
+        }
+
+        function renderAgents(agents) {
+            document.getElementById('agentsGrid').innerHTML = agents.map(a => `
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div>
+                            <div class="agent-name">${a.name}</div>
+                            <div class="agent-role">${a.role}</div>
+                        </div>
+                        <span class="agent-status ${a.status}">${a.status}</span>
+                    </div>
+                    <div class="agent-task">
+                        <div class="agent-task-label">Current Task</div>
+                        <div class="agent-task-value ${!a.currentTask ? 'none' : ''}">${a.currentTask || 'No active task'}</div>
+                    </div>
+                    <div class="agent-stats">
+                        ${a.buildsCompleted ? `<div class="agent-stat"><div class="agent-stat-num">${a.buildsCompleted}</div><div class="agent-stat-lbl">Builds</div></div>` : ''}
+                        ${a.plansCreated ? `<div class="agent-stat"><div class="agent-stat-num">${a.plansCreated}</div><div class="agent-stat-lbl">Plans</div></div>` : ''}
+                        ${a.briefsGenerated ? `<div class="agent-stat"><div class="agent-stat-num">${a.briefsGenerated}</div><div class="agent-stat-lbl">Briefs</div></div>` : ''}
+                        ${a.sprintsCompleted ? `<div class="agent-stat"><div class="agent-stat-num">${a.sprintsCompleted}</div><div class="agent-stat-lbl">Sprints</div></div>` : ''}
+                    </div>
+                    <div class="agent-footer">Last activity: ${a.uptime}</div>
+                </div>
+            `).join('');
+        }
+
+        setInterval(fetchAgents, 10000);
+        fetchAgents();
+    </script>
+</body>
+</html>

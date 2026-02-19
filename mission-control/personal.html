@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Tasks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="mc-shared.css">
+    <style>
+        .personal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .personal-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .personal-stat {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+        .personal-stat .num { font-size: 28px; font-weight: 700; color: var(--accent-red); }
+        .personal-stat .lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-top: 4px; }
+        
+        .task-list { margin-bottom: 24px; }
+        .task-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .task-item {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .task-checkbox:hover { border-color: var(--accent-green); }
+        .task-content { flex: 1; }
+        .task-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+        .task-meta { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+        .task-due { font-size: 11px; padding: 4px 8px; border-radius: 4px; background: rgba(248, 81, 73, 0.2); color: var(--accent-red); }
+        .task-due.soon { background: rgba(210, 153, 34, 0.2); color: var(--accent-yellow); }
+        
+        .notion-section {
+            background: rgba(22, 27, 34, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .notion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .sync-btn {
+            background: var(--accent-purple);
+            border: none;
+            border-radius: 6px;
+            padding: 8px 16px;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .sync-btn:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="mc-bg-container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcnh5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTNyZ2h5eHV2ZTN3JmNsPXJlc3Vyc2l0eT03aG9zdD02NDY0NjM2OTkmY2lkPXI3MjY2MzY5OSZpcD1ob3N0JmNvbW1hcmtlcnM9anBlZ3ImY3Q9cw/NdKj4W44KOOXC/giphy.gif" class="mc-bg-gif" alt="Background">
+        <div class="mc-bg-overlay"></div>
+    </div>
+
+    <div class="mc-layout">
+        <aside class="mc-sidebar">
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">ZEUS SYSTEM</div>
+                <div class="mc-sidebar-item" onclick="location.href='index.html'">
+                    <i class="fas fa-rocket"></i> Dashboard
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-code"></i> Builds
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-history"></i> Activity
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-tasks"></i> Jobs Queue
+                </div>
+            </div>
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">DARRELL</div>
+                <div class="mc-sidebar-item active">
+                    <i class="fas fa-user"></i> Personal Tasks
+                </div>
+            </div>
+            <div class="mc-sidebar-section">
+                <div class="mc-sidebar-title">SYSTEM</div>
+                <div class="mc-sidebar-item" onclick="location.href='agents.html'">
+                    <i class="fas fa-robot"></i> Agents
+                </div>
+                <div class="mc-sidebar-item" onclick="location.href='second-brain.html'">
+                    <i class="fas fa-brain"></i> Second Brain
+                </div>
+                <div class="mc-sidebar-item">
+                    <i class="fas fa-sync-alt"></i> Sync Now
+                </div>
+            </div>
+        </aside>
+
+        <main class="mc-content">
+            <div class="mc-header">
+                <h1 class="mc-title">📋 Personal Tasks</h1>
+                <button class="mc-btn" onclick="syncNotion()">
+                    <i class="fas fa-sync-alt"></i> Sync Notion
+                </button>
+            </div>
+
+            <div class="personal-stats">
+                <div class="personal-stat">
+                    <div class="num" id="overdueCount">14</div>
+                    <div class="lbl">Overdue</div>
+                </div>
+                <div class="personal-stat">
+                    <div class="num" id="todayCount">0</div>
+                    <div class="lbl">Today</div>
+                </div>
+                <div class="personal-stat">
+                    <div class="num" id="weekCount">1</div>
+                    <div class="lbl">This Week</div>
+                </div>
+            </div>
+
+            <div class="notion-section">
+                <div class="notion-header">
+                    <div class="dash-title">📌 From Notion</div>
+                    <button class="sync-btn" onclick="syncNotion()">🔄 Sync</button>
+                </div>
+                <div id="notionTasks">
+                    <div class="loading">Loading from Notion...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function loadNotionTasks() {
+            try {
+                const response = await fetch('/api/notion/tasks');
+                const data = await response.json();
+                
+                const container = document.getElementById('notionTasks');
+                
+                if (data.overdue?.length > 0) {
+                    container.innerHTML = `
+                        <div class="task-section-title" style="color: var(--accent-red);">
+                            <i class="fas fa-exclamation-triangle"></i> Overdue (${data.overdue.length})
+                        </div>
+                        ${data.overdue.map(t => `
+                            <div class="task-item">
+                                <div class="task-checkbox"></div>
+                                <div class="task-content">
+                                    <div class="task-name">${t.title}</div>
+                                    <div class="task-meta">${t.project || 'No project'}</div>
+                                </div>
+                                <div class="task-due">${t.due || 'No date'}</div>
+                            </div>
+                        `).join('')}
+                    `;
+                } else {
+                    container.innerHTML = '<div class="loading">No overdue tasks</div>';
+                }
+                
+                document.getElementById('overdueCount').textContent = data.overdue?.length || 0;
+                document.getElementById('todayCount').textContent = data.today?.length || 0;
+                document.getElementById('weekCount').textContent = (data.upcoming?.length || 0);
+                
+            } catch (e) {
+                document.getElementById('notionTasks').innerHTML = 
+                    `<div class="error-msg">Error loading tasks: ${e.message}</div>`;
+            }
+        }
+
+        async function syncNotion() {
+            const btn = document.querySelector('.sync-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Syncing...';
+            await loadNotionTasks();
+            btn.innerHTML = '<i class="fas fa-sync-alt"></i> Sync Notion';
+        }
+
+        // Load on page load
+        loadNotionTasks();
+        
+        // Auto-refresh every 5 minutes
+        setInterval(loadNotionTasks, 300000);
+    </script>
+</body>
+</html>

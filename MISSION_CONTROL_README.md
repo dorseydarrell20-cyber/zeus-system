@@ -1,6 +1,22 @@
 # Mission Control - Zeus Dashboard
 
-**URL:** http://localhost:8080
+**URLs:**
+- Local: http://localhost:8080
+- Network: http://YOUR_IP:8080 (check console for actual IP)
+
+**Login:**
+- Username: `admin`
+- Password: `zeus2026`
+
+## 🚀 Quick Start
+
+```powershell
+# Start server
+node C:\Users\Zeus2\zeus\server.js
+
+# Access from any device on same network
+# Check console output for network URL
+```
 
 ## 🎨 Design Locked In
 
@@ -62,7 +78,108 @@ taskkill /F /IM node.exe
 |---------|--------|
 | Briefs | `~/zeus/briefs/` |
 | Cron Jobs | OpenClaw cron system |
-| Tasks | Extracted from briefs |
+| Tasks | **Notion Tasks Database** (API) |
+
+## 🔗 Notion Integration
+
+**New API Endpoint:** `/api/notion/tasks`
+
+Returns task data from your Notion Tasks database:
+- Overdue tasks
+- Today's tasks
+- In Progress tasks
+- Upcoming tasks
+
+---
+
+## 🤖 Agent Activity Dashboard
+
+**New URL:** http://localhost:8080/agents.html
+
+**What it shows:**
+- Real-time status of all agents (Zeus, Planner, Builder, Operator, Night Shift)
+- Current tasks per agent
+- Activity history
+- Build counts, sprint streaks, context windows
+
+---
+
+## 🧠 Second Brain (Global Search)
+
+**URL:** http://localhost:8080/second-brain.html (or http://YOUR_IP:8080/second-brain.html)
+
+**Login:** Same as Mission Control (admin / zeus2026)
+
+**What it is:**
+- Unified search across ALL your content
+- 328 files indexed
+- 211,568 words searchable
+- 1,285 tags
+
+**Data Sources:**
+- `memory/*.md` - Daily logs
+- `briefs/*.md` - Daily briefs
+- `logs/*.md` - System logs
+- `docs/*.md` - Documentation
+- `architecture/*.md` - Architecture docs
+- `agents/*.md` - Agent configs
+- `builds/*.md` - Build logs
+
+**Features:**
+- Command+K quick search
+- Filter by type (memory, brief, log, doc, agent, build)
+- Tag-based filtering
+- Search preview
+
+**API Endpoints:**
+| Endpoint | Purpose |
+|----------|---------|
+| `/api/brain/search?q=<query>` | Search content |
+| `/api/brain/tags` | List all tags |
+| `/api/brain/stats` | Index statistics |
+| `/api/brain/recent` | Recent files |
+| `/api/brain/reindex` | Trigger re-index |
+
+**Commands:**
+```bash
+# Re-index all content
+node zeus/scripts/second-brain/brain.js index
+
+# Search from CLI
+node zeus/scripts/second-brain/brain.js search "<query>"
+
+# List all tags
+node zeus/scripts/second-brain/brain.js tags
+
+# Show stats
+node zeus/scripts/second-brain/brain.js stats
+```
+
+**Example Response:**
+```json
+{
+  "success": true,
+  "stats": {
+    "total": 26,
+    "overdue": 13,
+    "today": 0,
+    "inProgress": 2,
+    "upcoming": 2
+  },
+  "tasks": {
+    "overdue": [...],
+    "today": [...],
+    "inProgress": [...],
+    "upcoming": [...]
+  }
+}
+```
+
+**Configuration:** `~/zeus/scripts/notion/.env`
+- `NOTION_API_KEY` - Personal Ops Agent token
+- `NOTION_DATABASE_ID` - Tasks database ID
+
+---
 
 ## ⚠️ Don't Change
 

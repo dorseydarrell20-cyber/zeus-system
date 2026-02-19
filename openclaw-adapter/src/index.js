@@ -2,11 +2,13 @@
 // Purpose: Poll OpenClaw API on 10.0.0.214:3737 and forward events to Unified Command on localhost:4747
 // Alternative to blocked webhook configuration
 
+require('dotenv').config();
+
 const axios = require('axios');
 const express = require('express');
 
 const CONFIG = {
-  OPENCLAW_URL: process.env.OPENCLAW_URL || 'http://10.0.0.214:3737',
+  OPENCLAW_URL: process.env.OPENCLAW_URL || 'http://127.0.0.1:18789',
   OPENCLAW_API_KEY: process.env.OPENCLAW_API_KEY || 'openclaw-api-key-2026',
   UNIFIED_CMD_URL: process.env.UNIFIED_CMD_URL || 'http://127.0.0.1:4747',
   UNIFIED_CMD_API_KEY: process.env.UNIFIED_CMD_API_KEY || '98857be0b45ffd85e33a155e3279f9b20c8c4902f2465693',
