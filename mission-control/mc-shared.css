@@ -1,6 +1,16 @@
 /* Mission Control - Shared Styles */
 
-/* Background System */
+/* Force solid black background */
+body {
+    background: #000000 !important;
+    margin: 0;
+    padding: 0;
+}
+
+/* Background System - disabled for now */
+.mc-bg-container {
+    display: none;
+}
 .mc-bg-container {
     position: fixed;
     top: 0;
